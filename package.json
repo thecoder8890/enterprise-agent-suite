@@ -17,7 +17,9 @@
     "mcp:pin": "node security/mcp-pinning/pin-schemas.mjs",
     "mcp:verify": "node security/mcp-pinning/verify-pin.mjs",
     "policies:render": "node scripts/render-client-policies.mjs",
+    "aibom:generate": "node scripts/generate-aibom.mjs",
+    "aibom:check": "node scripts/generate-aibom.mjs --check",
     "eval:triggers": "node evals/run-trigger-evals.mjs",
-    "validate:all": "node evals/validate-all.mjs && npm run validate:skills && npm run test:hooks && npm run test:parity && npm run test:security && npm run test:probes && npm run eval:triggers"
+    "validate:all": "node evals/validate-all.mjs && npm run validate:skills && npm run test:hooks && npm run test:parity && npm run test:security && npm run test:probes && npm run aibom:check && npm run eval:triggers"
   }
 }

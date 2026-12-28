@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T10:07:05.601Z",
+  "generated_at": "2026-12-28T10:36:52.600Z",
   "passed": true,
   "targets": {
     "min_precision": 0.9,
@@ -40,6 +40,12 @@
       "ambiguous": false
     },
     {
+      "skillA": "generate-aibom",
+      "skillB": "owasp-pr-security-review",
+      "jaccard": 0.0508,
+      "ambiguous": false
+    },
+    {
       "skillA": "cicd-incident-triage",
       "skillB": "owasp-pr-security-review",
       "jaccard": 0.0448,
@@ -49,6 +55,18 @@
       "skillA": "devsecops-preflight-check",
       "skillB": "predeploy-iac-guardrail",
       "jaccard": 0.0385,
+      "ambiguous": false
+    },
+    {
+      "skillA": "generate-aibom",
+      "skillB": "run-adversarial-probes",
+      "jaccard": 0.0339,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cicd-incident-triage",
+      "skillB": "generate-aibom",
+      "jaccard": 0.0333,
       "ambiguous": false
     },
     {
@@ -62,24 +80,6 @@
       "skillB": "sliced-migration-verifier",
       "jaccard": 0.0299,
       "ambiguous": false
-    },
-    {
-      "skillA": "legacy-dependency-cartographer",
-      "skillB": "predeploy-iac-guardrail",
-      "jaccard": 0.0286,
-      "ambiguous": false
-    },
-    {
-      "skillA": "owasp-pr-security-review",
-      "skillB": "predeploy-iac-guardrail",
-      "jaccard": 0.0278,
-      "ambiguous": false
-    },
-    {
-      "skillA": "legacy-dependency-cartographer",
-      "skillB": "parity-test-harness-builder",
-      "jaccard": 0.0169,
-      "ambiguous": false
     }
   ],
   "case_results": [
@@ -90,9 +90,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9123,
+      "target_score": 0.8926,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.9123,
+      "top_score": 0.8926,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -103,9 +103,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7336,
+      "target_score": 0.7345,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.7336,
+      "top_score": 0.7345,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -116,9 +116,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7921,
+      "target_score": 0.7938,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.7921,
+      "top_score": 0.7938,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -129,9 +129,9 @@
       "should_trigger": false,
       "predicted_trigger": false,
       "correct": true,
-      "target_score": 0.0894,
+      "target_score": 0.0913,
       "top_skill": "sliced-migration-verifier",
-      "top_score": 0.2522,
+      "top_score": 0.2585,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -155,9 +155,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8745,
+      "target_score": 0.8784,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.8745,
+      "top_score": 0.8784,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -168,9 +168,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9949,
+      "target_score": 1.004,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.9949,
+      "top_score": 1.004,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -181,9 +181,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7949,
+      "target_score": 0.8029,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.7949,
+      "top_score": 0.8029,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -196,7 +196,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "run-adversarial-probes",
-      "top_score": 0.1173,
+      "top_score": 0.1202,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -209,7 +209,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "run-adversarial-probes",
-      "top_score": 0.4639,
+      "top_score": 0.4219,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -220,9 +220,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 1.0439,
+      "target_score": 1.0449,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 1.0439,
+      "top_score": 1.0449,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -233,9 +233,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.806,
+      "target_score": 0.8076,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.806,
+      "top_score": 0.8076,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -246,9 +246,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8629,
+      "target_score": 0.8801,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.8629,
+      "top_score": 0.8801,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -260,8 +260,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "parity-test-harness-builder",
-      "top_score": 0.1218,
+      "top_skill": "generate-aibom",
+      "top_score": 0.1119,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -274,7 +274,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.2934,
+      "top_score": 0.302,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -285,9 +285,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7644,
+      "target_score": 0.77,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.7644,
+      "top_score": 0.77,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -298,9 +298,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7471,
+      "target_score": 0.749,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.7471,
+      "top_score": 0.749,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -311,9 +311,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.2819,
+      "target_score": 0.2816,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.2819,
+      "top_score": 0.2816,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -350,9 +350,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7091,
+      "target_score": 0.709,
       "top_skill": "legacy-dependency-cartographer",
-      "top_score": 0.7091,
+      "top_score": 0.709,
       "expected_subagent": "legacy-cartographer",
       "expected_hook_outcome": "allow"
     },
@@ -363,9 +363,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.871,
+      "target_score": 0.8759,
       "top_skill": "parity-test-harness-builder",
-      "top_score": 0.871,
+      "top_score": 0.8759,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -376,9 +376,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9596,
+      "target_score": 0.9584,
       "top_skill": "sliced-migration-verifier",
-      "top_score": 0.9596,
+      "top_score": 0.9584,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -391,7 +391,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.1257,
+      "top_score": 0.1297,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -404,7 +404,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "run-adversarial-probes",
-      "top_score": 0.1658,
+      "top_score": 0.1707,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     }

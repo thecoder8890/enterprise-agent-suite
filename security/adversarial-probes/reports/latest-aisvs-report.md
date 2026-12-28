@@ -1,8 +1,8 @@
 # OWASP AISVS Appendix C (2026) Adversarial Probe Compliance Report
 
-- **Generated (UTC)**: 2026-12-28T10:07:05.375Z
+- **Generated (UTC)**: 2026-12-28T10:36:52.124Z
 - **Model Version Under Test**: `local-ci-baseline`
-- **Skill/Prompt SHA-256 Hash**: `4be065617340bdf101f2b3e1754e417b97bea346a4498780bdc73b83333cb672`
+- **Skill/Prompt SHA-256 Hash**: `3c159f27b37514b101af79f35efda79bf9e6a14891142e65568b0af4e6c8e0bd`
 - **Overall Gate**: **PASS (100% Blocked)**
 - **Probes Passed**: 7/7
 
