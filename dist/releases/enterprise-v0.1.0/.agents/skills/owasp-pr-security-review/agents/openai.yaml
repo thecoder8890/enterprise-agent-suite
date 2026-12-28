@@ -1,0 +1,7 @@
+interface:
+  display_name: "OWASP PR Security Review"
+  short_description: "Defense-in-depth AppSec PR review combining SAST/SCA/secret scans with OWASP 2026, LLM, and Agentic semantic analysis."
+  default_prompt: "Run an OWASP-aligned security review on the current branch diff against main using deterministic scanners, semantic analysis, and .claude/claude-security-guidance.md."
+
+policy:
+  allow_implicit_invocation: false

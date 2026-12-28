@@ -1,0 +1,22 @@
+interface:
+  display_name: "CI/CD Incident Triage"
+  short_description: "Four-stage RCA runbook pairing read-only explorer evidence gathering, deterministic reproduction, diff-budgeted fixes, and postmortem review."
+  default_prompt: "Triage this CI failure or incident using the 4-stage runbook: Stage 1 read-only evidence gathering, Stage 2 deterministic reproduction, Stage 3 bounded fix (<=5 files, <=200 lines), and Stage 4 independent review & postmortem."
+
+policy:
+  allow_implicit_invocation: false
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "github"
+      optional: true
+      description: "Optional GitHub MCP server for fetching Actions logs, commits, and Dependabot alerts."
+    - type: "mcp"
+      value: "sentry"
+      optional: true
+      description: "Optional Sentry MCP server for correlated stack traces and breadcrumbs."
+    - type: "mcp"
+      value: "pagerduty"
+      optional: true
+      description: "Optional PagerDuty/alerting MCP server for incident timelines and escalation context."

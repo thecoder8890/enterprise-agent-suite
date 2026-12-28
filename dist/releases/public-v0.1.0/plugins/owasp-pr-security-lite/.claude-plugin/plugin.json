@@ -1,0 +1,9 @@
+{
+  "name": "owasp-pr-security-lite",
+  "version": "0.1.0",
+  "description": "MIT open-core OWASP PR security review skill and read-only security-reviewer subagent.",
+  "author": {
+    "name": "Enterprise Agent Suite Engineering"
+  },
+  "license": "MIT"
+}

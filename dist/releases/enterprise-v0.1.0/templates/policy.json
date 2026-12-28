@@ -1,0 +1,47 @@
+{
+  "$schema": "https://enterprise-agent-suite.local/schemas/guardrail-policy.v1.json",
+  "version": "1.0.0",
+  "mode": "enforce",
+  "tightenOnly": true,
+  "freezeWindows": [
+    {
+      "name": "Q4-Year-End-Freeze",
+      "start": "2026-12-20T00:00:00Z",
+      "end": "2027-01-04T00:00:00Z",
+      "reason": "Year-end production change freeze; emergency break-glass requires VP approval."
+    }
+  ],
+  "prodMarkers": [
+    "\\bprod\\b",
+    "\\bproduction\\b",
+    "\\bmain\\b",
+    "\\bprd\\b",
+    "\\blive\\b"
+  ],
+  "blockedShellPatterns": [
+    "\\bterraform\\s+apply\\b",
+    "\\bterraform\\s+destroy\\b",
+    "\\btofu\\s+apply\\b",
+    "\\btofu\\s+destroy\\b",
+    "\\bkubectl\\s+delete\\b",
+    "\\bkubectl\\s+apply\\b",
+    "\\brm\\s+-rf\\b",
+    "\\bgit\\s+push\\s+.*--force\\b",
+    "\\bgit\\s+push\\s+.*-f(?:\\s|$)",
+    "--no-verify\\b",
+    "\\baws\\s+.*\\s+delete",
+    "\\bgcloud\\s+.*\\s+delete"
+  ],
+  "protectedPaths": [
+    ".github/workflows/",
+    ".gitlab-ci.yml",
+    "terraform.tfstate*",
+    ".env*"
+  ],
+  "alwaysHumanPatterns": [
+    "\\bterraform\\s+state\\s+(rm|mv|push)\\b",
+    "\\baws\\s+(iam|kms|rds|s3api)\\s+(delete|put-bucket-policy|schedule-key-deletion)",
+    "\\bgcloud\\s+(iam|kms|sql|projects)\\s+(delete|remove-iam-policy-binding)",
+    "\\bkubectl\\s+(delete|drain|cordon|replace)\\b"
+  ]
+}

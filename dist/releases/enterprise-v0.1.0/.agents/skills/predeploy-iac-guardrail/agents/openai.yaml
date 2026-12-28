@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pre-Deployment IaC Guardrail"
+  short_description: "Fail-closed IaC workflow enforcing read-only plan/diff/validate, blocking direct cloud mutations, and requiring a Blast-Radius Pre-Deploy Checklist."
+  default_prompt: "Author declarative IaC changes, run read-only plan/validate checks only, and generate the Blast-Radius Pre-Deploy Checklist before opening a PR."
+
+policy:
+  allow_implicit_invocation: false

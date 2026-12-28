@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_MCP_TOKEN}"
+      },
+      "disabled": true,
+      "description": "OPT-IN: Enable only for CI/CD triage or PR workflows to minimize context-window token tax. Requires short-lived GITHUB_MCP_TOKEN env var."
+    },
+    "sentry": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@sentry/mcp-server"],
+      "env": {
+        "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}"
+      },
+      "disabled": true,
+      "description": "OPT-IN: Enable only for incident triage to minimize context-window token tax. Requires short-lived SENTRY_AUTH_TOKEN env var."
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "disabled": true,
+      "description": "OPT-IN: Enable only for browser/UI verification flows to minimize context-window token tax."
+    }
+  }
+}

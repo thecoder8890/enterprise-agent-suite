@@ -1,0 +1,9 @@
+{
+  "name": "enterprise-security-pack",
+  "version": "0.1.0",
+  "description": "MCP cryptographic schema-hash pinning, OWASP AISVS adversarial probes, CycloneDX AIBOM, and MDM policy templates.",
+  "author": {
+    "name": "Enterprise Agent Suite Engineering"
+  },
+  "license": "Commercial"
+}

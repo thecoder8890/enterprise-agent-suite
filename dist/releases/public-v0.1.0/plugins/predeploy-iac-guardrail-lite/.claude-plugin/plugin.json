@@ -1,0 +1,10 @@
+{
+  "name": "predeploy-iac-guardrail-lite",
+  "version": "0.1.0",
+  "description": "MIT open-core fail-closed PreToolUse IaC guardrail hook and safe Terraform/Kubernetes workflow skill.",
+  "author": {
+    "name": "Enterprise Agent Suite Engineering"
+  },
+  "license": "MIT",
+  "hooks": "./hooks/hooks.json"
+}

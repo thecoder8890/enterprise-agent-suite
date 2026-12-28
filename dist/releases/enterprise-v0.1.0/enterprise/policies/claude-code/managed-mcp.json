@@ -1,0 +1,23 @@
+{
+  "_documentation": "Enterprise managed MCP allowlist for Claude Code. Deploy to '/Library/Application Support/ClaudeCode/managed-mcp.json' (macOS) or '/etc/claude-code/managed-mcp.json' (Linux). NOTE: Deploying an empty allowlist ('{\"mcpServers\": {}}') completely disables ALL MCP servers across the organization.",
+  "mcpServers": {
+    "github-gateway": {
+      "type": "http",
+      "url": "<MCP_GATEWAY_URL>/mcp/github",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_MCP_TOKEN}"
+      },
+      "disabled": true,
+      "description": "Opt-in GitHub MCP routed through the inline enterprise MCP gateway with OAuth 2.1 audience scoping and schema-hash pinning."
+    },
+    "sentry-gateway": {
+      "type": "http",
+      "url": "<MCP_GATEWAY_URL>/mcp/sentry",
+      "headers": {
+        "Authorization": "Bearer ${SENTRY_AUTH_TOKEN}"
+      },
+      "disabled": true,
+      "description": "Opt-in Sentry MCP routed through the inline enterprise MCP gateway with OAuth 2.1 audience scoping and schema-hash pinning."
+    }
+  }
+}

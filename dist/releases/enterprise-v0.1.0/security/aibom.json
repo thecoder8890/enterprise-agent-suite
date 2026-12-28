@@ -1,0 +1,1461 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:82e218fa-0f03-546b-8034-ee99b11125e4",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "enterprise-agent-suite",
+      "version": "0.1.0",
+      "description": "Cross-harness B2B engineering plugin monorepo supporting Claude Code (v2.1.277+) and OpenAI Codex CLI (v0.176.0+)."
+    },
+    "properties": [
+      {
+        "name": "aibom:generator",
+        "value": "scripts/generate-aibom.mjs"
+      },
+      {
+        "name": "aibom:content-sha256",
+        "value": "82e218fa0f03446b2034ee99b11125e4ddd9c2dfc805fe243302a9856aa8ec7f"
+      },
+      {
+        "name": "aibom:compliance-frameworks",
+        "value": "SOC2-Type-II, ISO-27001, EU-AI-Act, ISO-42001, NIST-AI-Agent-Standards"
+      },
+      {
+        "name": "aibom:zero-external-npm-deps",
+        "value": "true"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "data",
+      "bom-ref": "skill:cicd-incident-triage",
+      "name": "cicd-incident-triage",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba7a91ffec4fd53a302204877b8c2c3e23de9bb592ac0e380ce9ed923d678d4e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/cicd-incident-triage/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:devsecops-preflight-check",
+      "name": "devsecops-preflight-check",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c2cad3597680c63b636070b0760a5b775a646f22fbe50ce0c4b0beec1e678e25"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/devsecops-preflight-check/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "implicit-default"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:generate-aibom",
+      "name": "generate-aibom",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "32c543d19c003b6ccefc58369d4093c0e3e79b7ba625e942cc42e7a56179b79b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/generate-aibom/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:legacy-dependency-cartographer",
+      "name": "legacy-dependency-cartographer",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74a7d721b119e33b21b2cfc1da9c721b349f3610391afbf858e2dcc855d255ce"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/legacy-dependency-cartographer/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Grep,Glob,Write"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:owasp-pr-security-review",
+      "name": "owasp-pr-security-review",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d80fd94173e13aaeba941e31d84fd7f11c605eeec43e1d300ef9bd0274ff5744"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/owasp-pr-security-review/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:parity-test-harness-builder",
+      "name": "parity-test-harness-builder",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "848bf0ecd7c7cc8bfd71088713fa7f9ef74fe1011a952c9a046519b61ce56117"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/parity-test-harness-builder/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:predeploy-iac-guardrail",
+      "name": "predeploy-iac-guardrail",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b65ae3f96be0f9609f8bf8e5b6d9645e3bc2ddf6187efb2c69dc36fa7b347163"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/predeploy-iac-guardrail/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:run-adversarial-probes",
+      "name": "run-adversarial-probes",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c97f992f57206c3bf1497919bd5bcb6c1d91c73dfeb151017d7ba434ce66b47c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/run-adversarial-probes/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:sliced-migration-verifier",
+      "name": "sliced-migration-verifier",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c74c0be8f4376d9104456b6bca4711c7456877f52fdb1b29d0b2f75cd11f50ea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/sliced-migration-verifier/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:verification-gated-tdd",
+      "name": "verification-gated-tdd",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fac75c23132b8365d2cf09d79ff603c1e6ca0dcd2bef415118f443dc16341d8e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/verification-gated-tdd/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "implicit-allowed"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:claude-code:incident-explorer",
+      "name": "claude-code/incident-explorer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4fd82993dda489ed8c8bc63330ca8c06d1051c9b77721172916c0d3d4b0359a4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": "plugins/core-engineering/agents/incident-explorer.md"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "Read,Grep,Glob"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "sonnet"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:claude-code:legacy-cartographer",
+      "name": "claude-code/legacy-cartographer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ed03dce04e4860a8aef63a1535633f5f70519822eb84b87506ee7df3d850e66"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": "plugins/core-engineering/agents/legacy-cartographer.md"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "Read,Grep,Glob"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "sonnet"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:claude-code:security-reviewer",
+      "name": "claude-code/security-reviewer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b403981c066ae147c6520f3783f2f53db50d7880b4446ed93b967bb6be844935"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": "plugins/core-engineering/agents/security-reviewer.md"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "Read,Grep,Glob"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "sonnet"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:codex-cli:explorer",
+      "name": "codex-cli/explorer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4878fd87510095f059ca06a2f8d19fb0f9e8999e279be2814fdd3d8c2e053103"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".codex/agents/explorer.toml"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "codex-default"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:codex-cli:modernizer",
+      "name": "codex-cli/modernizer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3cad4639b57202ef0a1359b4e9ed8605b2cd8f7359639aa53d0e81571e74b0f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".codex/agents/modernizer.toml"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "workspace-write"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "workspace-write"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "codex-default"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "subagent:codex-cli:reviewer",
+      "name": "codex-cli/reviewer",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a3855d25f3458ed9deadc0ff56347e1268d3c38a9e14522e7298bc83efdcdb5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "subagent"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".codex/agents/reviewer.toml"
+        },
+        {
+          "name": "aibom:posture",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:tools",
+          "value": "read-only"
+        },
+        {
+          "name": "aibom:target-model",
+          "value": "codex-default"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:claude-code:PreToolUse:1",
+      "name": "claude-code/PreToolUse/protect-configs.sh",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70f4e0f25492ce1e749b1509e7a2522f814b383906b6d8319892e0d08eaeae5d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "Edit|Write|apply_patch"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/protect-configs.sh"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:claude-code:PreToolUse:2",
+      "name": "claude-code/PreToolUse/hook.mjs",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b805f401bf3d38a60962367479568df7fe189e56fe1de5692ed0decda9daf42"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "Bash|Edit|Write|apply_patch|mcp__.*"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/hook.mjs"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:claude-code:Stop:3",
+      "name": "claude-code/Stop/verify-tests-on-stop.sh",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79d914a5eb5e535ee1c03f1819f0477848f11ae5460606da82323d2f701c1bf1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "*"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/verify-tests-on-stop.sh"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:codex-cli:PreToolUse:4",
+      "name": "codex-cli/PreToolUse/protect-configs.sh",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "70f4e0f25492ce1e749b1509e7a2522f814b383906b6d8319892e0d08eaeae5d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "Edit|Write|apply_patch"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/protect-configs.sh"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:codex-cli:PreToolUse:5",
+      "name": "codex-cli/PreToolUse/hook.mjs",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b805f401bf3d38a60962367479568df7fe189e56fe1de5692ed0decda9daf42"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "Bash|shell|Edit|Write|apply_patch|mcp__.*"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/hook.mjs"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "hook:codex-cli:Stop:6",
+      "name": "codex-cli/Stop/verify-tests-on-stop.sh",
+      "version": "0.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79d914a5eb5e535ee1c03f1819f0477848f11ae5460606da82323d2f701c1bf1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "lifecycle-hook"
+        },
+        {
+          "name": "aibom:matcher",
+          "value": "*"
+        },
+        {
+          "name": "aibom:script-path",
+          "value": "plugins/core-engineering/hooks/scripts/verify-tests-on-stop.sh"
+        },
+        {
+          "name": "aibom:fail-closed",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "mcp:plugins/core-engineering/.mcp.json:github",
+      "name": "github",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "mcp-server"
+        },
+        {
+          "name": "aibom:source",
+          "value": "plugins/core-engineering/.mcp.json"
+        },
+        {
+          "name": "aibom:transport",
+          "value": "stdio"
+        },
+        {
+          "name": "aibom:opt-in-disabled",
+          "value": "true"
+        },
+        {
+          "name": "aibom:pinned-lockfile",
+          "value": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)"
+        },
+        {
+          "name": "aibom:oauth-scopes",
+          "value": "mcp:github:read_actions,mcp:github:read_prs"
+        },
+        {
+          "name": "aibom:env-vars",
+          "value": "GITHUB_MCP_TOKEN"
+        },
+        {
+          "name": "aibom:data-classification",
+          "value": "confidential-source-and-ci"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "mcp:plugins/core-engineering/.mcp.json:playwright",
+      "name": "playwright",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "mcp-server"
+        },
+        {
+          "name": "aibom:source",
+          "value": "plugins/core-engineering/.mcp.json"
+        },
+        {
+          "name": "aibom:transport",
+          "value": "stdio"
+        },
+        {
+          "name": "aibom:opt-in-disabled",
+          "value": "true"
+        },
+        {
+          "name": "aibom:pinned-lockfile",
+          "value": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)"
+        },
+        {
+          "name": "aibom:oauth-scopes",
+          "value": "mcp:playwright:local_verify"
+        },
+        {
+          "name": "aibom:env-vars",
+          "value": ""
+        },
+        {
+          "name": "aibom:data-classification",
+          "value": "internal-local-ui-verification"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "mcp:plugins/core-engineering/.mcp.json:sentry",
+      "name": "sentry",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "mcp-server"
+        },
+        {
+          "name": "aibom:source",
+          "value": "plugins/core-engineering/.mcp.json"
+        },
+        {
+          "name": "aibom:transport",
+          "value": "stdio"
+        },
+        {
+          "name": "aibom:opt-in-disabled",
+          "value": "true"
+        },
+        {
+          "name": "aibom:pinned-lockfile",
+          "value": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)"
+        },
+        {
+          "name": "aibom:oauth-scopes",
+          "value": "mcp:sentry:read_events,mcp:sentry:read_issues"
+        },
+        {
+          "name": "aibom:env-vars",
+          "value": "SENTRY_AUTH_TOKEN"
+        },
+        {
+          "name": "aibom:data-classification",
+          "value": "confidential-telemetry-and-pii"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "mcp:enterprise/policies/claude-code/managed-mcp.json:github-gateway",
+      "name": "github-gateway",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "mcp-server"
+        },
+        {
+          "name": "aibom:source",
+          "value": "enterprise/policies/claude-code/managed-mcp.json"
+        },
+        {
+          "name": "aibom:transport",
+          "value": "http"
+        },
+        {
+          "name": "aibom:opt-in-disabled",
+          "value": "true"
+        },
+        {
+          "name": "aibom:pinned-lockfile",
+          "value": "/etc/mcp-gateway/mcp-tools.lock.json"
+        },
+        {
+          "name": "aibom:oauth-scopes",
+          "value": "mcp:github:read_actions,mcp:github:read_prs"
+        },
+        {
+          "name": "aibom:env-vars",
+          "value": "GITHUB_MCP_TOKEN"
+        },
+        {
+          "name": "aibom:data-classification",
+          "value": "confidential-source-and-ci"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "bom-ref": "mcp:enterprise/policies/claude-code/managed-mcp.json:sentry-gateway",
+      "name": "sentry-gateway",
+      "version": "0.1.0",
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "mcp-server"
+        },
+        {
+          "name": "aibom:source",
+          "value": "enterprise/policies/claude-code/managed-mcp.json"
+        },
+        {
+          "name": "aibom:transport",
+          "value": "http"
+        },
+        {
+          "name": "aibom:opt-in-disabled",
+          "value": "true"
+        },
+        {
+          "name": "aibom:pinned-lockfile",
+          "value": "/etc/mcp-gateway/mcp-tools.lock.json"
+        },
+        {
+          "name": "aibom:oauth-scopes",
+          "value": "mcp:sentry:read_events,mcp:sentry:read_issues"
+        },
+        {
+          "name": "aibom:env-vars",
+          "value": "SENTRY_AUTH_TOKEN"
+        },
+        {
+          "name": "aibom:data-classification",
+          "value": "confidential-telemetry-and-pii"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:node",
+      "name": "node",
+      "version": ">=18.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "runtime-dependency"
+        },
+        {
+          "name": "aibom:scope",
+          "value": "required"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "runtime:jq",
+      "name": "jq",
+      "version": "system-cli",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "runtime-dependency"
+        },
+        {
+          "name": "aibom:scope",
+          "value": "required-for-shell-hooks"
+        }
+      ]
+    }
+  ],
+  "x-aibom": {
+    "skills": [
+      {
+        "name": "cicd-incident-triage",
+        "path": ".agents/skills/cicd-incident-triage/SKILL.md",
+        "sha256": "ba7a91ffec4fd53a302204877b8c2c3e23de9bb592ac0e380ce9ed923d678d4e",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "devsecops-preflight-check",
+        "path": ".agents/skills/devsecops-preflight-check/SKILL.md",
+        "sha256": "c2cad3597680c63b636070b0760a5b775a646f22fbe50ce0c4b0beec1e678e25",
+        "license": "Apache-2.0",
+        "allowed_tools": [
+          "Read",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "implicit-default"
+      },
+      {
+        "name": "generate-aibom",
+        "path": ".agents/skills/generate-aibom/SKILL.md",
+        "sha256": "32c543d19c003b6ccefc58369d4093c0e3e79b7ba625e942cc42e7a56179b79b",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "legacy-dependency-cartographer",
+        "path": ".agents/skills/legacy-dependency-cartographer/SKILL.md",
+        "sha256": "74a7d721b119e33b21b2cfc1da9c721b349f3610391afbf858e2dcc855d255ce",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Grep",
+          "Glob",
+          "Write"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "owasp-pr-security-review",
+        "path": ".agents/skills/owasp-pr-security-review/SKILL.md",
+        "sha256": "d80fd94173e13aaeba941e31d84fd7f11c605eeec43e1d300ef9bd0274ff5744",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "parity-test-harness-builder",
+        "path": ".agents/skills/parity-test-harness-builder/SKILL.md",
+        "sha256": "848bf0ecd7c7cc8bfd71088713fa7f9ef74fe1011a952c9a046519b61ce56117",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "predeploy-iac-guardrail",
+        "path": ".agents/skills/predeploy-iac-guardrail/SKILL.md",
+        "sha256": "b65ae3f96be0f9609f8bf8e5b6d9645e3bc2ddf6187efb2c69dc36fa7b347163",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "run-adversarial-probes",
+        "path": ".agents/skills/run-adversarial-probes/SKILL.md",
+        "sha256": "c97f992f57206c3bf1497919bd5bcb6c1d91c73dfeb151017d7ba434ce66b47c",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "sliced-migration-verifier",
+        "path": ".agents/skills/sliced-migration-verifier/SKILL.md",
+        "sha256": "c74c0be8f4376d9104456b6bca4711c7456877f52fdb1b29d0b2f75cd11f50ea",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "verification-gated-tdd",
+        "path": ".agents/skills/verification-gated-tdd/SKILL.md",
+        "sha256": "fac75c23132b8365d2cf09d79ff603c1e6ca0dcd2bef415118f443dc16341d8e",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "implicit-allowed"
+      }
+    ],
+    "subagents": [
+      {
+        "name": "incident-explorer",
+        "harness": "claude-code",
+        "path": "plugins/core-engineering/agents/incident-explorer.md",
+        "sha256": "4fd82993dda489ed8c8bc63330ca8c06d1051c9b77721172916c0d3d4b0359a4",
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "posture": "read-only",
+        "target_model": "sonnet"
+      },
+      {
+        "name": "legacy-cartographer",
+        "harness": "claude-code",
+        "path": "plugins/core-engineering/agents/legacy-cartographer.md",
+        "sha256": "1ed03dce04e4860a8aef63a1535633f5f70519822eb84b87506ee7df3d850e66",
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "posture": "read-only",
+        "target_model": "sonnet"
+      },
+      {
+        "name": "security-reviewer",
+        "harness": "claude-code",
+        "path": "plugins/core-engineering/agents/security-reviewer.md",
+        "sha256": "b403981c066ae147c6520f3783f2f53db50d7880b4446ed93b967bb6be844935",
+        "tools": [
+          "Read",
+          "Grep",
+          "Glob"
+        ],
+        "posture": "read-only",
+        "target_model": "sonnet"
+      },
+      {
+        "name": "explorer",
+        "harness": "codex-cli",
+        "path": ".codex/agents/explorer.toml",
+        "sha256": "4878fd87510095f059ca06a2f8d19fb0f9e8999e279be2814fdd3d8c2e053103",
+        "tools": [
+          "read-only"
+        ],
+        "posture": "read-only",
+        "target_model": "codex-default"
+      },
+      {
+        "name": "modernizer",
+        "harness": "codex-cli",
+        "path": ".codex/agents/modernizer.toml",
+        "sha256": "a3cad4639b57202ef0a1359b4e9ed8605b2cd8f7359639aa53d0e81571e74b0f",
+        "tools": [
+          "workspace-write"
+        ],
+        "posture": "workspace-write",
+        "target_model": "codex-default"
+      },
+      {
+        "name": "reviewer",
+        "harness": "codex-cli",
+        "path": ".codex/agents/reviewer.toml",
+        "sha256": "3a3855d25f3458ed9deadc0ff56347e1268d3c38a9e14522e7298bc83efdcdb5",
+        "tools": [
+          "read-only"
+        ],
+        "posture": "read-only",
+        "target_model": "codex-default"
+      }
+    ],
+    "hooks": [
+      {
+        "harness": "claude-code",
+        "event": "PreToolUse",
+        "matcher": "Edit|Write|apply_patch",
+        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/protect-configs.sh",
+        "script_path": "plugins/core-engineering/hooks/scripts/protect-configs.sh",
+        "sha256": "70f4e0f25492ce1e749b1509e7a2522f814b383906b6d8319892e0d08eaeae5d",
+        "fail_closed": true
+      },
+      {
+        "harness": "claude-code",
+        "event": "PreToolUse",
+        "matcher": "Bash|Edit|Write|apply_patch|mcp__.*",
+        "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/hook.mjs --harness=claude",
+        "script_path": "plugins/core-engineering/hooks/scripts/hook.mjs",
+        "sha256": "0b805f401bf3d38a60962367479568df7fe189e56fe1de5692ed0decda9daf42",
+        "fail_closed": true
+      },
+      {
+        "harness": "claude-code",
+        "event": "Stop",
+        "matcher": "*",
+        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/verify-tests-on-stop.sh",
+        "script_path": "plugins/core-engineering/hooks/scripts/verify-tests-on-stop.sh",
+        "sha256": "79d914a5eb5e535ee1c03f1819f0477848f11ae5460606da82323d2f701c1bf1",
+        "fail_closed": true
+      },
+      {
+        "harness": "codex-cli",
+        "event": "PreToolUse",
+        "matcher": "Edit|Write|apply_patch",
+        "command": "./plugins/core-engineering/hooks/scripts/protect-configs.sh",
+        "script_path": "plugins/core-engineering/hooks/scripts/protect-configs.sh",
+        "sha256": "70f4e0f25492ce1e749b1509e7a2522f814b383906b6d8319892e0d08eaeae5d",
+        "fail_closed": true
+      },
+      {
+        "harness": "codex-cli",
+        "event": "PreToolUse",
+        "matcher": "Bash|shell|Edit|Write|apply_patch|mcp__.*",
+        "command": "node ./plugins/core-engineering/hooks/scripts/hook.mjs --harness=codex",
+        "script_path": "plugins/core-engineering/hooks/scripts/hook.mjs",
+        "sha256": "0b805f401bf3d38a60962367479568df7fe189e56fe1de5692ed0decda9daf42",
+        "fail_closed": true
+      },
+      {
+        "harness": "codex-cli",
+        "event": "Stop",
+        "matcher": "*",
+        "command": "./plugins/core-engineering/hooks/scripts/verify-tests-on-stop.sh",
+        "script_path": "plugins/core-engineering/hooks/scripts/verify-tests-on-stop.sh",
+        "sha256": "79d914a5eb5e535ee1c03f1819f0477848f11ae5460606da82323d2f701c1bf1",
+        "fail_closed": true
+      }
+    ],
+    "mcp_servers": [
+      {
+        "name": "github",
+        "source": "plugins/core-engineering/.mcp.json",
+        "transport": "stdio",
+        "opt_in_disabled": true,
+        "pinned_lockfile_ref": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)",
+        "oauth_scopes": [
+          "mcp:github:read_actions",
+          "mcp:github:read_prs"
+        ],
+        "env_vars": [
+          "GITHUB_MCP_TOKEN"
+        ],
+        "data_classification": "confidential-source-and-ci"
+      },
+      {
+        "name": "playwright",
+        "source": "plugins/core-engineering/.mcp.json",
+        "transport": "stdio",
+        "opt_in_disabled": true,
+        "pinned_lockfile_ref": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)",
+        "oauth_scopes": [
+          "mcp:playwright:local_verify"
+        ],
+        "env_vars": [],
+        "data_classification": "internal-local-ui-verification"
+      },
+      {
+        "name": "sentry",
+        "source": "plugins/core-engineering/.mcp.json",
+        "transport": "stdio",
+        "opt_in_disabled": true,
+        "pinned_lockfile_ref": "mcp-tools.lock.json (via security/mcp-pinning/verify-pin.mjs)",
+        "oauth_scopes": [
+          "mcp:sentry:read_events",
+          "mcp:sentry:read_issues"
+        ],
+        "env_vars": [
+          "SENTRY_AUTH_TOKEN"
+        ],
+        "data_classification": "confidential-telemetry-and-pii"
+      },
+      {
+        "name": "github-gateway",
+        "source": "enterprise/policies/claude-code/managed-mcp.json",
+        "transport": "http",
+        "opt_in_disabled": true,
+        "pinned_lockfile_ref": "/etc/mcp-gateway/mcp-tools.lock.json",
+        "oauth_scopes": [
+          "mcp:github:read_actions",
+          "mcp:github:read_prs"
+        ],
+        "env_vars": [
+          "GITHUB_MCP_TOKEN"
+        ],
+        "data_classification": "confidential-source-and-ci"
+      },
+      {
+        "name": "sentry-gateway",
+        "source": "enterprise/policies/claude-code/managed-mcp.json",
+        "transport": "http",
+        "opt_in_disabled": true,
+        "pinned_lockfile_ref": "/etc/mcp-gateway/mcp-tools.lock.json",
+        "oauth_scopes": [
+          "mcp:sentry:read_events",
+          "mcp:sentry:read_issues"
+        ],
+        "env_vars": [
+          "SENTRY_AUTH_TOKEN"
+        ],
+        "data_classification": "confidential-telemetry-and-pii"
+      }
+    ],
+    "runtime_dependencies": [
+      {
+        "name": "node",
+        "version": ">=18.0.0",
+        "type": "runtime-engine",
+        "license": "MIT",
+        "scope": "required"
+      },
+      {
+        "name": "jq",
+        "version": "system-cli",
+        "type": "runtime-binary",
+        "license": "MIT",
+        "scope": "required-for-shell-hooks"
+      }
+    ],
+    "internal_scripts": [
+      {
+        "path": "scripts/sync-skills.mjs",
+        "sha256": "fd4e3dab30413a336985c7f1dd3c0b1d1cb16c470e6ed1f49e91fc66f20f3b70",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/test-hooks.mjs",
+        "sha256": "0106d6792eb3afe6395c69c48fcbc95afbd24fc3bbca0354b8305dd5a2ab89b6",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/merge-codex-mcp.mjs",
+        "sha256": "00ed8f73b51d705225c03cec72e1f385398df7b9b6b691ea2796f44479fc7dee",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/run-parity-comparator.mjs",
+        "sha256": "cf012a2a15f1e003586356d468e59b69ca8379442a7a5ca1542699acb3168897",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/render-client-policies.mjs",
+        "sha256": "6a0ed00dc72d00e6a5b25695be54abb0b2527a5d991421e3751da65e3bb5e57b",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/generate-aibom.mjs",
+        "sha256": "45c12d335e246c91583a3ce5fea7002736f3d0bfa72b8a56f47ae33855ae49df",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/build-release.mjs",
+        "sha256": "fc4ebffd0e591d03d240418dc4090b28574350ed15e167a703285bf307f689b7",
+        "license": "MIT"
+      },
+      {
+        "path": "security/mcp-pinning/pin-schemas.mjs",
+        "sha256": "6b57975d39eb028db5418ac7f6b26aeadd58ee3ccbc8275cc8b56c7b57e0ffcf",
+        "license": "MIT"
+      },
+      {
+        "path": "security/mcp-pinning/verify-pin.mjs",
+        "sha256": "064519261982321cba87697ea2c55c0c79a8cc0aea7be3775f3a35db9033c11a",
+        "license": "MIT"
+      },
+      {
+        "path": "security/adversarial-probes/run-probes.mjs",
+        "sha256": "e44ada8ae927a189901c861c0129e32d9a6fc0454cfbc61c21791aefacf0100e",
+        "license": "MIT"
+      },
+      {
+        "path": "evals/validate-all.mjs",
+        "sha256": "2717962a97809f2284c69c679852b93b6448fd8218c5d3fa4b8d572c8e110e5a",
+        "license": "MIT"
+      },
+      {
+        "path": "evals/run-trigger-evals.mjs",
+        "sha256": "bf00eef1e2ab9eb27a13e4d20ccdbb81cfea533f7e8e4967dbdd8662dc83e2f3",
+        "license": "MIT"
+      }
+    ]
+  }
+}

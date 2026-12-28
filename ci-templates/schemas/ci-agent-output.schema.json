@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Headless CI Agent Output Schema",
+  "description": "Strict structured output contract for headless Claude Code and OpenAI Codex CLI CI/CD runs. Disallows additional properties at every object level to prevent unvalidated field injection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "summary",
+    "files_modified",
+    "security_findings",
+    "tests_executed",
+    "diff_line_count",
+    "model_used"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["pass", "fail", "blocked", "needs_human_review"],
+      "description": "Overall deterministic outcome of the headless agent run."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Concise executive summary of findings, verification results, and recommended actions."
+    },
+    "files_modified": {
+      "type": "array",
+      "description": "Repository-relative paths modified by the agent run (must be empty in read-only review mode).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "security_findings": {
+      "type": "array",
+      "description": "Structured security findings identified during static and semantic review.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "file",
+          "line",
+          "title",
+          "remediation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable finding identifier (e.g., OWASP-A01-01, SEMGREP-SQLI-01)."
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "info"]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "description": "OWASP / CWE / SAST category."
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Repository-relative file path."
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "1-indexed line number, or 0 if file-level."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "remediation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          }
+        }
+      }
+    },
+    "tests_executed": {
+      "type": "array",
+      "description": "Verification commands executed during the run and their outcomes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["command", "passed", "exit_code"],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "exit_code": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "diff_line_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total added + deleted lines across all modified files (must be 0 in read-only review mode)."
+    },
+    "model_used": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._:/-]+$",
+      "description": "Exact pinned model identifier used to produce this output."
+    }
+  }
+}

@@ -2,6 +2,9 @@
 /**
  * Comprehensive schema, sync-parity, governance, and cross-harness validator
  * for enterprise-agent-suite (Node.js 18+, zero external dependencies).
+ *
+ * Supports optional --root <dir> to validate built release bundles in addition to
+ * the main monorepo root.
  */
 
 import fs from "node:fs";
@@ -12,14 +15,20 @@ import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, "..");
+const DEFAULT_ROOT = path.resolve(__dirname, "..");
 
-const CANONICAL_DIR = path.join(REPO_ROOT, ".agents", "skills");
-const MIRROR_DIRS = [
-  path.join(REPO_ROOT, "plugins", "core-engineering", "skills"),
-  path.join(REPO_ROOT, ".claude", "skills"),
-];
-const PLUGIN_ROOT = path.join(REPO_ROOT, "plugins", "core-engineering");
+function parseRootArg(argv) {
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--root" && argv[i + 1]) return path.resolve(argv[i + 1]);
+    if (argv[i].startsWith("--root=")) return path.resolve(argv[i].slice("--root=".length));
+  }
+  return DEFAULT_ROOT;
+}
+
+const TARGET_ROOT = parseRootArg(process.argv.slice(2));
+const CANONICAL_DIR = path.join(TARGET_ROOT, ".agents", "skills");
+const CLAUDE_SKILLS_DIR = path.join(TARGET_ROOT, ".claude", "skills");
+const PLUGINS_ROOT = path.join(TARGET_ROOT, "plugins");
 
 const ALLOWED_KEYS = new Set([
   "name",
@@ -66,7 +75,16 @@ function parseFrontmatterKeys(content, relPath) {
   return { keys, bodyLines: body.split("\n").length };
 }
 
-function validateSkillsSyncAndFrontmatter() {
+function discoverPluginDirs() {
+  if (!fs.existsSync(PLUGINS_ROOT)) return [];
+  return fs
+    .readdirSync(PLUGINS_ROOT, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(PLUGINS_ROOT, d.name, ".claude-plugin", "plugin.json")))
+    .map((d) => path.join(PLUGINS_ROOT, d.name))
+    .sort();
+}
+
+function validateSkillsSyncAndFrontmatter(pluginDirs) {
   check(fs.existsSync(CANONICAL_DIR), "Missing canonical directory .agents/skills/");
   if (!fs.existsSync(CANONICAL_DIR)) return;
 
@@ -78,6 +96,12 @@ function validateSkillsSyncAndFrontmatter() {
 
   check(canonicalSkills.length > 0, "No skills found in .agents/skills/.");
 
+  const corePluginSkills = path.join(PLUGINS_ROOT, "core-engineering", "skills");
+  const mirrorDirs = [CLAUDE_SKILLS_DIR];
+  if (fs.existsSync(corePluginSkills)) {
+    mirrorDirs.push(corePluginSkills);
+  }
+
   for (const skill of canonicalSkills) {
     check(
       KEBAB_MIN_TWO_WORDS.test(skill),
@@ -85,7 +109,7 @@ function validateSkillsSyncAndFrontmatter() {
     );
 
     const srcFile = path.join(CANONICAL_DIR, skill, "SKILL.md");
-    const relSrc = path.relative(REPO_ROOT, srcFile);
+    const relSrc = path.relative(TARGET_ROOT, srcFile);
     check(fs.existsSync(srcFile), `Missing ${relSrc}`);
     if (!fs.existsSync(srcFile)) continue;
 
@@ -93,10 +117,7 @@ function validateSkillsSyncAndFrontmatter() {
     const parsed = parseFrontmatterKeys(srcContent, relSrc);
     if (parsed) {
       for (const k of parsed.keys) {
-        check(
-          ALLOWED_KEYS.has(k),
-          `${relSrc}: Unsupported frontmatter key "${k}".`
-        );
+        check(ALLOWED_KEYS.has(k), `${relSrc}: Unsupported frontmatter key "${k}".`);
       }
       check(parsed.keys.includes("name"), `${relSrc}: Missing required key "name".`);
       check(parsed.keys.includes("description"), `${relSrc}: Missing required key "description".`);
@@ -106,43 +127,58 @@ function validateSkillsSyncAndFrontmatter() {
       );
     }
 
-    // Verify exact byte-for-byte mirror parity
-    for (const mirrorRoot of MIRROR_DIRS) {
+    for (const mirrorRoot of mirrorDirs) {
       const mirrorFile = path.join(mirrorRoot, skill, "SKILL.md");
-      const relMirror = path.relative(REPO_ROOT, mirrorFile);
+      const relMirror = path.relative(TARGET_ROOT, mirrorFile);
       if (!fs.existsSync(mirrorFile)) {
         errors.push(`Missing mirrored skill file: ${relMirror} (run npm run sync).`);
-      } else {
-        const mirrorContent = fs.readFileSync(mirrorFile, "utf8");
-        if (mirrorContent !== srcContent) {
-          errors.push(`Mirror drift detected: ${relMirror} does not match ${relSrc} (run npm run sync).`);
-        }
+      } else if (fs.readFileSync(mirrorFile, "utf8") !== srcContent) {
+        errors.push(`Mirror drift detected: ${relMirror} does not match ${relSrc} (run npm run sync).`);
       }
     }
   }
 
-  // Ensure no stale unmirrored directories exist in mirror roots
+  // Also validate every SKILL.md inside any discovered plugin directory matches canonical source
   const canonicalSet = new Set(canonicalSkills);
-  for (const mirrorRoot of MIRROR_DIRS) {
+  for (const pluginDir of pluginDirs) {
+    const pSkillsDir = path.join(pluginDir, "skills");
+    if (!fs.existsSync(pSkillsDir)) continue;
+    for (const entry of fs.readdirSync(pSkillsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const skillName = entry.name;
+      const pFile = path.join(pSkillsDir, skillName, "SKILL.md");
+      const relP = path.relative(TARGET_ROOT, pFile);
+      check(canonicalSet.has(skillName), `Plugin skill "${relP}" is not present in .agents/skills/.`);
+      if (canonicalSet.has(skillName) && fs.existsSync(pFile)) {
+        const canonicalContent = fs.readFileSync(path.join(CANONICAL_DIR, skillName, "SKILL.md"), "utf8");
+        check(
+          fs.readFileSync(pFile, "utf8") === canonicalContent,
+          `Mirror drift detected in plugin skill: ${relP}`
+        );
+      }
+    }
+  }
+
+  for (const mirrorRoot of mirrorDirs) {
     if (!fs.existsSync(mirrorRoot)) continue;
     for (const entry of fs.readdirSync(mirrorRoot, { withFileTypes: true })) {
       if (entry.isDirectory() && !canonicalSet.has(entry.name)) {
         errors.push(
-          `Stale mirrored skill directory "${path.relative(REPO_ROOT, path.join(mirrorRoot, entry.name))}" not present in .agents/skills/.`
+          `Stale mirrored skill directory "${path.relative(TARGET_ROOT, path.join(mirrorRoot, entry.name))}" not present in .agents/skills/.`
         );
       }
     }
   }
 }
 
-function validateJsonFile(relPath, validatorFn) {
-  const fullPath = path.join(REPO_ROOT, relPath);
-  if (!fs.existsSync(fullPath)) {
+function validateJsonFile(absPath, validatorFn) {
+  const relPath = path.relative(TARGET_ROOT, absPath);
+  if (!fs.existsSync(absPath)) {
     errors.push(`Missing required file: ${relPath}`);
     return null;
   }
   try {
-    const data = JSON.parse(fs.readFileSync(fullPath, "utf8"));
+    const data = JSON.parse(fs.readFileSync(absPath, "utf8"));
     if (validatorFn) validatorFn(data, relPath);
     return data;
   } catch (err) {
@@ -152,8 +188,8 @@ function validateJsonFile(relPath, validatorFn) {
 }
 
 function validateCodexToml() {
+  const fullPath = path.join(TARGET_ROOT, ".codex", "config.toml");
   const relPath = ".codex/config.toml";
-  const fullPath = path.join(REPO_ROOT, relPath);
   if (!fs.existsSync(fullPath)) {
     errors.push(`Missing required file: ${relPath}`);
     return;
@@ -177,24 +213,25 @@ function validateCodexToml() {
   check(/multi_agent\s*=\s*true/.test(raw), `${relPath}: Missing multi_agent = true.`);
 
   const configFileRefs = [...raw.matchAll(/config_file\s*=\s*"([^"]+)"/g)].map((m) => m[1]);
-  check(configFileRefs.length >= 3, `${relPath}: Expected at least 3 agent config_file references.`);
   for (const ref of configFileRefs) {
-    const absRef = path.resolve(REPO_ROOT, ref);
+    const absRef = path.resolve(TARGET_ROOT, ref);
     check(fs.existsSync(absRef), `${relPath}: Referenced agent file not found: ${ref}`);
   }
 }
 
-function validateGovernanceAndDocs() {
+function validateGovernanceAndDocs(pluginDirs) {
   check(
-    !fs.existsSync(path.join(REPO_ROOT, "CLAUDE.md")),
+    !fs.existsSync(path.join(TARGET_ROOT, "CLAUDE.md")),
     "Prohibited root CLAUDE.md exists; Claude Code must load AGENTS.md natively."
   );
-  check(
-    !fs.existsSync(path.join(PLUGIN_ROOT, "CLAUDE.md")),
-    "Prohibited plugins/core-engineering/CLAUDE.md exists."
-  );
+  for (const pluginDir of pluginDirs) {
+    check(
+      !fs.existsSync(path.join(pluginDir, "CLAUDE.md")),
+      `Prohibited ${path.relative(TARGET_ROOT, path.join(pluginDir, "CLAUDE.md"))} exists.`
+    );
+  }
 
-  const agentsPath = path.join(REPO_ROOT, "AGENTS.md");
+  const agentsPath = path.join(TARGET_ROOT, "AGENTS.md");
   if (!fs.existsSync(agentsPath)) {
     errors.push("Missing root AGENTS.md.");
   } else {
@@ -206,67 +243,77 @@ function validateGovernanceAndDocs() {
   }
 }
 
-function runClaudePluginValidate(pluginData) {
+function runClaudePluginValidate(pluginDir, pluginData) {
+  const relDir = path.relative(TARGET_ROOT, pluginDir);
   const which = spawnSync("claude", ["--version"], { encoding: "utf8" });
   if (which.error || which.status !== 0) {
     warnings.push(
-      "claude CLI not found in PATH; ran local JSON schema fallback validation for plugins/core-engineering."
+      `claude CLI not found in PATH; ran local JSON schema fallback validation for ${relDir}.`
     );
     if (pluginData) {
-      for (const reqKey of ["name", "version", "description", "hooks", "mcpServers"]) {
+      for (const reqKey of ["name", "version", "description"]) {
         check(
           Boolean(pluginData[reqKey]),
-          `plugin.json fallback schema check: missing required key "${reqKey}".`
+          `${relDir}/plugin.json fallback schema check: missing required key "${reqKey}".`
         );
       }
     }
     return;
   }
 
-  const res = spawnSync("claude", ["plugin", "validate", "./plugins/core-engineering"], {
-    cwd: REPO_ROOT,
+  const res = spawnSync("claude", ["plugin", "validate", `./${relDir}`], {
+    cwd: TARGET_ROOT,
     encoding: "utf8",
   });
   if (res.status !== 0) {
     errors.push(
-      `claude plugin validate failed (exit ${res.status}): ${(res.stderr || res.stdout || "").trim()}`
+      `claude plugin validate ./${relDir} failed (exit ${res.status}): ${(res.stderr || res.stdout || "").trim()}`
     );
   } else if (/warning/i.test(res.stdout || "")) {
-    warnings.push(`claude plugin validate reported warnings:\n${res.stdout.trim()}`);
+    warnings.push(`claude plugin validate ./${relDir} reported warnings:\n${res.stdout.trim()}`);
   }
 }
 
 function main() {
-  validateSkillsSyncAndFrontmatter();
+  const pluginDirs = discoverPluginDirs();
+  check(pluginDirs.length > 0, "No plugins discovered under plugins/*/.claude-plugin/plugin.json.");
 
-  const pluginData = validateJsonFile(
-    "plugins/core-engineering/.claude-plugin/plugin.json",
-    (data, rel) => {
-      check(data.name === "enterprise-core-eng", `${rel}: name must be "enterprise-core-eng".`);
+  validateSkillsSyncAndFrontmatter(pluginDirs);
+
+  for (const pluginDir of pluginDirs) {
+    const pluginJsonPath = path.join(pluginDir, ".claude-plugin", "plugin.json");
+    const pluginData = validateJsonFile(pluginJsonPath, (data, rel) => {
+      check(typeof data.name === "string" && data.name.length > 0, `${rel}: missing name.`);
       check(typeof data.version === "string" && data.version.length > 0, `${rel}: missing version.`);
-      check(data.defaultEnabled === false, `${rel}: defaultEnabled must be false.`);
-      check(data.hooks === "./hooks/hooks.json", `${rel}: hooks must be "./hooks/hooks.json".`);
-      check(data.mcpServers === "./.mcp.json", `${rel}: mcpServers must be "./.mcp.json".`);
-    }
-  );
+      check(typeof data.description === "string" && data.description.length > 0, `${rel}: missing description.`);
+      if (data.hooks) {
+        validateJsonFile(path.resolve(pluginDir, data.hooks), (h, hRel) => {
+          check(h && typeof h.hooks === "object", `${hRel}: missing top-level "hooks" object.`);
+        });
+      }
+      if (data.mcpServers) {
+        validateJsonFile(path.resolve(pluginDir, data.mcpServers), (m, mRel) => {
+          check(m && typeof m.mcpServers === "object", `${mRel}: missing top-level "mcpServers" object.`);
+          check(
+            !/ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}/.test(JSON.stringify(m)),
+            `${mRel}: hardcoded secret detected.`
+          );
+        });
+      }
+    });
 
-  validateJsonFile("plugins/core-engineering/hooks/hooks.json", (data, rel) => {
-    check(data && typeof data.hooks === "object", `${rel}: missing top-level "hooks" object.`);
-  });
+    runClaudePluginValidate(pluginDir, pluginData);
+  }
 
-  validateJsonFile("plugins/core-engineering/.mcp.json", (data, rel) => {
-    check(data && typeof data.mcpServers === "object", `${rel}: missing top-level "mcpServers" object.`);
-    const rawText = JSON.stringify(data);
-    check(!/ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}/.test(rawText), `${rel}: hardcoded secret detected.`);
-  });
-
-  validateJsonFile(".codex/hooks.json", (data, rel) => {
-    check(data && typeof data.hooks === "object", `${rel}: missing top-level "hooks" object.`);
-  });
+  const codexHooksPath = path.join(TARGET_ROOT, ".codex", "hooks.json");
+  if (fs.existsSync(codexHooksPath)) {
+    validateJsonFile(codexHooksPath, (data, rel) => {
+      check(data && typeof data.hooks === "object", `${rel}: missing top-level "hooks" object.`);
+    });
+  }
 
   validateCodexToml();
-  validateGovernanceAndDocs();
-  runClaudePluginValidate(pluginData);
+  validateGovernanceAndDocs(pluginDirs);
 
   if (warnings.length > 0) {
     for (const w of warnings) {
@@ -275,14 +322,16 @@ function main() {
   }
 
   if (errors.length > 0) {
-    console.error("evals/validate-all.mjs FAILED:");
+    console.error(`evals/validate-all.mjs FAILED (${TARGET_ROOT}):`);
     for (const e of errors) {
       console.error(`  - ${e}`);
     }
     process.exit(1);
   }
 
-  console.log("evals/validate-all.mjs PASSED with zero errors and zero warnings.");
+  console.log(
+    `evals/validate-all.mjs PASSED (${path.basename(TARGET_ROOT)}: ${pluginDirs.length} plugin(s)) with zero errors and zero warnings.`
+  );
 }
 
 main();

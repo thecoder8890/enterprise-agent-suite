@@ -293,6 +293,8 @@ function collectRuntimeDependencies() {
     "scripts/run-parity-comparator.mjs",
     "scripts/render-client-policies.mjs",
     "scripts/generate-aibom.mjs",
+    "scripts/build-release.mjs",
+    "ci-templates/scripts/enforce-diff-budget.mjs",
     "security/mcp-pinning/pin-schemas.mjs",
     "security/mcp-pinning/verify-pin.mjs",
     "security/adversarial-probes/run-probes.mjs",

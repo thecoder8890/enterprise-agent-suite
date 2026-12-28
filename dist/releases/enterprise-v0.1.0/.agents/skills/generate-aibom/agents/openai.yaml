@@ -1,0 +1,7 @@
+interface:
+  display_name: "Generate AIBOM (CycloneDX)"
+  short_description: "Generate security/aibom.json and security/AIBOM.md, diff against baseline, and flag new endpoints, hooks, or elevated permissions for CISO review."
+  default_prompt: "Run node scripts/generate-aibom.mjs, diff security/aibom.json against HEAD, and summarize any new external endpoints, hooks, or elevated tool permissions for CISO review."
+
+policy:
+  allow_implicit_invocation: false

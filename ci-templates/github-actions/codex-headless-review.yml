@@ -1,0 +1,183 @@
+name: Codex Headless Review (Hardened)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      sandbox_mode:
+        description: "Codex sandbox mode (read-only recommended for PR review)"
+        required: false
+        default: "read-only"
+        type: choice
+        options:
+          - read-only
+          - workspace-write
+      max_files:
+        description: "Maximum modified files allowed by diff budget"
+        required: false
+        default: "10"
+        type: string
+      max_lines:
+        description: "Maximum added+deleted lines allowed by diff budget"
+        required: false
+        default: "400"
+        type: string
+
+# Least-privilege token scope; never grant write access to contents or workflows
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: codex-headless-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Explicit pinned model version to prevent silent upstream auto-migrations
+  CODEX_MODEL: "gpt-5.3-codex-2026-06-01"
+  CODEX_CLI_VERSION: "0.176.0"
+  CODEX_SANDBOX_MODE: ${{ inputs.sandbox_mode || 'read-only' }}
+  DIFF_MAX_FILES: ${{ inputs.max_files || '10' }}
+  DIFF_MAX_LINES: ${{ inputs.max_lines || '400' }}
+  ALLOW_LOCKFILES: "false"
+
+jobs:
+  codex-headless-review:
+    name: Headless Codex Exec Review & Budget Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Block untrusted fork PRs unless explicitly approved via maintainer label
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository ||
+      contains(github.event.pull_request.labels.*.name, 'ci:approved-fork')
+
+    steps:
+      - name: Checkout repository (full history for deterministic base diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify pinned Codex model identifier
+        run: |
+          set -euo pipefail
+          if [[ -z "${CODEX_MODEL}" || "${CODEX_MODEL}" == *"latest"* || "${CODEX_MODEL}" == "auto" ]]; then
+            echo "::error::CODEX_MODEL must be explicitly pinned to a dated/versioned model ID (got: '${CODEX_MODEL}')."
+            exit 2
+          fi
+          echo "Using pinned Codex model: ${CODEX_MODEL} (sandbox=${CODEX_SANDBOX_MODE})"
+
+      - name: Enforce deterministic PR diff budget before agent execution
+        run: |
+          set -euo pipefail
+          BASE_REF="${{ github.event.pull_request.base.sha || 'HEAD~1' }}"
+          HEAD_REF="${{ github.event.pull_request.head.sha || 'HEAD' }}"
+          EXTRA_ARGS=""
+          if [[ "${ALLOW_LOCKFILES}" == "true" ]]; then
+            EXTRA_ARGS="--allow-lockfiles"
+          fi
+          node ci-templates/scripts/enforce-diff-budget.mjs \
+            --base "${BASE_REF}" \
+            --head "${HEAD_REF}" \
+            --max-files "${DIFF_MAX_FILES}" \
+            --max-lines "${DIFF_MAX_LINES}" \
+            ${EXTRA_ARGS}
+
+      - name: Install pinned OpenAI Codex CLI
+        run: |
+          set -euo pipefail
+          npm install --global "@openai/codex@${CODEX_CLI_VERSION}"
+          codex --version
+
+      - name: Run single-invocation headless Codex exec (--cloud --json --output-schema)
+        id: codex_exec
+        env:
+          OPENAI_API_KEY: ${{ secrets.CODEX_CI_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/codex-audit
+
+          # Scrub unnecessary CI/cloud tokens from the agent execution environment
+          env -i \
+            PATH="${PATH}" \
+            HOME="${HOME}" \
+            OPENAI_API_KEY="${OPENAI_API_KEY}" \
+            CODEX_MODEL="${CODEX_MODEL}" \
+            codex exec \
+              --cloud \
+              --json \
+              --model "${CODEX_MODEL}" \
+              --sandbox "${CODEX_SANDBOX_MODE}" \
+              --ask-for-approval never \
+              --output-schema ci-templates/schemas/ci-agent-output.schema.json \
+              --output-last-message artifacts/codex-audit/agent-output.json \
+              "Perform a read-only OWASP security, correctness, and architecture review of the current pull request diff. Do not modify files or disable security controls. Return strictly valid JSON conforming to the output schema." \
+              > artifacts/codex-audit/codex-events.jsonl
+
+      - name: Parse structured JSON output with jq & enforce safety budgets
+        id: parse_budget
+        run: |
+          set -euo pipefail
+          OUT="artifacts/codex-audit/agent-output.json"
+          if [[ ! -s "${OUT}" ]]; then
+            echo "::error::Missing or empty structured output at ${OUT}"
+            exit 2
+          fi
+
+          STATUS="$(jq -er '.status' "${OUT}")"
+          MODEL_USED="$(jq -er '.model_used' "${OUT}")"
+          FILES_COUNT="$(jq -er '.files_modified | length' "${OUT}")"
+          DIFF_LINES="$(jq -er '.diff_line_count' "${OUT}")"
+          CRITICAL_COUNT="$(jq -er '[.security_findings[] | select(.severity == "critical" or .severity == "high")] | length' "${OUT}")"
+          SUMMARY="$(jq -er '.summary' "${OUT}")"
+
+          echo "status=${STATUS}" >> "${GITHUB_OUTPUT}"
+          echo "model_used=${MODEL_USED}" >> "${GITHUB_OUTPUT}"
+          echo "files_count=${FILES_COUNT}" >> "${GITHUB_OUTPUT}"
+          echo "diff_lines=${DIFF_LINES}" >> "${GITHUB_OUTPUT}"
+          echo "critical_high_count=${CRITICAL_COUNT}" >> "${GITHUB_OUTPUT}"
+
+          echo "Codex Review Status: ${STATUS} | Model: ${MODEL_USED} | Files Modified: ${FILES_COUNT} | Diff Lines: ${DIFF_LINES} | Critical/High Findings: ${CRITICAL_COUNT}"
+          echo "Summary: ${SUMMARY}"
+
+          if [[ "${CODEX_SANDBOX_MODE}" == "read-only" ]] && (( FILES_COUNT > 0 || DIFF_LINES > 0 )); then
+            echo "::error::Read-only review mode violated: agent reported files_modified=${FILES_COUNT}, diff_line_count=${DIFF_LINES}."
+            exit 2
+          fi
+
+          if (( FILES_COUNT > DIFF_MAX_FILES )); then
+            echo "::error::Agent files_modified (${FILES_COUNT}) exceeded safety budget (${DIFF_MAX_FILES})."
+            exit 2
+          fi
+
+          if (( DIFF_LINES > DIFF_MAX_LINES )); then
+            echo "::error::Agent diff_line_count (${DIFF_LINES}) exceeded safety budget (${DIFF_MAX_LINES})."
+            exit 2
+          fi
+
+          # Also verify actual git working tree diff budget (never trust self-reported counts alone)
+          node ci-templates/scripts/enforce-diff-budget.mjs \
+            --working-tree \
+            --max-files "${DIFF_MAX_FILES}" \
+            --max-lines "${DIFF_MAX_LINES}"
+
+          if [[ "${STATUS}" == "fail" || "${STATUS}" == "blocked" ]] || (( CRITICAL_COUNT > 0 )); then
+            echo "::error::Codex headless review failed security/verification gate (status=${STATUS}, critical_or_high=${CRITICAL_COUNT})."
+            exit 2
+          fi
+
+      - name: Archive full JSON audit artifact (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-headless-review-audit-${{ github.run_id }}
+          path: artifacts/codex-audit/
+          retention-days: 90
+          if-no-files-found: warn

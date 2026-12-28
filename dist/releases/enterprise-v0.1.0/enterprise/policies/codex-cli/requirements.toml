@@ -1,0 +1,63 @@
+# Enterprise Managed Requirements for OpenAI Codex CLI
+# Deploy to /etc/codex/requirements.toml (Linux/macOS) or via macOS MDM managed preferences.
+# NOTE: allowed_login_methods and allowed_chatgpt_workspaces MUST be deployed locally
+# under /etc/codex/requirements.toml or via macOS MDM to enforce non-overridable org auth.
+
+allowed_login_methods = ["chatgpt"]
+allowed_chatgpt_workspaces = ["<WORKSPACE_UUID>"]
+
+# Block dangerous permission profiles and restrict approval/sandbox modes
+allowed_approval_policies = ["on-request", "untrusted"]
+allowed_sandbox_modes = ["read-only", "workspace-write"]
+
+# Guaranteed human review: explicitly disable Codex auto_review auto-approving prompt rules
+allowed_approvals_reviewers = ["user"]
+
+# Lock hooks to admin-managed hooks only
+allow_managed_hooks_only = true
+
+[allowed_permission_profiles]
+":danger-full-access" = false
+
+[permissions.filesystem]
+deny_read = [
+  "/**/*.env",
+  "/**/*.env.*",
+  "~/.ssh",
+  "~/.aws",
+]
+
+[shell_environment_policy]
+inherit = "core"
+exclude = [
+  "AWS_*",
+  "*_TOKEN",
+  "*_SECRET",
+  "*_KEY",
+]
+
+[rules]
+prefix_rules = [
+  { pattern = ["terraform", "destroy"], decision = "forbidden", justification = "Direct infrastructure destruction is prohibited from local CLI sessions." },
+  { pattern = ["terraform", "apply"], decision = "forbidden", justification = "Apply Terraform changes only through governed CI/CD pipelines." },
+  { pattern = ["tofu", "destroy"], decision = "forbidden", justification = "Direct OpenTofu destruction is prohibited from local CLI sessions." },
+  { pattern = ["kubectl", "delete"], decision = "forbidden", justification = "Direct Kubernetes resource deletion is prohibited from local CLI sessions." },
+  { pattern = ["rm", "-rf"], decision = "forbidden", justification = "Recursive force deletion is forbidden under enterprise policy." },
+  { pattern = ["git", "push", "--force"], decision = "forbidden", justification = "Force-pushing shared branches is forbidden." },
+  { pattern = ["git", "commit", "--no-verify"], decision = "forbidden", justification = "Bypassing git hooks is forbidden." },
+]
+
+[marketplaces]
+restrict_to_allowed_sources = true
+allowed_sources = ["<PRIVATE_MARKETPLACE_GIT_URL>"]
+
+[mcp_servers.github]
+identity = { url = "<MCP_GATEWAY_URL>/mcp/github" }
+
+[mcp_servers.sentry]
+identity = { url = "<MCP_GATEWAY_URL>/mcp/sentry" }
+
+[otel]
+exporter = "otlp"
+endpoint = "<OTLP_ENDPOINT>"
+log_user_prompt = false

@@ -1,8 +1,8 @@
 # AI Bill of Materials (AIBOM) — enterprise-agent-suite
 
 - **Format**: CycloneDX 1.6 (`security/aibom.json`)
-- **Deterministic Serial**: `urn:uuid:23708170-0518-587c-8548-2fe9a70cffb2`
-- **Content Fingerprint (SHA-256)**: `237081700518687c75482fe9a70cffb2bb31c09d4a4257e7ad67b9c0616a0cc8`
+- **Deterministic Serial**: `urn:uuid:6a0a8233-cc94-5e63-8eaf-dbf868972760`
+- **Content Fingerprint (SHA-256)**: `6a0a8233cc949e636eafdbf868972760a616530961719f0e618136dc7e106ae9`
 - **Compliance Alignment**: SOC 2 Type II, ISO 27001, EU AI Act, ISO 42001, NIST AI Agent Standards
 - **Inventory Totals**: 10 skills · 6 subagents · 6 lifecycle hooks · 5 MCP server definitions · 2 runtime dependencies
 
@@ -64,9 +64,11 @@
 | `merge-codex-mcp.mjs` | `scripts/merge-codex-mcp.mjs` (`00ed8f73b51d`) | first-party-script | MIT |
 | `run-parity-comparator.mjs` | `scripts/run-parity-comparator.mjs` (`cf012a2a15f1`) | first-party-script | MIT |
 | `render-client-policies.mjs` | `scripts/render-client-policies.mjs` (`6a0ed00dc72d`) | first-party-script | MIT |
-| `generate-aibom.mjs` | `scripts/generate-aibom.mjs` (`47ad861c5cfe`) | first-party-script | MIT |
+| `generate-aibom.mjs` | `scripts/generate-aibom.mjs` (`d826d0a5071f`) | first-party-script | MIT |
+| `build-release.mjs` | `scripts/build-release.mjs` (`fc4ebffd0e59`) | first-party-script | MIT |
+| `enforce-diff-budget.mjs` | `ci-templates/scripts/enforce-diff-budget.mjs` (`3b6b56728d1d`) | first-party-script | MIT |
 | `pin-schemas.mjs` | `security/mcp-pinning/pin-schemas.mjs` (`6b57975d39eb`) | first-party-script | MIT |
 | `verify-pin.mjs` | `security/mcp-pinning/verify-pin.mjs` (`064519261982`) | first-party-script | MIT |
 | `run-probes.mjs` | `security/adversarial-probes/run-probes.mjs` (`e44ada8ae927`) | first-party-script | MIT |
-| `validate-all.mjs` | `evals/validate-all.mjs` (`79dc52eb1dbe`) | first-party-script | MIT |
+| `validate-all.mjs` | `evals/validate-all.mjs` (`2717962a9780`) | first-party-script | MIT |
 | `run-trigger-evals.mjs` | `evals/run-trigger-evals.mjs` (`bf00eef1e2ab`) | first-party-script | MIT |

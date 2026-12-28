@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:23708170-0518-587c-8548-2fe9a70cffb2",
+  "serialNumber": "urn:uuid:6a0a8233-cc94-5e63-8eaf-dbf868972760",
   "version": 1,
   "metadata": {
     "component": {
@@ -17,7 +17,7 @@
       },
       {
         "name": "aibom:content-sha256",
-        "value": "237081700518687c75482fe9a70cffb2bb31c09d4a4257e7ad67b9c0616a0cc8"
+        "value": "6a0a8233cc949e636eafdbf868972760a616530961719f0e618136dc7e106ae9"
       },
       {
         "name": "aibom:compliance-frameworks",
@@ -1423,7 +1423,17 @@
       },
       {
         "path": "scripts/generate-aibom.mjs",
-        "sha256": "47ad861c5cfe24bdc3b52260cd8aab42e32b47e26bd8b7c9f85a5ce361cf6792",
+        "sha256": "d826d0a5071f746f6840fa3addc9e9f09ee5dab091b8fd44324f8db29c6f34df",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/build-release.mjs",
+        "sha256": "fc4ebffd0e591d03d240418dc4090b28574350ed15e167a703285bf307f689b7",
+        "license": "MIT"
+      },
+      {
+        "path": "ci-templates/scripts/enforce-diff-budget.mjs",
+        "sha256": "3b6b56728d1db1e74a20d6f3037754ce4dddbbd8fe84196f33feb24d5b07f1a5",
         "license": "MIT"
       },
       {
@@ -1443,7 +1453,7 @@
       },
       {
         "path": "evals/validate-all.mjs",
-        "sha256": "79dc52eb1dbe9cd1f956e15c00bbce2b16bf589b3a2506c583b70d48b3d691aa",
+        "sha256": "2717962a97809f2284c69c679852b93b6448fd8218c5d3fa4b8d572c8e110e5a",
         "license": "MIT"
       },
       {
