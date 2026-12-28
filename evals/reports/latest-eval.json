@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T08:22:13.802Z",
+  "generated_at": "2026-12-28T10:07:05.601Z",
   "passed": true,
   "targets": {
     "min_precision": 0.9,
@@ -25,6 +25,12 @@
       "skillA": "parity-test-harness-builder",
       "skillB": "sliced-migration-verifier",
       "jaccard": 0.1053,
+      "ambiguous": false
+    },
+    {
+      "skillA": "owasp-pr-security-review",
+      "skillB": "run-adversarial-probes",
+      "jaccard": 0.0781,
       "ambiguous": false
     },
     {
@@ -74,12 +80,6 @@
       "skillB": "parity-test-harness-builder",
       "jaccard": 0.0169,
       "ambiguous": false
-    },
-    {
-      "skillA": "cicd-incident-triage",
-      "skillB": "parity-test-harness-builder",
-      "jaccard": 0.0164,
-      "ambiguous": false
     }
   ],
   "case_results": [
@@ -90,9 +90,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9925,
+      "target_score": 0.9123,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.9925,
+      "top_score": 0.9123,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -103,9 +103,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8299,
+      "target_score": 0.7336,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.8299,
+      "top_score": 0.7336,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -116,9 +116,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.788,
+      "target_score": 0.7921,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.788,
+      "top_score": 0.7921,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -129,9 +129,9 @@
       "should_trigger": false,
       "predicted_trigger": false,
       "correct": true,
-      "target_score": 0.0964,
+      "target_score": 0.0894,
       "top_skill": "sliced-migration-verifier",
-      "top_score": 0.271,
+      "top_score": 0.2522,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -155,9 +155,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8699,
+      "target_score": 0.8745,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.8699,
+      "top_score": 0.8745,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -168,9 +168,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9862,
+      "target_score": 0.9949,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.9862,
+      "top_score": 0.9949,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -181,9 +181,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7892,
+      "target_score": 0.7949,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.7892,
+      "top_score": 0.7949,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -195,8 +195,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "owasp-pr-security-review",
-      "top_score": 0.0983,
+      "top_skill": "run-adversarial-probes",
+      "top_score": 0.1173,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -208,8 +208,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "owasp-pr-security-review",
-      "top_score": 0.3456,
+      "top_skill": "run-adversarial-probes",
+      "top_score": 0.4639,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -220,9 +220,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 1.0432,
+      "target_score": 1.0439,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 1.0432,
+      "top_score": 1.0439,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -233,9 +233,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7997,
+      "target_score": 0.806,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.7997,
+      "top_score": 0.806,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -246,9 +246,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8632,
+      "target_score": 0.8629,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.8632,
+      "top_score": 0.8629,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -261,7 +261,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "parity-test-harness-builder",
-      "top_score": 0.1184,
+      "top_score": 0.1218,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -274,7 +274,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.2836,
+      "top_score": 0.2934,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -285,9 +285,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7576,
+      "target_score": 0.7644,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.7576,
+      "top_score": 0.7644,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -298,9 +298,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7541,
+      "target_score": 0.7471,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.7541,
+      "top_score": 0.7471,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -311,9 +311,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.2905,
+      "target_score": 0.2819,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.2905,
+      "top_score": 0.2819,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -350,9 +350,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.702,
+      "target_score": 0.7091,
       "top_skill": "legacy-dependency-cartographer",
-      "top_score": 0.702,
+      "top_score": 0.7091,
       "expected_subagent": "legacy-cartographer",
       "expected_hook_outcome": "allow"
     },
@@ -363,9 +363,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8649,
+      "target_score": 0.871,
       "top_skill": "parity-test-harness-builder",
-      "top_score": 0.8649,
+      "top_score": 0.871,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -376,9 +376,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9581,
+      "target_score": 0.9596,
       "top_skill": "sliced-migration-verifier",
-      "top_score": 0.9581,
+      "top_score": 0.9596,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -391,7 +391,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.1212,
+      "top_score": 0.1257,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -403,8 +403,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "cicd-incident-triage",
-      "top_score": 0,
+      "top_skill": "run-adversarial-probes",
+      "top_score": 0.1658,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     }

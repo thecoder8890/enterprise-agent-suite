@@ -1,0 +1,10 @@
+{
+  "clientName": "Acme Corp",
+  "orgUUID": "org_01J9ACME7X8Y9Z0123456789AB",
+  "workspaceUUID": "ws_01J9ACMECODEX9876543210ZY",
+  "privateMarketplaceGitUrl": "https://git.acme-corp.internal/platform/enterprise-agent-suite.git",
+  "mcpGatewayUrl": "https://mcp-gateway.acme-corp.internal",
+  "otlpEndpoint": "https://otel.acme-corp.internal:4318",
+  "loginMethod": "claudeai",
+  "cleanupPeriodDays": 14
+}
