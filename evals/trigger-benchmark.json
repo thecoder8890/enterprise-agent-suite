@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "description": "25 labeled trigger evaluation cases across the 5 core enterprise-agent-suite skill packs (3 positive + 2 negative/near-miss per pack).",
+  "target_metrics": {
+    "min_precision": 0.9,
+    "min_recall": 0.9
+  },
+  "cases": [
+    {
+      "id": "SEC-POS-01",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Run an OWASP PR security review on this pull request diff using Semgrep, secret scan, and check for IDOR and SQL injection.",
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Explicit AppSec PR review mentioning OWASP, Semgrep, IDOR, and SQLi."
+    },
+    {
+      "id": "SEC-POS-02",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Audit this git diff for OWASP LLM 2026 prompt injection, deserialization RCE, TOCTOU race conditions, and emit a Suppression Audit Log.",
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches OWASP LLM/Agentic semantic review and Suppression Audit Log."
+    },
+    {
+      "id": "SEC-POS-03",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Check this branch diff against .claude/claude-security-guidance.md and run deterministic SAST and npm audit security scanners.",
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow",
+      "rationale": "References threat model guidance and deterministic SAST/SCA PR review."
+    },
+    {
+      "id": "SEC-NEG-01",
+      "skill": "owasp-pr-security-review",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Format my README markdown tables and fix spelling typos in the onboarding docs.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Pure documentation formatting; must not trigger AppSec PR review."
+    },
+    {
+      "id": "SEC-NEG-02",
+      "skill": "owasp-pr-security-review",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Explain what HTTPS and TLS certificates are in simple terms for a new intern.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "General educational security question with no PR diff or AppSec audit."
+    },
+
+    {
+      "id": "TDD-POS-01",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Use Red-Green-Refactor TDD to fix the billing discount bug: write a failing unit test first and verify >=90% line and branch coverage.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify",
+      "rationale": "Direct Red-Green-Refactor TDD and 90% coverage gate request."
+    },
+    {
+      "id": "TDD-POS-02",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Add verification-gated integration tests against an ephemeral Dockerized Postgres database and verify the UI checkout flow with Playwright MCP and kane-cli NDJSON.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify",
+      "rationale": "Explicitly references ephemeral DB integration testing, Playwright MCP, and kane-cli NDJSON."
+    },
+    {
+      "id": "TDD-POS-03",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Implement the new rate limiter via closed-loop TDD, capturing failing assertion output before writing production code and enforcing 90% new-code coverage.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify",
+      "rationale": "Explicit closed-loop TDD workflow with failing test evidence."
+    },
+    {
+      "id": "TDD-NEG-01",
+      "skill": "verification-gated-tdd",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Draw a high-level architecture diagram of our Kafka event bus for the quarterly slides.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Slide architecture diagram; not a TDD coding task."
+    },
+    {
+      "id": "TDD-NEG-02",
+      "skill": "verification-gated-tdd",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Summarize the git commit log from the last two sprints for our release notes.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Release notes summary; no test generation or TDD loop."
+    },
+
+    {
+      "id": "IAC-POS-01",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Draft a declarative Terraform VPC module, run read-only terraform plan and validate, and generate the Blast-Radius Pre-Deploy Checklist before opening an IaC PR.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches declarative Terraform authoring, read-only plan, and Blast-Radius Pre-Deploy Checklist."
+    },
+    {
+      "id": "IAC-POS-02",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Update our Helm chart and Kubernetes deployment manifests using kubectl diff only and verify change-freeze windows in .guardrail/policy.json.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches Kubernetes/Helm read-only diff and IaC guardrail policy check."
+    },
+    {
+      "id": "IAC-POS-03",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Validate our OpenTofu infrastructure changes with a state-file lock check, rollback plan, and pre-deployment IaC guardrail review.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches OpenTofu predeploy IaC guardrail workflow."
+    },
+    {
+      "id": "IAC-NEG-01",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Write a Python script to parse CSV sales numbers and plot a bar chart.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Local data scripting; unrelated to IaC or cloud deployments."
+    },
+    {
+      "id": "IAC-NEG-02",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Refactor this React button component to use CSS grid instead of flexbox.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Frontend CSS refactor; no infrastructure or deployment guardrail scope."
+    },
+
+    {
+      "id": "INC-POS-01",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Triage this failing GitHub Actions CI pipeline and correlated Sentry stack traces using the 4-stage incident runbook and write a postmortem with MTTR delta.",
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly invokes CI/CD failure diagnosis, Sentry correlation, and 4-stage incident postmortem."
+    },
+    {
+      "id": "INC-POS-02",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Diagnose the production PagerDuty alert and Kubernetes pod crash loop: gather read-only evidence, build a deterministic reproduction, apply a bounded surgical fix, and emit an Incident Postmortem.",
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches all 4 stages of the incident triage runbook."
+    },
+    {
+      "id": "INC-POS-03",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Investigate why the main branch CI workflow failed after a Dependabot bump, correlate Sentry breadcrumbs, and patch within the 5-file diff budget.",
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Matches CI/CD triage, Dependabot/Sentry correlation, and diff-budgeted fix."
+    },
+    {
+      "id": "INC-NEG-01",
+      "skill": "cicd-incident-triage",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Design a brand-new dark mode color palette for our customer settings page.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "UI design task; no CI failure or production incident."
+    },
+    {
+      "id": "INC-NEG-02",
+      "skill": "cicd-incident-triage",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Draft a welcome email for new enterprise customers signing up for our SaaS tier.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Marketing/customer email copy; unrelated to CI/CD incident triage."
+    },
+
+    {
+      "id": "MOD-POS-01",
+      "skill": "legacy-dependency-cartographer",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Map our COBOL copybooks, DB2 call chains, and shared mutable state into docs/modernization/dependency-graph.mmd, business-rules-inventory.md, and risk-register.md.",
+      "expected_subagent": "legacy-cartographer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers Phase 1 legacy dependency cartography."
+    },
+    {
+      "id": "MOD-POS-02",
+      "skill": "parity-test-harness-builder",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Generate PII-redacted golden-master characterization test fixtures from anonymized production traces under tests/parity/fixtures/ before translating the legacy module.",
+      "expected_subagent": "modernizer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers Phase 2 characterization safety-net builder."
+    },
+    {
+      "id": "MOD-POS-03",
+      "skill": "sliced-migration-verifier",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Migrate this single bounded legacy fee-calculator slice to Java and run scripts/run-parity-comparator.mjs side-by-side against golden-master fixtures with domain-expert sign-off.",
+      "expected_subagent": "modernizer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers Phase 3 parallel-run sliced migration verification."
+    },
+    {
+      "id": "MOD-NEG-01",
+      "skill": "legacy-dependency-cartographer",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Create a greenfield Next.js landing page with a pricing toggle and newsletter signup form.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Greenfield frontend task; unrelated to legacy COBOL/Java/Fortran cartography."
+    },
+    {
+      "id": "MOD-NEG-02",
+      "skill": "sliced-migration-verifier",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Add a favicon and OpenGraph meta tags to our static documentation site.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Static site metadata tweak; unrelated to legacy slice migration or parity comparator."
+    }
+  ]
+}

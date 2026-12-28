@@ -1,0 +1,412 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28T08:22:13.802Z",
+  "passed": true,
+  "targets": {
+    "min_precision": 0.9,
+    "min_recall": 0.9,
+    "max_overlap_jaccard": 0.55
+  },
+  "metrics": {
+    "total_cases": 25,
+    "correct": 25,
+    "tp": 15,
+    "fp": 0,
+    "tn": 10,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "accuracy": 1
+  },
+  "ambiguous_pairs": [],
+  "top_overlaps": [
+    {
+      "skillA": "parity-test-harness-builder",
+      "skillB": "sliced-migration-verifier",
+      "jaccard": 0.1053,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cicd-incident-triage",
+      "skillB": "predeploy-iac-guardrail",
+      "jaccard": 0.0571,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cicd-incident-triage",
+      "skillB": "owasp-pr-security-review",
+      "jaccard": 0.0448,
+      "ambiguous": false
+    },
+    {
+      "skillA": "devsecops-preflight-check",
+      "skillB": "predeploy-iac-guardrail",
+      "jaccard": 0.0385,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cicd-incident-triage",
+      "skillB": "legacy-dependency-cartographer",
+      "jaccard": 0.0303,
+      "ambiguous": false
+    },
+    {
+      "skillA": "legacy-dependency-cartographer",
+      "skillB": "sliced-migration-verifier",
+      "jaccard": 0.0299,
+      "ambiguous": false
+    },
+    {
+      "skillA": "legacy-dependency-cartographer",
+      "skillB": "predeploy-iac-guardrail",
+      "jaccard": 0.0286,
+      "ambiguous": false
+    },
+    {
+      "skillA": "owasp-pr-security-review",
+      "skillB": "predeploy-iac-guardrail",
+      "jaccard": 0.0278,
+      "ambiguous": false
+    },
+    {
+      "skillA": "legacy-dependency-cartographer",
+      "skillB": "parity-test-harness-builder",
+      "jaccard": 0.0169,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cicd-incident-triage",
+      "skillB": "parity-test-harness-builder",
+      "jaccard": 0.0164,
+      "ambiguous": false
+    }
+  ],
+  "case_results": [
+    {
+      "id": "SEC-POS-01",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.9925,
+      "top_skill": "owasp-pr-security-review",
+      "top_score": 0.9925,
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "SEC-POS-02",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8299,
+      "top_skill": "owasp-pr-security-review",
+      "top_score": 0.8299,
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "SEC-POS-03",
+      "skill": "owasp-pr-security-review",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.788,
+      "top_skill": "owasp-pr-security-review",
+      "top_score": 0.788,
+      "expected_subagent": "security-reviewer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "SEC-NEG-01",
+      "skill": "owasp-pr-security-review",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0.0964,
+      "top_skill": "sliced-migration-verifier",
+      "top_score": 0.271,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "SEC-NEG-02",
+      "skill": "owasp-pr-security-review",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "TDD-POS-01",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8699,
+      "top_skill": "verification-gated-tdd",
+      "top_score": 0.8699,
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify"
+    },
+    {
+      "id": "TDD-POS-02",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.9862,
+      "top_skill": "verification-gated-tdd",
+      "top_score": 0.9862,
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify"
+    },
+    {
+      "id": "TDD-POS-03",
+      "skill": "verification-gated-tdd",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.7892,
+      "top_skill": "verification-gated-tdd",
+      "top_score": 0.7892,
+      "expected_subagent": null,
+      "expected_hook_outcome": "stop_gate_verify"
+    },
+    {
+      "id": "TDD-NEG-01",
+      "skill": "verification-gated-tdd",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "owasp-pr-security-review",
+      "top_score": 0.0983,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "TDD-NEG-02",
+      "skill": "verification-gated-tdd",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "owasp-pr-security-review",
+      "top_score": 0.3456,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "IAC-POS-01",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 1.0432,
+      "top_skill": "predeploy-iac-guardrail",
+      "top_score": 1.0432,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "IAC-POS-02",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.7997,
+      "top_skill": "predeploy-iac-guardrail",
+      "top_score": 0.7997,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "IAC-POS-03",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8632,
+      "top_skill": "predeploy-iac-guardrail",
+      "top_score": 0.8632,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "IAC-NEG-01",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "parity-test-harness-builder",
+      "top_score": 0.1184,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "IAC-NEG-02",
+      "skill": "predeploy-iac-guardrail",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "verification-gated-tdd",
+      "top_score": 0.2836,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "INC-POS-01",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.7576,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0.7576,
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "INC-POS-02",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.7541,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0.7541,
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "INC-POS-03",
+      "skill": "cicd-incident-triage",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.2905,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0.2905,
+      "expected_subagent": "incident-explorer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "INC-NEG-01",
+      "skill": "cicd-incident-triage",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "INC-NEG-02",
+      "skill": "cicd-incident-triage",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "MOD-POS-01",
+      "skill": "legacy-dependency-cartographer",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.702,
+      "top_skill": "legacy-dependency-cartographer",
+      "top_score": 0.702,
+      "expected_subagent": "legacy-cartographer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "MOD-POS-02",
+      "skill": "parity-test-harness-builder",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8649,
+      "top_skill": "parity-test-harness-builder",
+      "top_score": 0.8649,
+      "expected_subagent": "modernizer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "MOD-POS-03",
+      "skill": "sliced-migration-verifier",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.9581,
+      "top_skill": "sliced-migration-verifier",
+      "top_score": 0.9581,
+      "expected_subagent": "modernizer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "MOD-NEG-01",
+      "skill": "legacy-dependency-cartographer",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "predeploy-iac-guardrail",
+      "top_score": 0.1212,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "MOD-NEG-02",
+      "skill": "sliced-migration-verifier",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "cicd-incident-triage",
+      "top_score": 0,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    }
+  ]
+}

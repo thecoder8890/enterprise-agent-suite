@@ -12,6 +12,7 @@
     "validate:skills": "node scripts/sync-skills.mjs --validate-only",
     "test:hooks": "node scripts/test-hooks.mjs && node --test tests/hooks/tdd-hooks.test.mjs tests/hooks/iac-guardrail.test.mjs tests/hooks/merge-codex-mcp.test.mjs",
     "test:parity": "node --test tests/parity/sample-calculator/parity.test.mjs",
-    "validate:all": "npm run validate:skills && npm run test:hooks && npm run test:parity"
+    "eval:triggers": "node evals/run-trigger-evals.mjs",
+    "validate:all": "node evals/validate-all.mjs && npm run validate:skills && npm run test:hooks && npm run test:parity && npm run eval:triggers"
   }
 }

@@ -2,6 +2,9 @@
   "name": "enterprise-core-eng",
   "version": "0.1.0",
   "description": "Governed DevSecOps, TDD, IaC Guardrail, Incident Triage, and Legacy Modernization plugin.",
+  "author": {
+    "name": "Enterprise Agent Suite Engineering"
+  },
   "defaultEnabled": false,
   "hooks": "./hooks/hooks.json",
   "mcpServers": "./.mcp.json"

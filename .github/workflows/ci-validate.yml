@@ -1,0 +1,38 @@
+name: CI Validate Enterprise Agent Suite
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-eval:
+    name: Schema, Hooks, Parity & Trigger Evals
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify jq availability for hook tests
+        run: jq --version
+
+      - name: Run full validation suite (schema, sync parity, hooks, parity comparator, trigger evals)
+        run: npm run validate:all
+
+      - name: Upload trigger evaluation scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-scorecard
+          path: |
+            evals/reports/latest-eval.json
+            evals/reports/latest-eval.md
