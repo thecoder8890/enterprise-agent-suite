@@ -1,0 +1,80 @@
+name: Security Gate — AIBOM, MCP Pinning, AISVS Probes & Snyk Agent Scan
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  security-controls-gate:
+    name: AIBOM Drift, MCP Pin Verification & OWASP AISVS Probes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify jq availability for hook & probe scripts
+        run: jq --version
+
+      - name: Check AIBOM freshness (fail if uncommitted drift exists)
+        run: node scripts/generate-aibom.mjs --check
+
+      - name: Verify MCP schema-hash pinning lockfile (when committed) and run pinning tests
+        run: |
+          if [ -f "mcp-tools.lock.json" ] && [ -f "security/mcp-pinning/tools-snapshot.json" ]; then
+            node security/mcp-pinning/verify-pin.mjs --lockfile mcp-tools.lock.json --input security/mcp-pinning/tools-snapshot.json
+          fi
+          npm run test:security
+
+      - name: Run OWASP AISVS Appendix C adversarial probe suite
+        run: node security/adversarial-probes/run-probes.mjs --model-version ci-security-gate
+
+      - name: Upload AIBOM and AISVS compliance artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-compliance-bundle
+          path: |
+            security/aibom.json
+            security/AIBOM.md
+            security/adversarial-probes/reports/latest-aisvs-report.json
+            security/adversarial-probes/reports/latest-aisvs-report.md
+
+  # ---------------------------------------------------------------------------
+  # Documented CI Job Template: Snyk Agent Scan (mcp-scan)
+  # ---------------------------------------------------------------------------
+  # DATA-POLICY CHECK BEFORE ENABLING:
+  # Before setting repository variable ENABLE_SNYK_MCP_SCAN=true, confirm with
+  # InfoSec / Legal that sending MCP server definitions and tool schemas to
+  # Snyk's scanning API complies with your organization's Zero-Data-Retention
+  # (ZDR) and third-party data-processing policy (or configure --opt-out /
+  # self-hosted scanning endpoint). Never pass live API tokens or customer data.
+  snyk-agent-scan:
+    name: Snyk Agent Scan (mcp-scan) — Opt-In Template
+    runs-on: ubuntu-latest
+    if: ${{ vars.ENABLE_SNYK_MCP_SCAN == 'true' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12 (for uvx / mcp-scan)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Snyk Agent Scan (mcp-scan) on plugin and managed MCP configs
+        run: |
+          pip install --no-cache-dir uv
+          uvx mcp-scan@latest scan \
+            --opt-out \
+            plugins/core-engineering/.mcp.json \
+            enterprise/policies/claude-code/managed-mcp.json

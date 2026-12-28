@@ -1,0 +1,7 @@
+interface:
+  display_name: "Run Adversarial Probes (AISVS)"
+  short_description: "Execute OWASP AISVS Appendix C (2026) prompt-injection and secret-leakage probes after model swaps or plugin updates."
+  default_prompt: "Run security/adversarial-probes/run-probes.mjs with the target --model-version, inspect latest-aisvs-report.md, and summarize compliance status and any defense gaps."
+
+policy:
+  allow_implicit_invocation: false

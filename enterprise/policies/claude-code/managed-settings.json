@@ -1,0 +1,67 @@
+{
+  "$schema": "https://enterprise-agent-suite.local/schemas/claude-managed-settings.v1.json",
+  "forceLoginMethod": "claudeai",
+  "forceLoginOrgUUID": "<ORG_UUID>",
+  "cleanupPeriodDays": 30,
+  "env": {
+    "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "<OTLP_ENDPOINT>"
+  },
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr merge *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "credentials": {
+      "files": [
+        "./.env",
+        "./.env.*",
+        "./secrets/**",
+        "~/.ssh/**",
+        "~/.aws/**",
+        "~/.gnupg/**",
+        "~/.kube/config"
+      ],
+      "envVars": [
+        "AWS_*",
+        "*_TOKEN",
+        "*_SECRET",
+        "*_KEY",
+        "GITHUB_TOKEN",
+        "GITHUB_MCP_TOKEN",
+        "SENTRY_AUTH_TOKEN",
+        "DATABASE_URL"
+      ]
+    }
+  },
+  "strictKnownMarketplaces": [
+    {
+      "source": "git",
+      "url": "<PRIVATE_MARKETPLACE_GIT_URL>"
+    }
+  ],
+  "blockedMarketplaces": [
+    "public-community",
+    "unverified-*"
+  ],
+  "strictPluginOnlyCustomization": true,
+  "allowManagedHooksOnly": true,
+  "allowManagedMcpServersOnly": true
+}

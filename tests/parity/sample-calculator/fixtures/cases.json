@@ -1,0 +1,18 @@
+[
+  {
+    "id": "half-cent-boundary",
+    "input": { "account_id": "ACCT-SYNTH-001", "principal": 100.1, "rate": 0.05 }
+  },
+  {
+    "id": "exact-half-cent-up",
+    "input": { "account_id": "ACCT-SYNTH-002", "principal": 33.5, "rate": 0.015 }
+  },
+  {
+    "id": "zero-balance",
+    "input": { "account_id": "ACCT-SYNTH-003", "principal": 0, "rate": 0.075 }
+  },
+  {
+    "id": "negative-refund",
+    "input": { "account_id": "ACCT-SYNTH-004", "principal": -20.5, "rate": 0.015 }
+  }
+]
