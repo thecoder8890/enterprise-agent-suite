@@ -21,14 +21,14 @@ Enterprise security teams reject black-box, obfuscated agent bundles. Our archit
 
 1. **100% Readable Local Skills & Hooks (Zero Obfuscation)**:
    - All 10 canonical skills (`.agents/skills/*/SKILL.md`) are plain Markdown with strictly validated 6-key YAML frontmatter (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`).
-   - All lifecycle hooks (`protect-configs.sh`, `verify-tests-on-stop.sh`, `hook.mjs`) and governance scripts (`pin-schemas.mjs`, `verify-pin.mjs`, `run-probes.mjs`, `generate-aibom.mjs`) are unminified, zero-external-dependency Node.js 18+ or POSIX Bash scripts. Every file's SHA-256 hash is published in `security/aibom.json`.
-   - No compiled binaries, no dynamic `eval` of remote code, no silent telemetry beacons, and zero third-party `npm` runtime dependencies (`dependencies: {}`).
+   - All lifecycle hooks (`protect-configs.sh`, `verify-tests-on-stop.sh`, `hook.mjs`) and governance scripts (`pin-schemas.mjs`, `verify-pin.mjs`, `run-probes.mjs`, `generate-aibom.mjs`) are unminified, zero-external-dependency Node.js 18+ or Bash scripts. Every skill, subagent, lifecycle hook, and governance script's SHA-256 hash is published in `security/aibom.json`.
+   - No compiled binaries, no dynamic `eval` of remote code, no silent telemetry beacons, and zero third-party `npm` runtime dependencies (no `dependencies` or `devDependencies` declared in `package.json`).
 
 2. **Thick-MCP Isolation & Cryptographic Integrity**:
-   - External system integrations (GitHub, Sentry, Playwright, cloud APIs) are **opt-in** (`disabled: true` by default in `.mcp.json`) to minimize context-window token tax and attack surface.
+   - External system integrations configured in `.mcp.json` (`github`, `sentry`, `playwright`) are **opt-in** (`disabled: true` by default) to minimize context-window token tax and attack surface; any client-added cloud MCP tools (e.g., `mcp__aws__call_aws`) are also inspected by `hook.mjs`.
    - Production deployments route MCP traffic through an inline hardened gateway (`security/mcp-pinning/gateway-configs/`) enforcing:
-     - **Default-deny network egress** (`network_mode: none` for local stdio MCP servers; domain allowlists for remote APIs).
-     - **Per-server OAuth 2.1 audience (`aud`) binding** with PKCE and ≤ 15-minute short-lived tokens (preventing cross-server token replay / confused deputy attacks).
+     - **Default-deny network egress** (`network_mode: none` for local stdio MCP servers; domain allowlists for remote APIs: `api.github.com:443`, `sentry.io:443`, `us.sentry.io:443`, `de.sentry.io:443`).
+     - **Per-server OAuth 2.1 audience (`aud`) binding** with PKCE and ≤ 15-minute (`900`s) short-lived tokens (preventing cross-server token replay / confused deputy attacks).
      - **Cryptographic Schema-Hash Pinning** (`pin-schemas.mjs` + `verify-pin.mjs`): hashes the complete canonical tool definition (`name`, `description`, `inputSchema`, `outputSchema`, `annotations`) and fails closed (exit `2`) on any silent rug pull, annotation flip (`readOnlyHint: true -> false`), or unapproved new tool.
 
 3. **Non-Overridable MDM / Admin Enforcement**:

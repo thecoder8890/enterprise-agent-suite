@@ -25,7 +25,7 @@ jobs:
       - name: Verify jq availability for hook tests
         run: jq --version
 
-      - name: Run full validation suite (schema, sync parity, hooks, parity comparator, trigger evals)
+      - name: Run full validation suite (schema, sync, hooks, parity, security, AISVS probes, AIBOM, trigger evals)
         run: npm run validate:all
 
       - name: Upload trigger evaluation scorecard

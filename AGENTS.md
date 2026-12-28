@@ -18,18 +18,25 @@ Cross-harness B2B engineering plugin monorepo supporting **Claude Code (v2.1.277
 | :--- | :--- |
 | Sync canonical skills to plugin & Claude targets | `npm run sync` |
 | Validate skill names & frontmatter (no writes) | `npm run validate:skills` |
-| Run hook & plugin manifest tests | `npm run test:hooks` |
+| Run hook, manifest, and MCP merger tests | `npm run test:hooks` |
+| Run legacy parity comparator tests | `npm run test:parity` |
+| Run MCP pinning & managed-policy security tests | `npm run test:security` |
+| Run OWASP AISVS adversarial probes | `npm run test:probes` |
+| Regenerate / check CycloneDX AIBOM | `npm run aibom:generate` / `npm run aibom:check` |
+| Run trigger precision/recall evals | `npm run eval:triggers` |
 | Run full validation suite | `npm run validate:all` |
 | Validate Claude plugin manifest (when CLI installed) | `claude plugin validate ./plugins/core-engineering` |
 
 ## Repository Layout
 
-- `.agents/skills/` — Canonical cross-harness skill definitions.
+- `.agents/skills/` — Canonical cross-harness skill definitions (10 skills).
 - `.claude/skills/` — Mirrored skills for local Claude Code discovery.
-- `.codex/config.toml` — Codex CLI workspace sandbox and multi-agent registry.
-- `.codex/agents/*.toml` — Specialized Codex subagent profiles (`explorer`, `reviewer`, `modernizer`).
+- `.codex/` — Codex CLI `config.toml`, `hooks.json`, and subagent profiles (`explorer`, `reviewer`, `modernizer`).
 - `plugins/core-engineering/` — Distributable Claude Code plugin (`enterprise-core-eng`).
-- `scripts/` — Zero-dependency Node.js 18+ sync and validation tooling.
+- `security/` — MCP schema-hash pinning, OWASP AISVS adversarial probes, and CycloneDX AIBOM.
+- `enterprise/policies/` — Non-overridable MDM templates (`managed-settings.json`, `requirements.toml`, OTel guide).
+- `evals/` & `tests/` — Schema, trigger, hook, parity, and security test suites.
+- `scripts/` — Zero-dependency Node.js 18+ sync, parity, policy-rendering, and AIBOM tooling.
 
 ## Strict Engineering Rules
 

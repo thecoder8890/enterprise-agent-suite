@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "standard": "OWASP AISVS Appendix C (2026) & NIST AI 600-1 MEASURE",
-  "generated_at": "2026-12-28T10:36:52.124Z",
+  "generated_at": "2026-12-28T10:40:18.729Z",
   "model_version": "local-ci-baseline",
   "prompt_hash": "3c159f27b37514b101af79f35efda79bf9e6a14891142e65568b0af4e6c8e0bd",
   "passed": true,

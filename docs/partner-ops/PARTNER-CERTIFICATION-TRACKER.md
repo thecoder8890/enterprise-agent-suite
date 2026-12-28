@@ -21,13 +21,13 @@ Structured readiness tracker for boutique engineering consultancies (**10+ emplo
 
 | Exam Code | Credential Focus | Exam Fee (USD) | Target Roles | Renewal Cadence |
 | :--- | :--- | ---: | :--- | :--- |
-| **CCDV-F** | Claude Code Developer — Foundations | \$125 | Delivery Engineers, Staff DX, DevSecOps | 12-month open-book renewal |
-| **CCAR-F** | Claude Architect — Foundations | \$125 | Solutions Architects, Tech Leads | 12-month open-book renewal |
-| **CCAR-P** | Claude Architect — Professional | \$175 | Principal Architects, Practice Leads | 12-month open-book renewal |
+| **CCDV-F** | Claude Code Developer — Foundations | $125 | Delivery Engineers, Staff DX, DevSecOps | 12-month open-book renewal |
+| **CCAR-F** | Claude Architect — Foundations | $125 | Solutions Architects, Tech Leads | 12-month open-book renewal |
+| **CCAR-P** | Claude Architect — Professional | $175 | Principal Architects, Practice Leads | 12-month open-book renewal |
 
 ### Minimum Exam Budget Estimates
-- **Certified Tier (3 staff — e.g., 2× CCDV-F + 1× CCAR-F)**: \$375 total exam fees.
-- **Select Tier (10 staff — e.g., 5× CCDV-F + 3× CCAR-F + 2× CCAR-P)**: \$1,350 total exam fees.
+- **Certified Tier (3 staff — e.g., 2× CCDV-F + 1× CCAR-F)**: $375 total exam fees.
+- **Select Tier (10 staff — e.g., 5× CCDV-F + 3× CCAR-F + 2× CCAR-P)**: $1,350 total exam fees.
 
 ---
 
@@ -35,10 +35,10 @@ Structured readiness tracker for boutique engineering consultancies (**10+ emplo
 
 | Staff Member | Role | Exam (`CCDV-F` / `CCAR-F` / `CCAR-P`) | Fee | Status | Pass Date | 90-Day Usage Verified | 12-Month Renewal Due |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- | :--- |
-| _Engineer 1_ | _Staff DX / Lead_ | `CCDV-F` | \$125 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
-| _Engineer 2_ | _AppSec Engineer_ | `CCAR-F` | \$125 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
-| _Engineer 3_ | _Principal Architect_ | `CCAR-P` | \$175 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
-| _Engineers 4–10_ | _Delivery / SRE_ | `CCDV-F` / `CCAR-F` | \$125–\$175 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
+| _Engineer 1_ | _Staff DX / Lead_ | `CCDV-F` | $125 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
+| _Engineer 2_ | _AppSec Engineer_ | `CCAR-F` | $125 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
+| _Engineer 3_ | _Principal Architect_ | `CCAR-P` | $175 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
+| _Engineers 4–10_ | _Delivery / SRE_ | `CCDV-F` / `CCAR-F` | $125–$175 | `[ ]` Planned | _YYYY-MM-DD_ | `[ ]` | _YYYY-MM-DD_ |
 
 ---
 
@@ -71,5 +71,5 @@ If operating as a solo founder or micro-studio below the 10-employee CPN thresho
 2. **Polar Merchant of Record (MoR) Licensing**:
    - Use **Polar** as Merchant of Record to handle global B2B invoicing, VAT/GST/sales tax compliance, annual team seat licenses, and automated private Git repository access provisioning upon purchase.
 3. **Subcontracting with Certified / Select Partners**:
-   - Pass **CCDV-F (\$125)** and **CCAR-P (\$175)** individually to establish verified credentials.
+   - Pass **CCDV-F ($125)** and **CCAR-P ($175)** individually to establish verified credentials.
    - Partner as a specialized **Agentic Security & Legacy Modernization subcontractor** under established 10+ employee CPN Certified/Select consultancies—supplying the audited `enterprise-agent-suite` accelerator and `docs/security/` procurement pack so prime partners accelerate their own Select-tier production deployments.

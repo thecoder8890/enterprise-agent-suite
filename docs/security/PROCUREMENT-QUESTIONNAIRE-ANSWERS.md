@@ -35,10 +35,10 @@ No. Claude Code managed settings enforce `disableBypassPermissionsMode: "disable
 Defense in depth across three layers: (a) filesystem read denials in `managed-settings.json` (`permissions.deny`) and `requirements.toml` (`[permissions.filesystem] deny_read`), (b) `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` + `sandbox.credentials.envVars` / Codex `[shell_environment_policy]` scrubbing `AWS_*`, `*_TOKEN`, `*_SECRET`, `*_KEY` from child processes, and (c) `hook.mjs` blocking writes to `.env*` and `terraform.tfstate*`.
 
 **9. How are local stdio MCP servers prevented from exfiltrating local files over the network?**  
-Our hardened gateway reference (`security/mcp-pinning/gateway-configs/docker-mcp-gateway.compose.yml`) runs local stdio MCP containers with `network_mode: none`, `read_only: true`, non-root UID, and `cap_drop: [ALL]`, while remote API servers are restricted to explicit domain allowlists (`api.github.com:443`, `sentry.io:443`).
+Our hardened gateway reference (`security/mcp-pinning/gateway-configs/docker-mcp-gateway.compose.yml` and `mcp-reverse-proxy.json`) runs local stdio MCP containers with `network_mode: none`, `read_only: true`, non-root UID, and `cap_drop: [ALL]`, while remote API servers are restricted to explicit domain allowlists (`api.github.com:443`, `sentry.io:443`, `us.sentry.io:443`, `de.sentry.io:443`).
 
 **10. How are MCP credentials scoped to prevent cross-server token replay?**  
-All MCP configs use short-lived environment variables (`${GITHUB_MCP_TOKEN}`, `${SENTRY_AUTH_TOKEN}`) with zero hardcoded secrets, and `mcp-reverse-proxy.json` enforces per-server OAuth 2.1 audience (`aud`) binding with PKCE and ≤ 15-minute token TTLs.
+All authenticated MCP configs reference short-lived environment variables (`${GITHUB_MCP_TOKEN}`, `${SENTRY_AUTH_TOKEN}` in `.mcp.json` / `managed-mcp.json`, and `env_vars` in `templates/codex-mcp-snippet.toml`) with zero hardcoded secrets, while `mcp-reverse-proxy.json` enforces per-server OAuth 2.1 audience (`aud`) binding with PKCE and ≤ 15-minute (`900`s) token TTLs.
 
 ---
 
@@ -76,7 +76,7 @@ Continuous on every pull request via `.github/workflows/security-gate.yml`, plus
 Yes. `scripts/generate-aibom.mjs` generates a deterministic CycloneDX 1.6 JSON artifact (`security/aibom.json`) and readable inventory (`security/AIBOM.md`) covering every skill, subagent, lifecycle hook, MCP server, and runtime dependency with SHA-256 hashes. CI fails on any uncommitted AIBOM drift.
 
 **20. What third-party runtime dependencies are shipped in the plugin?**  
-Zero third-party `npm` runtime dependencies (`dependencies: {}`). All tooling uses Node.js 18+ built-in modules and system `jq` (for POSIX shell hooks).
+Zero third-party `npm` runtime dependencies (no `dependencies` or `devDependencies` declared in `package.json`). All tooling uses Node.js 18+ built-in modules, Bash, and system `jq` (with GNU `timeout`/`gtimeout` or `python3` fallback for command timeouts in `verify-tests-on-stop.sh`).
 
 **21. Are all skills and hooks inspectable before internal approval?**  
 Yes. 100% plaintext Markdown, JSON, TOML, JavaScript, and Bash—zero minified bundles, zero obfuscated payloads, and zero compiled binaries.
