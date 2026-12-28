@@ -1,0 +1,3 @@
+id,account_id,principal,rate
+csv-standard,ACCT-SYNTH-101,250.00,0.025
+csv-rounding-edge,ACCT-SYNTH-102,19.99,0.0825

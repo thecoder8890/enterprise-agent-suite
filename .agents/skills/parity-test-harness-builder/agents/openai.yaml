@@ -1,0 +1,7 @@
+interface:
+  display_name: "Parity Test Harness Builder"
+  short_description: "Generate PII-redacted golden-master characterization fixtures and deterministic parity runners before migrating legacy code."
+  default_prompt: "Create anonymized, PII-redacted golden-master fixtures under tests/parity/fixtures/ for the selected bounded slice and verify baseline determinism before translation."
+
+policy:
+  allow_implicit_invocation: false

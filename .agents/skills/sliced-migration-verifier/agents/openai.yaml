@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sliced Migration Verifier"
+  short_description: "Migrate one bounded legacy slice at a time with side-by-side parity verification and domain-expert sign-off gates."
+  default_prompt: "Migrate the selected bounded slice, run scripts/run-parity-comparator.mjs against all golden-master fixtures, resolve any divergence, and emit the human domain-expert sign-off checklist."
+
+policy:
+  allow_implicit_invocation: false
