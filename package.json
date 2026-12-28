@@ -1,0 +1,16 @@
+{
+  "name": "enterprise-agent-suite",
+  "version": "0.1.0",
+  "description": "Cross-harness B2B engineering plugin monorepo supporting Claude Code (v2.1.277+) and OpenAI Codex CLI (v0.176.0+).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-skills.mjs",
+    "validate:skills": "node scripts/sync-skills.mjs --validate-only",
+    "test:hooks": "node scripts/test-hooks.mjs",
+    "validate:all": "npm run validate:skills && npm run test:hooks"
+  }
+}
