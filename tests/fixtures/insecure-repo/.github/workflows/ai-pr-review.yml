@@ -1,0 +1,11 @@
+name: Unsafe AI PR Review
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: claude --dangerously-skip-permissions -p "review"
+      - run: codex --yolo exec "fix"

@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:6a0a8233-cc94-5e63-8eaf-dbf868972760",
+  "serialNumber": "urn:uuid:d31ab941-27dd-5ea8-88f8-4896c155d1ea",
   "version": 1,
   "metadata": {
     "component": {
@@ -17,7 +17,7 @@
       },
       {
         "name": "aibom:content-sha256",
-        "value": "6a0a8233cc949e636eafdbf868972760a616530961719f0e618136dc7e106ae9"
+        "value": "d31ab94127ddbea8c8f84896c155d1ea8b4d0b968340457bd163cb82340e3444"
       },
       {
         "name": "aibom:compliance-frameworks",
@@ -30,6 +30,43 @@
     ]
   },
   "components": [
+    {
+      "type": "data",
+      "bom-ref": "skill:agentops-health-check",
+      "name": "agentops-health-check",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e9f316d3944b6b376d78e41096d6dc7725106aaa57b2179d45fe6caf9db3f1d1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/agentops-health-check/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
     {
       "type": "data",
       "bom-ref": "skill:cicd-incident-triage",
@@ -60,6 +97,43 @@
         {
           "name": "aibom:allowed-tools",
           "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:deploy-client-plugin-suite",
+      "name": "deploy-client-plugin-suite",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8694f8d2e61cedfd87195a654ff551bc7b25c8517fb251e71e2b7dc346fd9d8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/deploy-client-plugin-suite/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
         },
         {
           "name": "aibom:invocation-policy",
@@ -171,6 +245,43 @@
         {
           "name": "aibom:allowed-tools",
           "value": "Read,Grep,Glob,Write"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:measure-dora-baseline",
+      "name": "measure-dora-baseline",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18beedb6f14271545d9b5ce7ec5b6107a78d8e4ac76d93c565a619a4d72b1024"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/measure-dora-baseline/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
         },
         {
           "name": "aibom:invocation-policy",
@@ -319,6 +430,43 @@
         {
           "name": "aibom:allowed-tools",
           "value": "Read,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:run-agent-readiness-audit",
+      "name": "run-agent-readiness-audit",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dee71faa77181834d3b8713754b85a79711fa0d2ea1903254e15bb55b37dc0b6"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/run-agent-readiness-audit/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
         },
         {
           "name": "aibom:invocation-policy",
@@ -1034,6 +1182,20 @@
   "x-aibom": {
     "skills": [
       {
+        "name": "agentops-health-check",
+        "path": ".agents/skills/agentops-health-check/SKILL.md",
+        "sha256": "e9f316d3944b6b376d78e41096d6dc7725106aaa57b2179d45fe6caf9db3f1d1",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
         "name": "cicd-incident-triage",
         "path": ".agents/skills/cicd-incident-triage/SKILL.md",
         "sha256": "ba7a91ffec4fd53a302204877b8c2c3e23de9bb592ac0e380ce9ed923d678d4e",
@@ -1042,6 +1204,20 @@
           "Read",
           "Write",
           "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "deploy-client-plugin-suite",
+        "path": ".agents/skills/deploy-client-plugin-suite/SKILL.md",
+        "sha256": "a8694f8d2e61cedfd87195a654ff551bc7b25c8517fb251e71e2b7dc346fd9d8",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
           "Grep",
           "Glob",
           "Bash"
@@ -1085,6 +1261,20 @@
           "Grep",
           "Glob",
           "Write"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "measure-dora-baseline",
+        "path": ".agents/skills/measure-dora-baseline/SKILL.md",
+        "sha256": "18beedb6f14271545d9b5ce7ec5b6107a78d8e4ac76d93c565a619a4d72b1024",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
         ],
         "invocation_policy": "explicit-only"
       },
@@ -1138,6 +1328,20 @@
         "license": "MIT",
         "allowed_tools": [
           "Read",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "run-agent-readiness-audit",
+        "path": ".agents/skills/run-agent-readiness-audit/SKILL.md",
+        "sha256": "dee71faa77181834d3b8713754b85a79711fa0d2ea1903254e15bb55b37dc0b6",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
           "Grep",
           "Glob",
           "Bash"
@@ -1423,12 +1627,32 @@
       },
       {
         "path": "scripts/generate-aibom.mjs",
-        "sha256": "d826d0a5071f746f6840fa3addc9e9f09ee5dab091b8fd44324f8db29c6f34df",
+        "sha256": "2ca5458608001222290dff136f0898f0fd4a88aa5f4a793bb692d5bb8e1c862f",
         "license": "MIT"
       },
       {
         "path": "scripts/build-release.mjs",
         "sha256": "fc4ebffd0e591d03d240418dc4090b28574350ed15e167a703285bf307f689b7",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/audit-repo-agent-posture.mjs",
+        "sha256": "92f8c802e2b3db569d71f37b736bcd552ea401ebc65b46fec000202086352a28",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/compute-dora-metrics.mjs",
+        "sha256": "96f8aaec6a5df5fdd680a5de8614893d638b48b2ec6d9d18bdb1b3464a2163d7",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/pilot-preflight-check.mjs",
+        "sha256": "6b2fc046c420cd6213e7dde0b3fdd4ff3c417e901dae3ed181f8cf3d41dc327d",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/agentops-audit.mjs",
+        "sha256": "f0d5d977d38756e10a7d150ce8b5a044e0be44c8948d6070f62a11db802c17d3",
         "license": "MIT"
       },
       {

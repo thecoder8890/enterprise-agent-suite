@@ -1,0 +1,127 @@
+{
+  "window_label": "pre-pilot-30d",
+  "window_start": "2026-10-15",
+  "window_end": "2026-11-14",
+  "window_days": 30,
+  "pull_requests": [
+    {
+      "id": 101,
+      "repo": "acme/payments-ledger",
+      "author": "alice",
+      "additions": 420,
+      "deletions": 180,
+      "first_commit_at": "2026-10-16T08:00:00Z",
+      "opened_at": "2026-10-16T12:00:00Z",
+      "first_review_at": "2026-10-17T04:00:00Z",
+      "approved_at": "2026-10-17T08:00:00Z",
+      "merged_at": "2026-10-17T09:00:00Z",
+      "deployed_at": "2026-10-17T10:00:00Z",
+      "deployment_id": "dep-1"
+    },
+    {
+      "id": 102,
+      "repo": "acme/payments-ledger",
+      "author": "bob",
+      "additions": 500,
+      "deletions": 100,
+      "first_commit_at": "2026-10-22T06:00:00Z",
+      "opened_at": "2026-10-22T12:00:00Z",
+      "first_review_at": "2026-10-23T08:00:00Z",
+      "approved_at": "2026-10-23T14:00:00Z",
+      "merged_at": "2026-10-23T15:00:00Z",
+      "deployed_at": "2026-10-23T16:00:00Z",
+      "deployment_id": "dep-2"
+    },
+    {
+      "id": 201,
+      "repo": "acme/checkout-api",
+      "author": "carol",
+      "additions": 300,
+      "deletions": 100,
+      "first_commit_at": "2026-10-28T09:00:00Z",
+      "opened_at": "2026-10-28T12:00:00Z",
+      "first_review_at": "2026-10-29T00:00:00Z",
+      "approved_at": "2026-10-29T03:00:00Z",
+      "merged_at": "2026-10-29T04:00:00Z",
+      "deployed_at": "2026-10-29T05:00:00Z",
+      "deployment_id": "dep-3"
+    },
+    {
+      "id": 202,
+      "repo": "acme/checkout-api",
+      "author": "dave",
+      "additions": 250,
+      "deletions": 50,
+      "first_commit_at": "2026-11-05T07:00:00Z",
+      "opened_at": "2026-11-05T12:00:00Z",
+      "first_review_at": "2026-11-06T06:00:00Z",
+      "approved_at": "2026-11-06T11:00:00Z",
+      "merged_at": "2026-11-06T12:00:00Z",
+      "deployed_at": "2026-11-06T13:00:00Z",
+      "deployment_id": "dep-4"
+    }
+  ],
+  "deployments": [
+    {
+      "id": "dep-1",
+      "repo": "acme/payments-ledger",
+      "environment": "production",
+      "status": "success",
+      "deployed_at": "2026-10-17T10:00:00Z",
+      "caused_incident": false,
+      "is_unplanned_rework": false
+    },
+    {
+      "id": "dep-2",
+      "repo": "acme/payments-ledger",
+      "environment": "production",
+      "status": "success",
+      "deployed_at": "2026-10-23T16:00:00Z",
+      "caused_incident": true,
+      "is_unplanned_rework": false
+    },
+    {
+      "id": "dep-3",
+      "repo": "acme/checkout-api",
+      "environment": "production",
+      "status": "success",
+      "deployed_at": "2026-10-29T05:00:00Z",
+      "caused_incident": false,
+      "is_unplanned_rework": false
+    },
+    {
+      "id": "dep-4",
+      "repo": "acme/checkout-api",
+      "environment": "production",
+      "status": "success",
+      "deployed_at": "2026-11-06T13:00:00Z",
+      "caused_incident": false,
+      "is_unplanned_rework": true,
+      "trigger": "production_defect"
+    },
+    {
+      "id": "dep-stg-1",
+      "repo": "acme/payments-ledger",
+      "environment": "staging",
+      "status": "success",
+      "deployed_at": "2026-10-18T10:00:00Z"
+    },
+    {
+      "id": "dep-merge-1",
+      "repo": "acme/checkout-api",
+      "environment": "production",
+      "status": "success",
+      "is_merge_only": true,
+      "deployed_at": "2026-10-20T10:00:00Z"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-1",
+      "repo": "acme/payments-ledger",
+      "deployment_id": "dep-2",
+      "opened_at": "2026-10-23T17:00:00Z",
+      "resolved_at": "2026-10-23T23:00:00Z"
+    }
+  ]
+}

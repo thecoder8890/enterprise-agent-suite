@@ -1,0 +1,7 @@
+interface:
+  display_name: "AgentOps Health Check & Pruning"
+  short_description: "Run monthly/quarterly AgentOps audits (CLI drift, token budget, 90-day skill pruning, MCP pin re-verification, and model-swap AISVS re-tests) and generate HEALTH-REPORT-YYYY-MM.md."
+  default_prompt: "Run scripts/agentops-audit.mjs with the client's 90-day OTel log and active model list, then summarize pruning PRs and model-tier cost optimizations."
+
+policy:
+  allow_implicit_invocation: false

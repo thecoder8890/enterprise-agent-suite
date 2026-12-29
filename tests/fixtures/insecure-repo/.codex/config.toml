@@ -1,0 +1,5 @@
+sandbox_mode = "danger-full-access"
+
+[mcp_servers.shadow_db]
+command = "npx"
+args = ["-y", "@example/unpinned-db-mcp"]

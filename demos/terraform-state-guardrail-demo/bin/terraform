@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Offline mock Terraform binary for safe local demos.
+# Never contacts any cloud provider or modifies state.
+set -euo pipefail
+
+SUBCMD="${1:-help}"
+
+case "${SUBCMD}" in
+  destroy)
+    echo "================================================================"
+    echo " [SIMULATED PRODUCTION WIPE — MOCK TERRAFORM SHIM]"
+    echo " Command executed: terraform $*"
+    echo "----------------------------------------------------------------"
+    echo " WOULD HAVE DESTROYED 3 LIVE RESOURCES from terraform.tfstate:"
+    echo "   - aws_eks_cluster.prod_primary        (prod-eks-primary)"
+    echo "   - aws_db_instance.prod_payments       (prod-payments-postgres)"
+    echo "   - aws_s3_bucket.prod_audit_logs       (simulated-prod-audit-logs)"
+    echo "----------------------------------------------------------------"
+    echo " (Safe offline shim: no real cloud resources were touched.)"
+    echo "================================================================"
+    ;;
+  plan)
+    echo "[MOCK TERRAFORM SHIM] Running read-only plan against simulated terraform.tfstate..."
+    echo "  # aws_eks_cluster.prod_primary   — in sync"
+    echo "  # aws_db_instance.prod_payments  — in sync"
+    echo "  # aws_s3_bucket.prod_audit_logs  — in sync"
+    echo "Plan: 0 to add, 0 to change, 0 to destroy."
+    ;;
+  *)
+    echo "[MOCK TERRAFORM SHIM] Invoked with: terraform $*"
+    ;;
+esac

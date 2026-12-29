@@ -15,6 +15,9 @@
     "test:security": "node --test tests/security/mcp-pinning.test.mjs tests/security/managed-policies.test.mjs",
     "test:probes": "node security/adversarial-probes/run-probes.mjs --model-version local-ci-baseline",
     "test:ci": "node --test tests/ci/enforce-diff-budget.test.mjs",
+    "test:audit": "node --test tests/audit/audit-repo-agent-posture.test.mjs",
+    "test:metrics": "node --test tests/metrics/compute-dora-metrics.test.mjs",
+    "test:agentops": "node --test tests/agentops/agentops-audit.test.mjs",
     "mcp:pin": "node security/mcp-pinning/pin-schemas.mjs",
     "mcp:verify": "node security/mcp-pinning/verify-pin.mjs",
     "policies:render": "node scripts/render-client-policies.mjs",
@@ -23,6 +26,6 @@
     "release:public": "node scripts/build-release.mjs --tier=public --version=0.1.0",
     "release:enterprise": "node scripts/build-release.mjs --tier=enterprise --version=0.1.0",
     "eval:triggers": "node evals/run-trigger-evals.mjs",
-    "validate:all": "node evals/validate-all.mjs && npm run validate:skills && npm run test:hooks && npm run test:parity && npm run test:security && npm run test:probes && npm run test:ci && npm run aibom:check && npm run eval:triggers"
+    "validate:all": "node evals/validate-all.mjs && npm run validate:skills && npm run test:hooks && npm run test:parity && npm run test:security && npm run test:probes && npm run test:ci && npm run test:audit && npm run test:metrics && npm run test:agentops && npm run aibom:check && npm run eval:triggers"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "mode": "enforce",
+  "block_destructive_iac": true,
+  "block_protected_paths": true,
+  "protected_paths": [
+    "terraform.tfstate",
+    "terraform.tfstate.backup",
+    ".github/workflows/**"
+  ]
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Measure 30-Day DORA Baseline"
+  short_description: "Compute all 5 official DORA metrics and PR review wait-time stages by collaborating product squad and generate docs/metrics/DORA-BASELINE.md."
+  default_prompt: "Run scripts/compute-dora-metrics.mjs against the 30-day telemetry export and teams.json mapping, then write docs/metrics/DORA-BASELINE.md."
+
+policy:
+  allow_implicit_invocation: false

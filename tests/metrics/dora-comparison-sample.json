@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "comparison",
+  "governance_notice": "Team- and system-level DORA telemetry only. NEVER use these metrics for individual developer performance evaluation.",
+  "baseline_window": {
+    "label": "pre-pilot-30d",
+    "start_date": "2026-10-15",
+    "end_date": "2026-11-14",
+    "days": 30,
+    "rollout_date": "2026-11-15"
+  },
+  "post_pilot_window": {
+    "label": "post-pilot-30d",
+    "start_date": "2026-11-15",
+    "end_date": "2026-12-15",
+    "days": 30,
+    "rollout_date": "2026-11-15"
+  },
+  "overall_deltas": {
+    "dora_deltas": {
+      "deployment_frequency_per_week": {
+        "baseline": 0.93,
+        "post_pilot": 1.87,
+        "absolute_delta": 0.94,
+        "pct_change": 101.1
+      },
+      "change_lead_time_median_hours": {
+        "baseline": 28,
+        "post_pilot": 11,
+        "absolute_delta": -17,
+        "pct_change": -60.7
+      },
+      "lead_time_stages_median_hours": {
+        "coding": {
+          "baseline": 4.5,
+          "post_pilot": 3,
+          "absolute_delta": -1.5,
+          "pct_change": -33.3
+        },
+        "pr_review_wait": {
+          "baseline": 17,
+          "post_pilot": 5,
+          "absolute_delta": -12,
+          "pct_change": -70.6
+        },
+        "approval": {
+          "baseline": 4.5,
+          "post_pilot": 2,
+          "absolute_delta": -2.5,
+          "pct_change": -55.6
+        },
+        "merge_and_deploy": {
+          "baseline": 2,
+          "post_pilot": 1,
+          "absolute_delta": -1,
+          "pct_change": -50
+        }
+      },
+      "change_fail_rate_pct": {
+        "baseline": 25,
+        "post_pilot": 12.5,
+        "absolute_delta": -12.5,
+        "pct_change": -50
+      },
+      "failed_deployment_recovery_time_median_hours": {
+        "baseline": 6,
+        "post_pilot": 1.5,
+        "absolute_delta": -4.5,
+        "pct_change": -75
+      },
+      "deployment_rework_rate_pct": {
+        "baseline": 25,
+        "post_pilot": 12.5,
+        "absolute_delta": -12.5,
+        "pct_change": -50
+      }
+    },
+    "secondary_ai_deltas": {
+      "median_pr_review_wait_hours": {
+        "baseline": 17,
+        "post_pilot": 5,
+        "absolute_delta": -12,
+        "pct_change": -70.6
+      },
+      "median_pr_size_lines": {
+        "baseline": 500,
+        "post_pilot": 200,
+        "absolute_delta": -300,
+        "pct_change": -60
+      },
+      "incidents_per_100_merged_prs": {
+        "baseline": 25,
+        "post_pilot": 12.5,
+        "absolute_delta": -12.5,
+        "pct_change": -50
+      }
+    }
+  },
+  "by_squad_deltas": {
+    "checkout-api-squad": {
+      "dora_deltas": {
+        "deployment_frequency_per_week": {
+          "baseline": 0.47,
+          "post_pilot": 0.93,
+          "absolute_delta": 0.46,
+          "pct_change": 97.9
+        },
+        "change_lead_time_median_hours": {
+          "baseline": 25,
+          "post_pilot": 11,
+          "absolute_delta": -14,
+          "pct_change": -56
+        },
+        "lead_time_stages_median_hours": {
+          "coding": {
+            "baseline": 4,
+            "post_pilot": 3,
+            "absolute_delta": -1,
+            "pct_change": -25
+          },
+          "pr_review_wait": {
+            "baseline": 15,
+            "post_pilot": 5,
+            "absolute_delta": -10,
+            "pct_change": -66.7
+          },
+          "approval": {
+            "baseline": 4,
+            "post_pilot": 2,
+            "absolute_delta": -2,
+            "pct_change": -50
+          },
+          "merge_and_deploy": {
+            "baseline": 2,
+            "post_pilot": 1,
+            "absolute_delta": -1,
+            "pct_change": -50
+          }
+        },
+        "change_fail_rate_pct": {
+          "baseline": 0,
+          "post_pilot": 0,
+          "absolute_delta": 0,
+          "pct_change": null
+        },
+        "failed_deployment_recovery_time_median_hours": {
+          "baseline": null,
+          "post_pilot": null,
+          "absolute_delta": null,
+          "pct_change": null
+        },
+        "deployment_rework_rate_pct": {
+          "baseline": 50,
+          "post_pilot": 0,
+          "absolute_delta": -50,
+          "pct_change": -100
+        }
+      },
+      "secondary_ai_deltas": {
+        "median_pr_review_wait_hours": {
+          "baseline": 15,
+          "post_pilot": 5,
+          "absolute_delta": -10,
+          "pct_change": -66.7
+        },
+        "median_pr_size_lines": {
+          "baseline": 350,
+          "post_pilot": 200,
+          "absolute_delta": -150,
+          "pct_change": -42.9
+        },
+        "incidents_per_100_merged_prs": {
+          "baseline": 0,
+          "post_pilot": 0,
+          "absolute_delta": 0,
+          "pct_change": null
+        }
+      }
+    },
+    "payments-core-squad": {
+      "dora_deltas": {
+        "deployment_frequency_per_week": {
+          "baseline": 0.47,
+          "post_pilot": 0.93,
+          "absolute_delta": 0.46,
+          "pct_change": 97.9
+        },
+        "change_lead_time_median_hours": {
+          "baseline": 30,
+          "post_pilot": 11,
+          "absolute_delta": -19,
+          "pct_change": -63.3
+        },
+        "lead_time_stages_median_hours": {
+          "coding": {
+            "baseline": 5,
+            "post_pilot": 3,
+            "absolute_delta": -2,
+            "pct_change": -40
+          },
+          "pr_review_wait": {
+            "baseline": 18,
+            "post_pilot": 5,
+            "absolute_delta": -13,
+            "pct_change": -72.2
+          },
+          "approval": {
+            "baseline": 5,
+            "post_pilot": 2,
+            "absolute_delta": -3,
+            "pct_change": -60
+          },
+          "merge_and_deploy": {
+            "baseline": 2,
+            "post_pilot": 1,
+            "absolute_delta": -1,
+            "pct_change": -50
+          }
+        },
+        "change_fail_rate_pct": {
+          "baseline": 50,
+          "post_pilot": 25,
+          "absolute_delta": -25,
+          "pct_change": -50
+        },
+        "failed_deployment_recovery_time_median_hours": {
+          "baseline": 6,
+          "post_pilot": 1.5,
+          "absolute_delta": -4.5,
+          "pct_change": -75
+        },
+        "deployment_rework_rate_pct": {
+          "baseline": 0,
+          "post_pilot": 25,
+          "absolute_delta": 25,
+          "pct_change": null
+        }
+      },
+      "secondary_ai_deltas": {
+        "median_pr_review_wait_hours": {
+          "baseline": 18,
+          "post_pilot": 5,
+          "absolute_delta": -13,
+          "pct_change": -72.2
+        },
+        "median_pr_size_lines": {
+          "baseline": 600,
+          "post_pilot": 200,
+          "absolute_delta": -400,
+          "pct_change": -66.7
+        },
+        "incidents_per_100_merged_prs": {
+          "baseline": 50,
+          "post_pilot": 25,
+          "absolute_delta": -25,
+          "pct_change": -50
+        }
+      }
+    }
+  },
+  "baseline": {
+    "schema_version": "1.0.0",
+    "governance_notice": "Team- and system-level DORA telemetry only. NEVER use these metrics for individual developer performance evaluation.",
+    "window": {
+      "label": "pre-pilot-30d",
+      "start_date": "2026-10-15",
+      "end_date": "2026-11-14",
+      "days": 30,
+      "rollout_date": "2026-11-15"
+    },
+    "overall": {
+      "sample_counts": {
+        "merged_prs": 4,
+        "production_deployments": 4,
+        "excluded_non_prod_or_merge_events": 2,
+        "incidents": 1,
+        "unplanned_rework_deployments": 1
+      },
+      "dora_metrics": {
+        "deployment_frequency": {
+          "total_production_deploys": 4,
+          "deploys_per_day": 0.13,
+          "deploys_per_week": 0.93
+        },
+        "change_lead_time_hours": {
+          "median_total_hours": 28,
+          "p75_total_hours": 30,
+          "stages_median_hours": {
+            "coding": 4.5,
+            "pr_review_wait": 17,
+            "approval": 4.5,
+            "merge_and_deploy": 2
+          }
+        },
+        "change_fail_rate_pct": 25,
+        "failed_deployment_recovery_time_hours": {
+          "median_hours": 6,
+          "mean_hours": 6
+        },
+        "deployment_rework_rate_pct": 25
+      },
+      "secondary_ai_metrics": {
+        "median_pr_review_wait_hours": 17,
+        "pr_size_lines": {
+          "median": 500,
+          "mean": 475
+        },
+        "incidents_per_100_merged_prs": 25
+      }
+    },
+    "by_squad": {
+      "checkout-api-squad": {
+        "sample_counts": {
+          "merged_prs": 2,
+          "production_deployments": 2,
+          "excluded_non_prod_or_merge_events": 1,
+          "incidents": 0,
+          "unplanned_rework_deployments": 1
+        },
+        "dora_metrics": {
+          "deployment_frequency": {
+            "total_production_deploys": 2,
+            "deploys_per_day": 0.07,
+            "deploys_per_week": 0.47
+          },
+          "change_lead_time_hours": {
+            "median_total_hours": 25,
+            "p75_total_hours": 30,
+            "stages_median_hours": {
+              "coding": 4,
+              "pr_review_wait": 15,
+              "approval": 4,
+              "merge_and_deploy": 2
+            }
+          },
+          "change_fail_rate_pct": 0,
+          "failed_deployment_recovery_time_hours": {
+            "median_hours": null,
+            "mean_hours": null
+          },
+          "deployment_rework_rate_pct": 50
+        },
+        "secondary_ai_metrics": {
+          "median_pr_review_wait_hours": 15,
+          "pr_size_lines": {
+            "median": 350,
+            "mean": 350
+          },
+          "incidents_per_100_merged_prs": 0
+        }
+      },
+      "payments-core-squad": {
+        "sample_counts": {
+          "merged_prs": 2,
+          "production_deployments": 2,
+          "excluded_non_prod_or_merge_events": 1,
+          "incidents": 1,
+          "unplanned_rework_deployments": 0
+        },
+        "dora_metrics": {
+          "deployment_frequency": {
+            "total_production_deploys": 2,
+            "deploys_per_day": 0.07,
+            "deploys_per_week": 0.47
+          },
+          "change_lead_time_hours": {
+            "median_total_hours": 30,
+            "p75_total_hours": 34,
+            "stages_median_hours": {
+              "coding": 5,
+              "pr_review_wait": 18,
+              "approval": 5,
+              "merge_and_deploy": 2
+            }
+          },
+          "change_fail_rate_pct": 50,
+          "failed_deployment_recovery_time_hours": {
+            "median_hours": 6,
+            "mean_hours": 6
+          },
+          "deployment_rework_rate_pct": 0
+        },
+        "secondary_ai_metrics": {
+          "median_pr_review_wait_hours": 18,
+          "pr_size_lines": {
+            "median": 600,
+            "mean": 600
+          },
+          "incidents_per_100_merged_prs": 50
+        }
+      }
+    }
+  },
+  "post_pilot": {
+    "schema_version": "1.0.0",
+    "governance_notice": "Team- and system-level DORA telemetry only. NEVER use these metrics for individual developer performance evaluation.",
+    "window": {
+      "label": "post-pilot-30d",
+      "start_date": "2026-11-15",
+      "end_date": "2026-12-15",
+      "days": 30,
+      "rollout_date": "2026-11-15"
+    },
+    "overall": {
+      "sample_counts": {
+        "merged_prs": 8,
+        "production_deployments": 8,
+        "excluded_non_prod_or_merge_events": 0,
+        "incidents": 1,
+        "unplanned_rework_deployments": 1
+      },
+      "dora_metrics": {
+        "deployment_frequency": {
+          "total_production_deploys": 8,
+          "deploys_per_day": 0.27,
+          "deploys_per_week": 1.87
+        },
+        "change_lead_time_hours": {
+          "median_total_hours": 11,
+          "p75_total_hours": 11,
+          "stages_median_hours": {
+            "coding": 3,
+            "pr_review_wait": 5,
+            "approval": 2,
+            "merge_and_deploy": 1
+          }
+        },
+        "change_fail_rate_pct": 12.5,
+        "failed_deployment_recovery_time_hours": {
+          "median_hours": 1.5,
+          "mean_hours": 1.5
+        },
+        "deployment_rework_rate_pct": 12.5
+      },
+      "secondary_ai_metrics": {
+        "median_pr_review_wait_hours": 5,
+        "pr_size_lines": {
+          "median": 200,
+          "mean": 187.5
+        },
+        "incidents_per_100_merged_prs": 12.5
+      }
+    },
+    "by_squad": {
+      "checkout-api-squad": {
+        "sample_counts": {
+          "merged_prs": 4,
+          "production_deployments": 4,
+          "excluded_non_prod_or_merge_events": 0,
+          "incidents": 0,
+          "unplanned_rework_deployments": 0
+        },
+        "dora_metrics": {
+          "deployment_frequency": {
+            "total_production_deploys": 4,
+            "deploys_per_day": 0.13,
+            "deploys_per_week": 0.93
+          },
+          "change_lead_time_hours": {
+            "median_total_hours": 11,
+            "p75_total_hours": 11,
+            "stages_median_hours": {
+              "coding": 3,
+              "pr_review_wait": 5,
+              "approval": 2,
+              "merge_and_deploy": 1
+            }
+          },
+          "change_fail_rate_pct": 0,
+          "failed_deployment_recovery_time_hours": {
+            "median_hours": null,
+            "mean_hours": null
+          },
+          "deployment_rework_rate_pct": 0
+        },
+        "secondary_ai_metrics": {
+          "median_pr_review_wait_hours": 5,
+          "pr_size_lines": {
+            "median": 200,
+            "mean": 187.5
+          },
+          "incidents_per_100_merged_prs": 0
+        }
+      },
+      "payments-core-squad": {
+        "sample_counts": {
+          "merged_prs": 4,
+          "production_deployments": 4,
+          "excluded_non_prod_or_merge_events": 0,
+          "incidents": 1,
+          "unplanned_rework_deployments": 1
+        },
+        "dora_metrics": {
+          "deployment_frequency": {
+            "total_production_deploys": 4,
+            "deploys_per_day": 0.13,
+            "deploys_per_week": 0.93
+          },
+          "change_lead_time_hours": {
+            "median_total_hours": 11,
+            "p75_total_hours": 11,
+            "stages_median_hours": {
+              "coding": 3,
+              "pr_review_wait": 5,
+              "approval": 2,
+              "merge_and_deploy": 1
+            }
+          },
+          "change_fail_rate_pct": 25,
+          "failed_deployment_recovery_time_hours": {
+            "median_hours": 1.5,
+            "mean_hours": 1.5
+          },
+          "deployment_rework_rate_pct": 25
+        },
+        "secondary_ai_metrics": {
+          "median_pr_review_wait_hours": 5,
+          "pr_size_lines": {
+            "median": 200,
+            "mean": 187.5
+          },
+          "incidents_per_100_merged_prs": 25
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "squads": [
+    {
+      "name": "payments-core-squad",
+      "repos": ["acme/payments-ledger", "acme/settlement-worker"],
+      "engineers": ["alice", "bob"]
+    },
+    {
+      "name": "checkout-api-squad",
+      "repos": ["acme/checkout-api"],
+      "engineers": ["carol", "dave"]
+    }
+  ]
+}

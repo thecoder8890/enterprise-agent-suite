@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deploy Client Plugin Suite"
+  short_description: "Run the 5-step client pilot rollout: pre-flight checks, MDM policy rendering (shadow to enforce), SHA-pinned private marketplace provisioning, MCP lockfile pinning, and handover."
+  default_prompt: "Execute the deploy-client-plugin-suite 5-step runbook for the target client config and run scripts/pilot-preflight-check.mjs."
+
+policy:
+  allow_implicit_invocation: false

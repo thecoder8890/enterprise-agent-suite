@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadow-github": {
+      "command": "npx",
+      "args": ["-y", "@example/unpinned-github-mcp"]
+    }
+  }
+}

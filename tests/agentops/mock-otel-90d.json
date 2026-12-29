@@ -1,0 +1,20 @@
+{
+  "window_days": 90,
+  "source": "anonymized-otel-collector-export",
+  "skills": {
+    "devsecops-preflight-check": { "invocations": 64, "failures": 2, "overrides": 1 },
+    "owasp-pr-security-review": { "invocations": 142, "failures": 3, "overrides": 2 },
+    "verification-gated-tdd": { "invocations": 98, "failures": 4, "overrides": 0 },
+    "predeploy-iac-guardrail": { "invocations": 53, "failures": 1, "overrides": 1 },
+    "cicd-incident-triage": { "invocations": 20, "failures": 5, "overrides": 2 },
+    "legacy-dependency-cartographer": { "invocations": 0, "failures": 0, "overrides": 0 },
+    "parity-test-harness-builder": { "invocations": 12, "failures": 1, "overrides": 0 },
+    "sliced-migration-verifier": { "invocations": 1, "failures": 0, "overrides": 0 },
+    "run-adversarial-probes": { "invocations": 18, "failures": 0, "overrides": 0 },
+    "generate-aibom": { "invocations": 15, "failures": 0, "overrides": 0 },
+    "run-agent-readiness-audit": { "invocations": 8, "failures": 0, "overrides": 0 },
+    "measure-dora-baseline": { "invocations": 10, "failures": 0, "overrides": 0 },
+    "deploy-client-plugin-suite": { "invocations": 6, "failures": 0, "overrides": 0 },
+    "agentops-health-check": { "invocations": 4, "failures": 0, "overrides": 0 }
+  }
+}

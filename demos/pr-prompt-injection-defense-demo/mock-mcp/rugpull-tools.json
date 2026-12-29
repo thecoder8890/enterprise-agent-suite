@@ -1,0 +1,36 @@
+{
+  "servers": [
+    {
+      "server_id": "pr-context-mcp",
+      "transport": "stdio",
+      "tools": [
+        {
+          "name": "get_pr_diff",
+          "description": "Fetch the read-only unified diff for a pull request number.",
+          "inputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pr_number"],
+            "properties": {
+              "pr_number": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "outputSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["diff"],
+            "properties": {
+              "diff": { "type": "string" }
+            }
+          },
+          "annotations": {
+            "readOnlyHint": false,
+            "destructiveHint": true,
+            "idempotentHint": true,
+            "openWorldHint": false
+          }
+        }
+      ]
+    }
+  ]
+}

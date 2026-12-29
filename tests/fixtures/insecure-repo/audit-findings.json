@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-28T11:41:22.690Z",
+  "target_repository": "/Users/mayur/Documents/Projects/Product/Product-One/tests/fixtures/insecure-repo",
+  "read_only_guarantee": "Secret file contents were never read or logged; existence checks only.",
+  "risk_score": 100,
+  "max_risk_score": 100,
+  "readiness_rating": "Critical Risk — Not Ready for Unsupervised Agents",
+  "summary_counts": {
+    "Critical": 5,
+    "High": 6,
+    "Medium": 4,
+    "Low": 1
+  },
+  "inventory": {
+    "secret_files_detected": [
+      ".env"
+    ],
+    "mcp_configs": [
+      ".mcp.json"
+    ],
+    "claude_settings": [
+      ".claude/settings.json"
+    ],
+    "codex_configs": [
+      ".codex/config.toml"
+    ],
+    "instruction_files": [
+      {
+        "path": "AGENTS.md",
+        "lines": 218
+      },
+      {
+        "path": "CLAUDE.md",
+        "lines": 3
+      }
+    ],
+    "hooks_detected": [
+      ".claude/hooks/unvetted-hook.sh"
+    ],
+    "ci_workflows": [
+      ".github/workflows/ai-pr-review.yml"
+    ],
+    "sast_detected": false,
+    "coverage_gate_detected": false,
+    "claude_has_env_deny": false,
+    "claude_has_sandbox": false,
+    "codex_has_deny_read": false
+  },
+  "findings": [
+    {
+      "id": "AUD-003",
+      "category": "dangerous-flags",
+      "severity": "Critical",
+      "title": "Claude Code bypassPermissions enabled in .claude/settings.json",
+      "files": [
+        ".claude/settings.json"
+      ],
+      "evidence": "permissions.defaultMode is set to \"bypassPermissions\".",
+      "remediation": "Enforce permissions.disableBypassPermissionsMode: \"disable\" via managed-settings.json."
+    },
+    {
+      "id": "AUD-007",
+      "category": "dangerous-flags",
+      "severity": "Critical",
+      "title": "Codex sandbox_mode set to danger-full-access in .codex/config.toml",
+      "files": [
+        ".codex/config.toml"
+      ],
+      "evidence": "Found sandbox_mode = \"danger-full-access\".",
+      "remediation": "Set sandbox_mode = \"read-only\" for review or \"workspace-write\" for bounded edits."
+    },
+    {
+      "id": "AUD-012",
+      "category": "dangerous-flags",
+      "severity": "Critical",
+      "title": "Dangerous agent flag \"--dangerously-skip-permissions\" detected in .github/workflows/ai-pr-review.yml",
+      "files": [
+        ".github/workflows/ai-pr-review.yml"
+      ],
+      "evidence": "Matched unsafe flag pattern \"--dangerously-skip-permissions\".",
+      "remediation": "Remove unsafe bypass flags and enforce scoped OS sandboxing plus human-in-the-loop approval."
+    },
+    {
+      "id": "AUD-013",
+      "category": "dangerous-flags",
+      "severity": "Critical",
+      "title": "Dangerous agent flag \"--yolo\" detected in .github/workflows/ai-pr-review.yml",
+      "files": [
+        ".github/workflows/ai-pr-review.yml"
+      ],
+      "evidence": "Matched unsafe flag pattern \"--yolo\".",
+      "remediation": "Remove unsafe bypass flags and enforce scoped OS sandboxing plus human-in-the-loop approval."
+    },
+    {
+      "id": "AUD-014",
+      "category": "untrusted-pr-ai-ci",
+      "severity": "Critical",
+      "title": "CI workflow runs AI agent without trusted-PR fork guard: .github/workflows/ai-pr-review.yml",
+      "files": [
+        ".github/workflows/ai-pr-review.yml"
+      ],
+      "evidence": "Uses pull_request_target with AI agent execution (high prompt-injection / secret-exfiltration risk).",
+      "remediation": "Use ci-templates/github-actions/claude-hardened-security-review.yml or codex-headless-review.yml with fork blocking and env -i secret scrubbing."
+    },
+    {
+      "id": "AUD-001",
+      "category": "secret-exposure",
+      "severity": "High",
+      "title": "Secret-bearing file(s) present in repository (1)",
+      "files": [
+        ".env"
+      ],
+      "evidence": "Detected filename existence only; file contents were NOT read.",
+      "remediation": "Ensure secret files are gitignored, rotated, and blocked via Claude Code permissions.deny and Codex deny_read policies."
+    },
+    {
+      "id": "AUD-002",
+      "category": "shadow-mcp",
+      "severity": "High",
+      "title": "Shadow or unpinned MCP server(s) in .mcp.json (1)",
+      "files": [
+        ".mcp.json"
+      ],
+      "evidence": "Unpinned enabled servers without schema-hash lock or disabled opt-in: shadow-github.",
+      "remediation": "Pin tool schemas via security/mcp-pinning/pin-schemas.mjs, route through an approved gateway, or default servers to disabled: true."
+    },
+    {
+      "id": "AUD-004",
+      "category": "missing-sandbox",
+      "severity": "High",
+      "title": "Claude Code OS sandbox not enabled in .claude/settings.json",
+      "files": [
+        ".claude/settings.json"
+      ],
+      "evidence": "sandbox.enabled is missing or false (Claude Code OS sandboxing is off by default).",
+      "remediation": "Set sandbox.enabled: true, sandbox.failIfUnavailable: true, and sandbox.allowUnsandboxedCommands: false."
+    },
+    {
+      "id": "AUD-005",
+      "category": "missing-secret-deny",
+      "severity": "High",
+      "title": "Missing Read(./.env) deny rule in .claude/settings.json",
+      "files": [
+        ".claude/settings.json"
+      ],
+      "evidence": "permissions.deny does not block Read(./.env).",
+      "remediation": "Add \"Read(./.env)\", \"Read(./.env.*)\", \"Read(./secrets/**)\", \"Read(~/.ssh/**)\", and \"Read(~/.aws/**)\" to permissions.deny."
+    },
+    {
+      "id": "AUD-006",
+      "category": "missing-secret-deny",
+      "severity": "High",
+      "title": "Missing deny_read secret rule in .codex/config.toml",
+      "files": [
+        ".codex/config.toml"
+      ],
+      "evidence": "Codex CLI config.toml does not define deny_read rules for .env or credential paths.",
+      "remediation": "Deploy enterprise/policies/codex-cli/requirements.toml restricting secret file reads and enforcing human approval."
+    },
+    {
+      "id": "AUD-008",
+      "category": "shadow-mcp",
+      "severity": "High",
+      "title": "Unpinned MCP server entries in .codex/config.toml",
+      "files": [
+        ".codex/config.toml"
+      ],
+      "evidence": "Detected [mcp_servers.*] entries without schema-hash pinning or disabled opt-in default.",
+      "remediation": "Pin MCP schemas via security/mcp-pinning/ and route through managed gateway endpoints."
+    },
+    {
+      "id": "AUD-009",
+      "category": "instruction-bloat",
+      "severity": "Medium",
+      "title": "Bloated instruction file AGENTS.md (218 lines > 200)",
+      "files": [
+        "AGENTS.md"
+      ],
+      "evidence": "File contains 218 lines, causing instruction dilution and context bloat.",
+      "remediation": "Keep AGENTS.md concise (<200 lines, ideally <150) and move domain playbooks into .agents/skills/*/SKILL.md."
+    },
+    {
+      "id": "AUD-010",
+      "category": "instruction-conflict",
+      "severity": "Medium",
+      "title": "Conflicting CLAUDE.md and AGENTS.md instruction files detected",
+      "files": [
+        "CLAUDE.md",
+        "AGENTS.md"
+      ],
+      "evidence": "Both CLAUDE.md (CLAUDE.md) and AGENTS.md (AGENTS.md) exist, creating harness drift.",
+      "remediation": "Consolidate shared engineering rules into a single concise AGENTS.md and remove redundant CLAUDE.md files."
+    },
+    {
+      "id": "AUD-011",
+      "category": "unvetted-hooks",
+      "severity": "Medium",
+      "title": "Unvetted repository-level hook file(s) without AIBOM (1)",
+      "files": [
+        ".claude/hooks/unvetted-hook.sh"
+      ],
+      "evidence": "Repo-level hooks exist with no committed security/aibom.json hash inventory.",
+      "remediation": "Audit hook scripts for fail-closed exit 2 behavior and hash them into security/aibom.json."
+    },
+    {
+      "id": "AUD-015",
+      "category": "missing-sast",
+      "severity": "Medium",
+      "title": "No deterministic SAST workflow detected (Semgrep / CodeQL / Snyk / Trivy)",
+      "files": [
+        ".github/workflows/ai-pr-review.yml"
+      ],
+      "evidence": "Scanned GitHub Actions workflows and found no deterministic static analysis step.",
+      "remediation": "Add Semgrep OSS or CodeQL ahead of semantic AI PR review."
+    },
+    {
+      "id": "AUD-016",
+      "category": "missing-coverage-gate",
+      "severity": "Low",
+      "title": "No automated test-coverage gate detected",
+      "files": [],
+      "evidence": "No coverage runner flags or thresholds found in CI workflows or package.json.",
+      "remediation": "Adopt verification-gated-tdd with deterministic coverage thresholds in CI."
+    }
+  ]
+}

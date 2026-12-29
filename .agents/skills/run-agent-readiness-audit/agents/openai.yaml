@@ -1,0 +1,7 @@
+interface:
+  display_name: "Enterprise Agent Readiness Audit"
+  short_description: "Run a read-only posture scan on a client repo and produce an executive READINESS-AUDIT-REPORT.md with risk scores, policy gap tables, top 2 ROI workflows, and a 4-8 week blueprint."
+  default_prompt: "Run scripts/audit-repo-agent-posture.mjs on the target client repository and synthesize docs/audit/READINESS-AUDIT-REPORT.md."
+
+policy:
+  allow_implicit_invocation: false
