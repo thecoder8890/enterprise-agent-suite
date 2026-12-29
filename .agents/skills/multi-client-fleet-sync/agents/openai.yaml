@@ -1,0 +1,7 @@
+interface:
+  display_name: "Multi-Client Fleet Sync & Token Router"
+  short_description: "Run fleet-drift-check.mjs across retainer clients, trigger OWASP AISVS re-tests on model swaps, emit tiered model-routing overrides, and cut SHA-pinned marketplace PRs."
+  default_prompt: "Run scripts/fleet-drift-check.mjs and scripts/generate-model-routing-policy.mjs against the client fleet registry and summarize prioritized P0/P1/P2 actions."
+
+policy:
+  allow_implicit_invocation: false

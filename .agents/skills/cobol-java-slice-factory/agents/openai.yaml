@@ -1,0 +1,7 @@
+interface:
+  display_name: "Enterprise COBOL-to-Java Slice Factory"
+  short_description: "Run the 6-gate enterprise mainframe slice modernization workflow: non-code dependency audit, quantitative slice scoring, PII-redacted parity fixtures, COBOL SME sign-off, shadow execution, and per-phase telemetry."
+  default_prompt: "Execute the 6-gate cobol-java-slice-factory workflow starting with Gate 1 non-code dependency audit and Gate 2 scripts/score-modernization-slices.mjs ranking."
+
+policy:
+  allow_implicit_invocation: false

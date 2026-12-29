@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "report_date": "2026-12-29",
+  "registry_source": "fleet/clients.registry.example.json",
+  "summary": {
+    "total_clients": 3,
+    "compliant_clients": 1,
+    "clients_with_drift": 2,
+    "p0_count": 1,
+    "p1_count": 3,
+    "p2_count": 3
+  },
+  "action_queue": [
+    {
+      "priority": "P0",
+      "category": "model-swap-aisvs-retest",
+      "clientId": "northstar-health",
+      "message": "Active models (claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-astra) differ from lastModelTested (claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-sol). Mandatory OWASP AISVS Appendix C adversarial re-verification required.",
+      "recommendedAction": "Run: node security/adversarial-probes/run-probes.mjs --model-version \"claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-astra\""
+    },
+    {
+      "priority": "P1",
+      "category": "plugin-version-drift",
+      "clientId": "acme-fintech",
+      "message": "Outdated plugin version 0.0.9 (target: 0.1.0).",
+      "recommendedAction": "Run build-release.mjs --tier=enterprise --version=0.1.0 and open SHA-pinned PR."
+    },
+    {
+      "priority": "P1",
+      "category": "plugin-sha-drift",
+      "clientId": "acme-fintech",
+      "message": "Pinned commit SHA 111111111111 differs from target 07055771d187.",
+      "recommendedAction": "Update .claude-plugin/marketplace.json 40-char sha pin and verify RELEASE-CHECKSUMS.sha256."
+    },
+    {
+      "priority": "P1",
+      "category": "deprecated-cli-pattern",
+      "clientId": "acme-fintech",
+      "message": "Deprecated CI CLI patterns detected: codex cloud, codex apply.",
+      "recommendedAction": "Migrate CI workflow to single-invocation `codex exec --cloud --json --output-schema`."
+    },
+    {
+      "priority": "P2",
+      "category": "token-routing-inefficiency",
+      "clientId": "acme-fintech",
+      "message": "High-volume read-only subagent \"incident-explorer\" is routed to frontier model \"claude-opus-5-5\" instead of Haiku 5.5 / GPT-5.6 Luna.",
+      "recommendedAction": "Apply optimized overrides from scripts/generate-model-routing-policy.mjs."
+    },
+    {
+      "priority": "P2",
+      "category": "token-routing-inefficiency",
+      "clientId": "northstar-health",
+      "message": "High-volume read-only subagent \"explorer\" is routed to frontier model \"gpt-6.2-astra\" instead of Haiku 5.5 / GPT-5.6 Luna.",
+      "recommendedAction": "Apply optimized overrides from scripts/generate-model-routing-policy.mjs."
+    },
+    {
+      "priority": "P2",
+      "category": "codex-272k-pricing-threshold",
+      "clientId": "northstar-health",
+      "message": "Average prompt size (310,000 tokens) exceeds Codex's 272,000-token 2x input-pricing threshold.",
+      "recommendedAction": "Prune unused skills, enforce defaultEnabled: false, and trim AGENTS.md under 150 lines."
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "acme-fintech",
+      "status": "DRIFT_DETECTED",
+      "alert_count": 4,
+      "alerts": [
+        {
+          "priority": "P1",
+          "category": "plugin-version-drift",
+          "clientId": "acme-fintech",
+          "message": "Outdated plugin version 0.0.9 (target: 0.1.0).",
+          "recommendedAction": "Run build-release.mjs --tier=enterprise --version=0.1.0 and open SHA-pinned PR."
+        },
+        {
+          "priority": "P1",
+          "category": "plugin-sha-drift",
+          "clientId": "acme-fintech",
+          "message": "Pinned commit SHA 111111111111 differs from target 07055771d187.",
+          "recommendedAction": "Update .claude-plugin/marketplace.json 40-char sha pin and verify RELEASE-CHECKSUMS.sha256."
+        },
+        {
+          "priority": "P1",
+          "category": "deprecated-cli-pattern",
+          "clientId": "acme-fintech",
+          "message": "Deprecated CI CLI patterns detected: codex cloud, codex apply.",
+          "recommendedAction": "Migrate CI workflow to single-invocation `codex exec --cloud --json --output-schema`."
+        },
+        {
+          "priority": "P2",
+          "category": "token-routing-inefficiency",
+          "clientId": "acme-fintech",
+          "message": "High-volume read-only subagent \"incident-explorer\" is routed to frontier model \"claude-opus-5-5\" instead of Haiku 5.5 / GPT-5.6 Luna.",
+          "recommendedAction": "Apply optimized overrides from scripts/generate-model-routing-policy.mjs."
+        }
+      ]
+    },
+    {
+      "clientId": "northstar-health",
+      "status": "CRITICAL_ACTION",
+      "alert_count": 3,
+      "alerts": [
+        {
+          "priority": "P0",
+          "category": "model-swap-aisvs-retest",
+          "clientId": "northstar-health",
+          "message": "Active models (claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-astra) differ from lastModelTested (claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-sol). Mandatory OWASP AISVS Appendix C adversarial re-verification required.",
+          "recommendedAction": "Run: node security/adversarial-probes/run-probes.mjs --model-version \"claude-haiku-5-5,claude-sonnet-5-5,gpt-6.2-astra\""
+        },
+        {
+          "priority": "P2",
+          "category": "token-routing-inefficiency",
+          "clientId": "northstar-health",
+          "message": "High-volume read-only subagent \"explorer\" is routed to frontier model \"gpt-6.2-astra\" instead of Haiku 5.5 / GPT-5.6 Luna.",
+          "recommendedAction": "Apply optimized overrides from scripts/generate-model-routing-policy.mjs."
+        },
+        {
+          "priority": "P2",
+          "category": "codex-272k-pricing-threshold",
+          "clientId": "northstar-health",
+          "message": "Average prompt size (310,000 tokens) exceeds Codex's 272,000-token 2x input-pricing threshold.",
+          "recommendedAction": "Prune unused skills, enforce defaultEnabled: false, and trim AGENTS.md under 150 lines."
+        }
+      ]
+    },
+    {
+      "clientId": "kestrel-logistics",
+      "status": "COMPLIANT",
+      "alert_count": 0,
+      "alerts": []
+    }
+  ]
+}

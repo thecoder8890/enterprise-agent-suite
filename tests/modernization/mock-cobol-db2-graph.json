@@ -1,0 +1,132 @@
+{
+  "systemName": "Core Retail Banking Mainframe (z/OS COBOL + DB2 + VSAM)",
+  "generatedAt": "2026-12-29",
+  "modules": [
+    {
+      "moduleId": "CORE-LEDGER-POST",
+      "name": "Core General Ledger Posting Engine",
+      "domain": "core-ledger",
+      "callGraph": { "fanIn": 14, "fanOut": 9 },
+      "sharedCopybooks": ["CPY-GL-HDR", "CPY-ACCT-MST", "CPY-TXN-REC", "CPY-CURR-RATE", "CPY-AUDIT-TRL", "CPY-ERR-CODES"],
+      "dbTableLocks": [
+        { "table": "DB2.GL_LEDGER_BALANCES", "lockMode": "TABLE_EXCLUSIVE" },
+        { "table": "DB2.GL_JOURNAL_ENTRIES", "lockMode": "ROW_WRITE" },
+        { "table": "DB2.ACCOUNT_MASTER", "lockMode": "ROW_WRITE" }
+      ],
+      "batchSlaCriticality": "CRITICAL",
+      "maintenanceCostScore": 9,
+      "ebcdicComp3Fields": 24,
+      "vsamFiles": ["VSAM.GL.CHECKPOINT.KSDS"],
+      "downstreamConsumers": ["REG-FINREP-FEED", "TREASURY-SWEEP", "GL-RECON-BATCH", "SWIFT-MT940"]
+    },
+    {
+      "moduleId": "EOD-SETTLEMENT-MGR",
+      "name": "End-of-Day Clearing & Settlement Orchestrator",
+      "domain": "settlement",
+      "callGraph": { "fanIn": 8, "fanOut": 12 },
+      "sharedCopybooks": ["CPY-SETTLE-BATCH", "CPY-ACCT-MST", "CPY-TXN-REC", "CPY-CUTOFF-CAL", "CPY-ERR-CODES"],
+      "dbTableLocks": [
+        { "table": "DB2.SETTLEMENT_BATCH_CTRL", "lockMode": "TABLE_EXCLUSIVE" },
+        { "table": "DB2.PENDING_TRANSFERS", "lockMode": "ROW_WRITE" }
+      ],
+      "batchSlaCriticality": "CRITICAL",
+      "maintenanceCostScore": 8,
+      "ebcdicComp3Fields": 16,
+      "vsamFiles": ["VSAM.ACH.OUTBOUND.ESDS", "VSAM.SETTLE.RECON.KSDS"],
+      "downstreamConsumers": ["ACH-GATEWAY", "FEDWIRE-BRIDGE", "CORE-LEDGER-POST"]
+    },
+    {
+      "moduleId": "FEE-CALC-UTIL",
+      "name": "Retail Account Fee & Waiver Calculator",
+      "domain": "pricing",
+      "callGraph": { "fanIn": 2, "fanOut": 1 },
+      "sharedCopybooks": ["CPY-FEE-SCHED"],
+      "dbTableLocks": [
+        { "table": "DB2.FEE_SCHEDULE_REF", "lockMode": "READ" }
+      ],
+      "batchSlaCriticality": "LOW",
+      "maintenanceCostScore": 9,
+      "ebcdicComp3Fields": 6,
+      "vsamFiles": [],
+      "downstreamConsumers": ["MONTHLY-STMT-GEN"]
+    },
+    {
+      "moduleId": "RPT-STMT-FMT",
+      "name": "Monthly Customer Statement Formatter",
+      "domain": "reporting",
+      "callGraph": { "fanIn": 1, "fanOut": 1 },
+      "sharedCopybooks": ["CPY-STMT-LINE"],
+      "dbTableLocks": [
+        { "table": "DB2.STMT_TEMPLATE_REF", "lockMode": "READ" }
+      ],
+      "batchSlaCriticality": "NONE",
+      "maintenanceCostScore": 7,
+      "ebcdicComp3Fields": 2,
+      "vsamFiles": [],
+      "downstreamConsumers": ["PDF-PRINT-SPOOL"]
+    },
+    {
+      "moduleId": "TAX-RATE-LOOKUP",
+      "name": "Withholding Tax Jurisdiction Lookup",
+      "domain": "compliance-tax",
+      "callGraph": { "fanIn": 2, "fanOut": 0 },
+      "sharedCopybooks": ["CPY-TAX-TBL"],
+      "dbTableLocks": [
+        { "table": "DB2.TAX_JURISDICTION_REF", "lockMode": "READ" }
+      ],
+      "batchSlaCriticality": "LOW",
+      "maintenanceCostScore": 6,
+      "ebcdicComp3Fields": 3,
+      "vsamFiles": [],
+      "downstreamConsumers": []
+    },
+    {
+      "moduleId": "INTEREST-ACCRUAL",
+      "name": "Daily Deposit Interest Accrual Calculator",
+      "domain": "deposits",
+      "callGraph": { "fanIn": 3, "fanOut": 3 },
+      "sharedCopybooks": ["CPY-ACCT-MST", "CPY-RATE-TIER", "CPY-CALENDAR"],
+      "dbTableLocks": [
+        { "table": "DB2.INTEREST_ACCRUAL_DAILY", "lockMode": "ROW_WRITE" },
+        { "table": "DB2.RATE_TIER_REF", "lockMode": "READ" }
+      ],
+      "batchSlaCriticality": "MEDIUM",
+      "maintenanceCostScore": 8,
+      "ebcdicComp3Fields": 10,
+      "vsamFiles": [],
+      "downstreamConsumers": ["CORE-LEDGER-POST", "MONTHLY-STMT-GEN"]
+    },
+    {
+      "moduleId": "KYC-ADDR-NORM",
+      "name": "Customer Address & Postal Normalizer",
+      "domain": "customer-data",
+      "callGraph": { "fanIn": 3, "fanOut": 1 },
+      "sharedCopybooks": ["CPY-CUST-ADDR", "CPY-POSTAL-REF"],
+      "dbTableLocks": [
+        { "table": "DB2.POSTAL_CODE_REF", "lockMode": "READ" },
+        { "table": "DB2.CUSTOMER_ADDRESS", "lockMode": "ROW_WRITE" }
+      ],
+      "batchSlaCriticality": "LOW",
+      "maintenanceCostScore": 7,
+      "ebcdicComp3Fields": 0,
+      "vsamFiles": [],
+      "downstreamConsumers": ["RPT-STMT-FMT"]
+    },
+    {
+      "moduleId": "LOAN-AMORT-SCHED",
+      "name": "Fixed-Rate Loan Amortization Schedule Engine",
+      "domain": "lending",
+      "callGraph": { "fanIn": 4, "fanOut": 4 },
+      "sharedCopybooks": ["CPY-LOAN-MST", "CPY-RATE-TIER", "CPY-CALENDAR", "CPY-ERR-CODES"],
+      "dbTableLocks": [
+        { "table": "DB2.LOAN_SCHEDULES", "lockMode": "ROW_WRITE" },
+        { "table": "DB2.LOAN_MASTER", "lockMode": "READ" }
+      ],
+      "batchSlaCriticality": "HIGH",
+      "maintenanceCostScore": 8,
+      "ebcdicComp3Fields": 12,
+      "vsamFiles": ["VSAM.LOAN.ESCROW.KSDS"],
+      "downstreamConsumers": ["CORE-LEDGER-POST", "BORROWER-PORTAL-FEED", "REG-HMDA-EXPORT"]
+    }
+  ]
+}

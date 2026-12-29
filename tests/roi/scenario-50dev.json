@@ -1,0 +1,10 @@
+{
+  "devCount": 50,
+  "loadedHourlyRate": 150,
+  "workingWeeksPerYear": 48,
+  "weeklyHoursReclaimedPerDev": 2,
+  "agentSeatAndTokenMonthlyCost": 200,
+  "sprintFee": 35000,
+  "monthlyRetainerFee": 8000,
+  "doraComparisonJson": "tests/metrics/dora-comparison-sample.json"
+}

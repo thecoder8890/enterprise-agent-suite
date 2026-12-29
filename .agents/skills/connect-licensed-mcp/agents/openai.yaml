@@ -1,0 +1,7 @@
+interface:
+  display_name: "Connect Licensed MCP Server"
+  short_description: "Wire the authenticated OAuth 2.1 licensed MCP endpoint into Claude Code and Codex CLI, pin its SHA-256 lockfile, and verify least-privilege scopes."
+  default_prompt: "Configure .mcp.json and .codex/config.toml for the licensed enterprise MCP server, pin mcp-tools.lock.json, and verify OAuth 2.1 scopes."
+
+policy:
+  allow_implicit_invocation: false

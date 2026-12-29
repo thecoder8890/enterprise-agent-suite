@@ -1,0 +1,7 @@
+interface:
+  display_name: "Generate Pilot Case Study & ROI Readout"
+  short_description: "Ingest dora-comparison.json, before/after audit-findings.json, and roi-summary.json to generate EXECUTIVE-PILOT-READOUT.md and PUBLIC-CUSTOMER-STORY.md."
+  default_prompt: "Run scripts/calculate-agent-roi.mjs and generate docs/case-studies/EXECUTIVE-PILOT-READOUT.md and docs/case-studies/PUBLIC-CUSTOMER-STORY.md."
+
+policy:
+  allow_implicit_invocation: false

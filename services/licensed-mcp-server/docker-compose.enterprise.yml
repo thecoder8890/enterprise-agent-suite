@@ -1,0 +1,46 @@
+# Self-Hosted Enterprise VPC / On-Prem Deployment for Licensed MCP Server
+#
+# EGRESS ALLOWLIST (Configure in VPC Security Group / Kubernetes NetworkPolicy / Proxy):
+#   1. Internal OIDC / OAuth 2.1 JWKS & Token Introspection Endpoint (e.g., https://auth.client-corp.internal:443)
+#   2. Internal Read-Only Policy/Metadata DB (dedicated read-only role, TCP 5432, NEVER admin credentials)
+#   3. Internal OTLP Telemetry Collector (e.g., https://otel.client-corp.internal:4318)
+#   4. Optional: Approval Ticket Webhook (e.g., Jira/ServiceNow internal gateway:443)
+#   ALL OTHER OUTBOUND INTERNET EGRESS: DENY BY DEFAULT.
+
+services:
+  licensed-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: enterprise-agent-suite/licensed-mcp-server:0.1.0
+    container_name: eas-licensed-mcp-server
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      PORT: "8443"
+      OAUTH_ISSUER: "${OAUTH_ISSUER:-https://auth.client-corp.internal}"
+      OAUTH_AUDIENCE: "${OAUTH_AUDIENCE:-https://mcp-gateway.client-corp.internal/mcp}"
+      OAUTH_SIGNING_SECRET: "${OAUTH_SIGNING_SECRET:?Set OAUTH_SIGNING_SECRET via KMS/Vault}"
+      MCP_MASTER_KEY: "${MCP_MASTER_KEY:?Set MCP_MASTER_KEY via KMS/Vault}"
+      MCP_READONLY_ROLE: "${MCP_READONLY_ROLE:-eas_mcp_readonly}"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    networks:
+      - mcp_internal
+
+networks:
+  mcp_internal:
+    driver: bridge
+    internal: true

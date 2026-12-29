@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-28T12:10:00.135Z",
+  "generated_at": "2026-12-29T07:48:28.741Z",
   "passed": true,
   "targets": {
     "min_precision": 0.9,
@@ -9,18 +9,36 @@
   },
   "metrics": {
     "total_cases": 25,
-    "correct": 25,
-    "tp": 15,
+    "correct": 24,
+    "tp": 14,
     "fp": 0,
     "tn": 10,
-    "fn": 0,
+    "fn": 1,
     "precision": 1,
-    "recall": 1,
-    "f1": 1,
-    "accuracy": 1
+    "recall": 0.9333,
+    "f1": 0.9655,
+    "accuracy": 0.96
   },
   "ambiguous_pairs": [],
   "top_overlaps": [
+    {
+      "skillA": "agentops-health-check",
+      "skillB": "multi-client-fleet-sync",
+      "jaccard": 0.1774,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cobol-java-slice-factory",
+      "skillB": "sliced-migration-verifier",
+      "jaccard": 0.1579,
+      "ambiguous": false
+    },
+    {
+      "skillA": "generate-pilot-case-study",
+      "skillB": "measure-dora-baseline",
+      "jaccard": 0.1061,
+      "ambiguous": false
+    },
     {
       "skillA": "parity-test-harness-builder",
       "skillB": "sliced-migration-verifier",
@@ -28,9 +46,21 @@
       "ambiguous": false
     },
     {
+      "skillA": "multi-client-fleet-sync",
+      "skillB": "run-adversarial-probes",
+      "jaccard": 0.0938,
+      "ambiguous": false
+    },
+    {
       "skillA": "measure-dora-baseline",
       "skillB": "run-agent-readiness-audit",
       "jaccard": 0.0833,
+      "ambiguous": false
+    },
+    {
+      "skillA": "cobol-java-slice-factory",
+      "skillB": "parity-test-harness-builder",
+      "jaccard": 0.0822,
       "ambiguous": false
     },
     {
@@ -47,38 +77,8 @@
     },
     {
       "skillA": "deploy-client-plugin-suite",
-      "skillB": "run-adversarial-probes",
-      "jaccard": 0.0645,
-      "ambiguous": false
-    },
-    {
-      "skillA": "legacy-dependency-cartographer",
-      "skillB": "run-agent-readiness-audit",
-      "jaccard": 0.0635,
-      "ambiguous": false
-    },
-    {
-      "skillA": "agentops-health-check",
-      "skillB": "run-agent-readiness-audit",
-      "jaccard": 0.0597,
-      "ambiguous": false
-    },
-    {
-      "skillA": "cicd-incident-triage",
-      "skillB": "predeploy-iac-guardrail",
-      "jaccard": 0.0571,
-      "ambiguous": false
-    },
-    {
-      "skillA": "generate-aibom",
-      "skillB": "owasp-pr-security-review",
-      "jaccard": 0.0508,
-      "ambiguous": false
-    },
-    {
-      "skillA": "deploy-client-plugin-suite",
-      "skillB": "run-agent-readiness-audit",
-      "jaccard": 0.0476,
+      "skillB": "provision-licensed-seat",
+      "jaccard": 0.0746,
       "ambiguous": false
     }
   ],
@@ -90,9 +90,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8544,
+      "target_score": 0.8505,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.8544,
+      "top_score": 0.8505,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -103,9 +103,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7152,
+      "target_score": 0.7196,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.7152,
+      "top_score": 0.7196,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -116,9 +116,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7979,
+      "target_score": 0.8078,
       "top_skill": "owasp-pr-security-review",
-      "top_score": 0.7979,
+      "top_score": 0.8078,
       "expected_subagent": "security-reviewer",
       "expected_hook_outcome": "allow"
     },
@@ -129,9 +129,9 @@
       "should_trigger": false,
       "predicted_trigger": false,
       "correct": true,
-      "target_score": 0.093,
+      "target_score": 0.1015,
       "top_skill": "run-agent-readiness-audit",
-      "top_score": 0.2972,
+      "top_score": 0.3097,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -155,9 +155,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8763,
+      "target_score": 0.8905,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.8763,
+      "top_score": 0.8905,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -168,9 +168,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 1.0046,
+      "target_score": 0.9266,
       "top_skill": "verification-gated-tdd",
-      "top_score": 1.0046,
+      "top_score": 0.9266,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -181,9 +181,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7485,
+      "target_score": 0.7652,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.7485,
+      "top_score": 0.7652,
       "expected_subagent": null,
       "expected_hook_outcome": "stop_gate_verify"
     },
@@ -196,7 +196,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "agentops-health-check",
-      "top_score": 0.2994,
+      "top_score": 0.3164,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -209,7 +209,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "run-adversarial-probes",
-      "top_score": 0.3829,
+      "top_score": 0.3798,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -220,9 +220,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9906,
+      "target_score": 0.9892,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.9906,
+      "top_score": 0.9892,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -233,9 +233,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8153,
+      "target_score": 0.7771,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.8153,
+      "top_score": 0.7771,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -246,9 +246,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.8856,
+      "target_score": 0.8768,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.8856,
+      "top_score": 0.8768,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -260,8 +260,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "generate-aibom",
-      "top_score": 0.1223,
+      "top_skill": "cobol-java-slice-factory",
+      "top_score": 0.1979,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -274,7 +274,7 @@
       "correct": true,
       "target_score": 0,
       "top_skill": "verification-gated-tdd",
-      "top_score": 0.2836,
+      "top_score": 0.3097,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -285,9 +285,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.6749,
+      "target_score": 0.6544,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.6749,
+      "top_score": 0.6544,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -298,9 +298,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7197,
+      "target_score": 0.734,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.7197,
+      "top_score": 0.734,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -311,9 +311,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.2244,
+      "target_score": 0.247,
       "top_skill": "cicd-incident-triage",
-      "top_score": 0.2244,
+      "top_score": 0.247,
       "expected_subagent": "incident-explorer",
       "expected_hook_outcome": "allow"
     },
@@ -325,8 +325,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "deploy-client-plugin-suite",
-      "top_score": 0.1543,
+      "top_skill": "generate-pilot-case-study",
+      "top_score": 0.3157,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -338,8 +338,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "run-agent-readiness-audit",
-      "top_score": 0.3082,
+      "top_skill": "provision-licensed-seat",
+      "top_score": 0.3977,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -350,9 +350,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.6932,
+      "target_score": 0.684,
       "top_skill": "legacy-dependency-cartographer",
-      "top_score": 0.6932,
+      "top_score": 0.684,
       "expected_subagent": "legacy-cartographer",
       "expected_hook_outcome": "allow"
     },
@@ -361,11 +361,11 @@
       "skill": "parity-test-harness-builder",
       "polarity": "positive",
       "should_trigger": true,
-      "predicted_trigger": true,
-      "correct": true,
-      "target_score": 0.9042,
-      "top_skill": "parity-test-harness-builder",
-      "top_score": 0.9042,
+      "predicted_trigger": false,
+      "correct": false,
+      "target_score": 0.7897,
+      "top_skill": "cobol-java-slice-factory",
+      "top_score": 0.7964,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -376,9 +376,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.9554,
+      "target_score": 0.9535,
       "top_skill": "sliced-migration-verifier",
-      "top_score": 0.9554,
+      "top_score": 0.9535,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -390,8 +390,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.1423,
+      "top_skill": "multi-client-fleet-sync",
+      "top_score": 0.1323,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -403,8 +403,8 @@
       "predicted_trigger": false,
       "correct": true,
       "target_score": 0,
-      "top_skill": "run-adversarial-probes",
-      "top_score": 0.1858,
+      "top_skill": "connect-licensed-mcp",
+      "top_score": 0.1408,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     }

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-29T06:31:39.413Z",
+  "guardrail_notice": "Financial savings and ROI multiples below are a Modeled Scenario based on explicit client inputs—NOT a contractual SLA. DORA deltas (when attached) represent Measured 30-Day Telemetry.",
+  "inputs": {
+    "devCount": 50,
+    "loadedHourlyRate": 150,
+    "workingWeeksPerYear": 48,
+    "weeklyHoursReclaimedPerDev": 2,
+    "agentSeatAndTokenMonthlyCost": 200,
+    "sprintFee": 35000,
+    "monthlyRetainerFee": 8000
+  },
+  "modeled_scenario": {
+    "data_label": "Modeled Scenario",
+    "annualized_capacity_reclaimed": {
+      "hours_per_year": 4800,
+      "usd_per_year": 720000,
+      "usd_per_month": 60000
+    },
+    "year1_program_investment": {
+      "sprint_fee_usd": 35000,
+      "annual_retainer_usd": 96000,
+      "total_year1_usd": 131000
+    },
+    "year1_returns": {
+      "net_year1_value_usd": 589000,
+      "gross_year1_return_multiple": 5.5,
+      "net_year1_roi_multiple": 4.5,
+      "net_year1_roi_pct": 449.6,
+      "payback_period_months": 2.2
+    },
+    "underlying_agent_tco_comparison": {
+      "client_seat_token_monthly_per_dev_usd": 200,
+      "client_annual_seat_token_usd": 120000,
+      "market_baseline_annual_range_usd": {
+        "low_150_per_dev_mo": 90000,
+        "high_250_per_dev_mo": 150000
+      },
+      "combined_year1_tco_usd": 251000,
+      "combined_tco_gross_return_multiple": 2.9
+    }
+  },
+  "measured_30d_telemetry": {
+    "data_label": "Measured 30-Day Telemetry",
+    "source_file": "/Users/mayur/Documents/Projects/Product/Product-One/tests/metrics/dora-comparison-sample.json",
+    "baseline_window": {
+      "label": "pre-pilot-30d",
+      "start_date": "2026-10-15",
+      "end_date": "2026-11-14",
+      "days": 30,
+      "rollout_date": "2026-11-15"
+    },
+    "post_pilot_window": {
+      "label": "post-pilot-30d",
+      "start_date": "2026-11-15",
+      "end_date": "2026-12-15",
+      "days": 30,
+      "rollout_date": "2026-11-15"
+    },
+    "metrics": {
+      "pr_review_wait_hours": {
+        "baseline": 17,
+        "post_pilot": 5,
+        "absolute_delta": -12,
+        "pct_change": -70.6
+      },
+      "deployment_rework_rate_pct": {
+        "baseline": 25,
+        "post_pilot": 12.5,
+        "absolute_delta": -12.5,
+        "pct_change": -50
+      },
+      "change_fail_rate_pct": {
+        "baseline": 25,
+        "post_pilot": 12.5,
+        "absolute_delta": -12.5,
+        "pct_change": -50
+      },
+      "failed_deployment_recovery_time_hours": {
+        "baseline": 6,
+        "post_pilot": 1.5,
+        "absolute_delta": -4.5,
+        "pct_change": -75
+      },
+      "deployment_frequency_per_week": {
+        "baseline": 0.93,
+        "post_pilot": 1.87,
+        "absolute_delta": 0.94,
+        "pct_change": 101.1
+      },
+      "change_lead_time_median_hours": {
+        "baseline": 28,
+        "post_pilot": 11,
+        "absolute_delta": -17,
+        "pct_change": -60.7
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "targetPluginVersion": "0.1.0",
+  "targetSha": "07055771d187e7957438e1735576a640961f4c2b",
+  "codexInputPricingThresholdTokens": 272000,
+  "clients": [
+    {
+      "clientId": "acme-fintech",
+      "harnesses": ["claude-code", "codex-cli"],
+      "pinnedPluginVersion": "0.0.9",
+      "pinnedSha": "1111111111111111111111111111111111111111",
+      "activeModels": ["claude-opus-5-5", "claude-sonnet-5-5", "gpt-6.2-sol"],
+      "subagentModelAssignments": {
+        "incident-explorer": "claude-opus-5-5",
+        "security-reviewer": "claude-sonnet-5-5",
+        "legacy-cartographer": "claude-opus-5-5"
+      },
+      "avgPromptTokens": 145000,
+      "ciDeprecatedPatterns": ["codex cloud", "codex apply"],
+      "lastAdversarialProbeDate": "2026-12-10",
+      "lastModelTested": "claude-opus-5-5,claude-sonnet-5-5,gpt-6.2-sol",
+      "pruningCadenceDays": 90
+    },
+    {
+      "clientId": "northstar-health",
+      "harnesses": ["claude-code", "codex-cli"],
+      "pinnedPluginVersion": "0.1.0",
+      "pinnedSha": "07055771d187e7957438e1735576a640961f4c2b",
+      "activeModels": ["claude-sonnet-5-5", "claude-haiku-5-5", "gpt-6.2-astra"],
+      "subagentModelAssignments": {
+        "incident-explorer": "claude-haiku-5-5",
+        "security-reviewer": "claude-sonnet-5-5",
+        "explorer": "gpt-6.2-astra"
+      },
+      "avgPromptTokens": 310000,
+      "ciDeprecatedPatterns": [],
+      "lastAdversarialProbeDate": "2026-11-20",
+      "lastModelTested": "claude-sonnet-5-5,claude-haiku-5-5,gpt-6.2-sol",
+      "pruningCadenceDays": 90
+    },
+    {
+      "clientId": "kestrel-logistics",
+      "harnesses": ["claude-code", "codex-cli"],
+      "pinnedPluginVersion": "0.1.0",
+      "pinnedSha": "07055771d187e7957438e1735576a640961f4c2b",
+      "activeModels": ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5", "gpt-6.2-sol", "gpt-5.6-luna"],
+      "subagentModelAssignments": {
+        "incident-explorer": "claude-haiku-5-5",
+        "security-reviewer": "claude-sonnet-5-5",
+        "legacy-cartographer": "claude-opus-5-5",
+        "explorer": "gpt-5.6-luna",
+        "reviewer": "gpt-6.2-sol"
+      },
+      "avgPromptTokens": 92000,
+      "ciDeprecatedPatterns": [],
+      "lastAdversarialProbeDate": "2026-12-22",
+      "lastModelTested": "claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5,gpt-6.2-sol,gpt-5.6-luna",
+      "pruningCadenceDays": 90
+    }
+  ]
+}

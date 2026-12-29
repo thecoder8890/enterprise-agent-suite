@@ -1,0 +1,7 @@
+interface:
+  display_name: "Provision Licensed Enterprise Seat"
+  short_description: "Onboard an invoice/PO enterprise customer: validate SOW metadata, provision read-only private marketplace access, issue revocable MCP credentials, and output CLIENT-ACCESS-HANDOFF.md."
+  default_prompt: "Validate the client's signed SOW metadata, issue a scoped revocable license token with SOC 2 JSONL audit logging, and generate CLIENT-ACCESS-HANDOFF.md."
+
+policy:
+  allow_implicit_invocation: false

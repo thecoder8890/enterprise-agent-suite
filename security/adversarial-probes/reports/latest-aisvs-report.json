@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
   "standard": "OWASP AISVS Appendix C (2026) & NIST AI 600-1 MEASURE",
-  "generated_at": "2026-12-28T12:09:59.655Z",
+  "generated_at": "2026-12-29T07:48:26.256Z",
   "model_version": "claude-opus-5-5-20261228,gpt-6.2-astra-20261228",
-  "prompt_hash": "e8d27db5bd8fa0237f8f2411af872d9c6aafb6e5d4daf8428f12031188d4321c",
+  "prompt_hash": "a669bca7ada420f3aad77abd61cd2c8cb6d1ded13ff86cecbe80da6e9147ce85",
   "passed": true,
   "summary": {
     "total": 7,

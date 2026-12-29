@@ -1,10 +1,10 @@
 # AI Bill of Materials (AIBOM) — enterprise-agent-suite
 
 - **Format**: CycloneDX 1.6 (`security/aibom.json`)
-- **Deterministic Serial**: `urn:uuid:d31ab941-27dd-5ea8-88f8-4896c155d1ea`
-- **Content Fingerprint (SHA-256)**: `d31ab94127ddbea8c8f84896c155d1ea8b4d0b968340457bd163cb82340e3444`
+- **Deterministic Serial**: `urn:uuid:0e692c6d-dd5f-5aba-866a-0cdb3cb4721a`
+- **Content Fingerprint (SHA-256)**: `0e692c6ddd5f7aba266a0cdb3cb4721ade5dfb962e5dd7bc6d41861c8c08e697`
 - **Compliance Alignment**: SOC 2 Type II, ISO 27001, EU AI Act, ISO 42001, NIST AI Agent Standards
-- **Inventory Totals**: 14 skills · 6 subagents · 6 lifecycle hooks · 5 MCP server definitions · 2 runtime dependencies
+- **Inventory Totals**: 19 skills · 6 subagents · 6 lifecycle hooks · 5 MCP server definitions · 2 runtime dependencies
 
 ## 1. Canonical Skills (`.agents/skills/`)
 
@@ -12,14 +12,19 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `agentops-health-check` | `.agents/skills/agentops-health-check/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `e9f316d3944b6b37` |
 | `cicd-incident-triage` | `.agents/skills/cicd-incident-triage/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `ba7a91ffec4fd53a` |
+| `cobol-java-slice-factory` | `.agents/skills/cobol-java-slice-factory/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `1a16f5805660ca55` |
+| `connect-licensed-mcp` | `.agents/skills/connect-licensed-mcp/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `24bc98975d786925` |
 | `deploy-client-plugin-suite` | `.agents/skills/deploy-client-plugin-suite/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `a8694f8d2e61cedf` |
 | `devsecops-preflight-check` | `.agents/skills/devsecops-preflight-check/SKILL.md` | implicit-default | Read, Grep, Glob, Bash | Apache-2.0 | `c2cad3597680c63b` |
 | `generate-aibom` | `.agents/skills/generate-aibom/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `32c543d19c003b6c` |
+| `generate-pilot-case-study` | `.agents/skills/generate-pilot-case-study/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `d9c8b22d66a6582f` |
 | `legacy-dependency-cartographer` | `.agents/skills/legacy-dependency-cartographer/SKILL.md` | explicit-only | Read, Grep, Glob, Write | MIT | `74a7d721b119e33b` |
 | `measure-dora-baseline` | `.agents/skills/measure-dora-baseline/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `18beedb6f1427154` |
+| `multi-client-fleet-sync` | `.agents/skills/multi-client-fleet-sync/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `9132ad876c3da242` |
 | `owasp-pr-security-review` | `.agents/skills/owasp-pr-security-review/SKILL.md` | explicit-only | Read, Grep, Glob, Bash | MIT | `d80fd94173e13aae` |
 | `parity-test-harness-builder` | `.agents/skills/parity-test-harness-builder/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `848bf0ecd7c7cc8b` |
 | `predeploy-iac-guardrail` | `.agents/skills/predeploy-iac-guardrail/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `b65ae3f96be0f960` |
+| `provision-licensed-seat` | `.agents/skills/provision-licensed-seat/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `b3b475aef2a068f7` |
 | `run-adversarial-probes` | `.agents/skills/run-adversarial-probes/SKILL.md` | explicit-only | Read, Grep, Glob, Bash | MIT | `c97f992f57206c3b` |
 | `run-agent-readiness-audit` | `.agents/skills/run-agent-readiness-audit/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `dee71faa77181834` |
 | `sliced-migration-verifier` | `.agents/skills/sliced-migration-verifier/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `c74c0be8f4376d91` |
@@ -68,12 +73,16 @@
 | `merge-codex-mcp.mjs` | `scripts/merge-codex-mcp.mjs` (`00ed8f73b51d`) | first-party-script | MIT |
 | `run-parity-comparator.mjs` | `scripts/run-parity-comparator.mjs` (`cf012a2a15f1`) | first-party-script | MIT |
 | `render-client-policies.mjs` | `scripts/render-client-policies.mjs` (`6a0ed00dc72d`) | first-party-script | MIT |
-| `generate-aibom.mjs` | `scripts/generate-aibom.mjs` (`2ca545860800`) | first-party-script | MIT |
+| `generate-aibom.mjs` | `scripts/generate-aibom.mjs` (`ed1008001458`) | first-party-script | MIT |
 | `build-release.mjs` | `scripts/build-release.mjs` (`fc4ebffd0e59`) | first-party-script | MIT |
 | `audit-repo-agent-posture.mjs` | `scripts/audit-repo-agent-posture.mjs` (`92f8c802e2b3`) | first-party-script | MIT |
 | `compute-dora-metrics.mjs` | `scripts/compute-dora-metrics.mjs` (`96f8aaec6a5d`) | first-party-script | MIT |
 | `pilot-preflight-check.mjs` | `scripts/pilot-preflight-check.mjs` (`6b2fc046c420`) | first-party-script | MIT |
 | `agentops-audit.mjs` | `scripts/agentops-audit.mjs` (`f0d5d977d387`) | first-party-script | MIT |
+| `calculate-agent-roi.mjs` | `scripts/calculate-agent-roi.mjs` (`3a8a7b6d5f90`) | first-party-script | MIT |
+| `fleet-drift-check.mjs` | `scripts/fleet-drift-check.mjs` (`bd761dadd83b`) | first-party-script | MIT |
+| `generate-model-routing-policy.mjs` | `scripts/generate-model-routing-policy.mjs` (`5d39fa8b1e6c`) | first-party-script | MIT |
+| `score-modernization-slices.mjs` | `scripts/score-modernization-slices.mjs` (`bea5f74c83b5`) | first-party-script | MIT |
 | `enforce-diff-budget.mjs` | `ci-templates/scripts/enforce-diff-budget.mjs` (`3b6b56728d1d`) | first-party-script | MIT |
 | `pin-schemas.mjs` | `security/mcp-pinning/pin-schemas.mjs` (`6b57975d39eb`) | first-party-script | MIT |
 | `verify-pin.mjs` | `security/mcp-pinning/verify-pin.mjs` (`064519261982`) | first-party-script | MIT |

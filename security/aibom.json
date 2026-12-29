@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:d31ab941-27dd-5ea8-88f8-4896c155d1ea",
+  "serialNumber": "urn:uuid:0e692c6d-dd5f-5aba-866a-0cdb3cb4721a",
   "version": 1,
   "metadata": {
     "component": {
@@ -17,7 +17,7 @@
       },
       {
         "name": "aibom:content-sha256",
-        "value": "d31ab94127ddbea8c8f84896c155d1ea8b4d0b968340457bd163cb82340e3444"
+        "value": "0e692c6ddd5f7aba266a0cdb3cb4721ade5dfb962e5dd7bc6d41861c8c08e697"
       },
       {
         "name": "aibom:compliance-frameworks",
@@ -97,6 +97,80 @@
         {
           "name": "aibom:allowed-tools",
           "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:cobol-java-slice-factory",
+      "name": "cobol-java-slice-factory",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1a16f5805660ca5562d42059d06cb671083d484a74e636b48a68af5dc280643e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/cobol-java-slice-factory/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:connect-licensed-mcp",
+      "name": "connect-licensed-mcp",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "24bc98975d786925070d34e6a04dc9e50fb7acd1597d31f9eec23253d75207ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/connect-licensed-mcp/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
         },
         {
           "name": "aibom:invocation-policy",
@@ -217,6 +291,43 @@
     },
     {
       "type": "data",
+      "bom-ref": "skill:generate-pilot-case-study",
+      "name": "generate-pilot-case-study",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9c8b22d66a6582fcfb882aae0a5d8132d1b6d5f0bdc5956f4b1ef26fd06b52e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/generate-pilot-case-study/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
       "bom-ref": "skill:legacy-dependency-cartographer",
       "name": "legacy-dependency-cartographer",
       "version": "0.1.0",
@@ -278,6 +389,43 @@
         {
           "name": "aibom:path",
           "value": ".agents/skills/measure-dora-baseline/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:multi-client-fleet-sync",
+      "name": "multi-client-fleet-sync",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9132ad876c3da2428ae6d4d02769d4455994f88eda1f735373569940b78930b0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/multi-client-fleet-sync/SKILL.md"
         },
         {
           "name": "aibom:allowed-tools",
@@ -393,6 +541,43 @@
         {
           "name": "aibom:allowed-tools",
           "value": "Read,Write,Edit,Grep,Glob,Bash"
+        },
+        {
+          "name": "aibom:invocation-policy",
+          "value": "explicit-only"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "skill:provision-licensed-seat",
+      "name": "provision-licensed-seat",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3b475aef2a068f775ee46863e10c396baec16ef82e796f80460f9172f3dcb1d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "aibom:category",
+          "value": "agent-skill"
+        },
+        {
+          "name": "aibom:path",
+          "value": ".agents/skills/provision-licensed-seat/SKILL.md"
+        },
+        {
+          "name": "aibom:allowed-tools",
+          "value": "Read,Write,Grep,Glob,Bash"
         },
         {
           "name": "aibom:invocation-policy",
@@ -1211,6 +1396,35 @@
         "invocation_policy": "explicit-only"
       },
       {
+        "name": "cobol-java-slice-factory",
+        "path": ".agents/skills/cobol-java-slice-factory/SKILL.md",
+        "sha256": "1a16f5805660ca5562d42059d06cb671083d484a74e636b48a68af5dc280643e",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "connect-licensed-mcp",
+        "path": ".agents/skills/connect-licensed-mcp/SKILL.md",
+        "sha256": "24bc98975d786925070d34e6a04dc9e50fb7acd1597d31f9eec23253d75207ac",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
         "name": "deploy-client-plugin-suite",
         "path": ".agents/skills/deploy-client-plugin-suite/SKILL.md",
         "sha256": "a8694f8d2e61cedfd87195a654ff551bc7b25c8517fb251e71e2b7dc346fd9d8",
@@ -1252,6 +1466,20 @@
         "invocation_policy": "explicit-only"
       },
       {
+        "name": "generate-pilot-case-study",
+        "path": ".agents/skills/generate-pilot-case-study/SKILL.md",
+        "sha256": "d9c8b22d66a6582fcfb882aae0a5d8132d1b6d5f0bdc5956f4b1ef26fd06b52e",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
         "name": "legacy-dependency-cartographer",
         "path": ".agents/skills/legacy-dependency-cartographer/SKILL.md",
         "sha256": "74a7d721b119e33b21b2cfc1da9c721b349f3610391afbf858e2dcc855d255ce",
@@ -1268,6 +1496,20 @@
         "name": "measure-dora-baseline",
         "path": ".agents/skills/measure-dora-baseline/SKILL.md",
         "sha256": "18beedb6f14271545d9b5ce7ec5b6107a78d8e4ac76d93c565a619a4d72b1024",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "multi-client-fleet-sync",
+        "path": ".agents/skills/multi-client-fleet-sync/SKILL.md",
+        "sha256": "9132ad876c3da2428ae6d4d02769d4455994f88eda1f735373569940b78930b0",
         "license": "MIT",
         "allowed_tools": [
           "Read",
@@ -1315,6 +1557,20 @@
           "Read",
           "Write",
           "Edit",
+          "Grep",
+          "Glob",
+          "Bash"
+        ],
+        "invocation_policy": "explicit-only"
+      },
+      {
+        "name": "provision-licensed-seat",
+        "path": ".agents/skills/provision-licensed-seat/SKILL.md",
+        "sha256": "b3b475aef2a068f775ee46863e10c396baec16ef82e796f80460f9172f3dcb1d",
+        "license": "MIT",
+        "allowed_tools": [
+          "Read",
+          "Write",
           "Grep",
           "Glob",
           "Bash"
@@ -1627,7 +1883,7 @@
       },
       {
         "path": "scripts/generate-aibom.mjs",
-        "sha256": "2ca5458608001222290dff136f0898f0fd4a88aa5f4a793bb692d5bb8e1c862f",
+        "sha256": "ed1008001458acbb3b827240fb0c8fd5db8d1afe63a36a288a4005824dced22d",
         "license": "MIT"
       },
       {
@@ -1653,6 +1909,26 @@
       {
         "path": "scripts/agentops-audit.mjs",
         "sha256": "f0d5d977d38756e10a7d150ce8b5a044e0be44c8948d6070f62a11db802c17d3",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/calculate-agent-roi.mjs",
+        "sha256": "3a8a7b6d5f90f38af4a0d059feedfdb0faba19f4a42e9d6cd50d9d674df33256",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/fleet-drift-check.mjs",
+        "sha256": "bd761dadd83b72a6734b0acd059a3573e1e3af42eb7a480e49140155fb96aa23",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/generate-model-routing-policy.mjs",
+        "sha256": "5d39fa8b1e6c93a4df9c67788bc2080b81beac68bc8047d1d63dae7015a46505",
+        "license": "MIT"
+      },
+      {
+        "path": "scripts/score-modernization-slices.mjs",
+        "sha256": "bea5f74c83b5f4b03a96452b6037dcee4eabc4a15bac7c5805e440e562c03bb9",
         "license": "MIT"
       },
       {

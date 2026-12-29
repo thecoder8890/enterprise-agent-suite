@@ -1,0 +1,72 @@
+{
+  "data_label": "Modeled Token-Routing Scenario",
+  "assumptions": {
+    "dev_count": 50,
+    "monthly_input_tokens_per_dev_millions": 8,
+    "monthly_output_tokens_per_dev_millions": 2,
+    "workload_splits": [
+      {
+        "workload": "lint-triage-log-parsing",
+        "share": 0.55,
+        "claudeModel": "claude-haiku-5-5",
+        "codexModel": "gpt-5.6-luna"
+      },
+      {
+        "workload": "standard-tdd-pr-review",
+        "share": 0.35,
+        "claudeModel": "claude-sonnet-5-5",
+        "codexModel": "gpt-6.2-sol"
+      },
+      {
+        "workload": "complex-refactor-legacy-arch",
+        "share": 0.1,
+        "claudeModel": "claude-opus-5-5",
+        "codexModel": "gpt-6.2-astra"
+      }
+    ]
+  },
+  "pricing_per_million_usd": {
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "tier": "low-cost"
+    },
+    "claude-sonnet-5-5": {
+      "input": 0.8,
+      "output": 4,
+      "tier": "mid-tier"
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "tier": "frontier"
+    },
+    "gpt-5.6-luna": {
+      "input": 0.2,
+      "output": 1.2,
+      "tier": "low-cost"
+    },
+    "gpt-6.2-sol": {
+      "input": 1.5,
+      "output": 6,
+      "tier": "mid-tier"
+    },
+    "gpt-6.2-astra": {
+      "input": 10,
+      "output": 50,
+      "tier": "frontier"
+    }
+  },
+  "claude_code": {
+    "all_frontier_monthly_usd": 3600,
+    "tiered_routing_monthly_usd": 661.5,
+    "monthly_savings_usd": 2938.5,
+    "savings_pct": 81.6
+  },
+  "codex_cli": {
+    "all_frontier_monthly_usd": 9000,
+    "tiered_routing_monthly_usd": 1430,
+    "monthly_savings_usd": 7570,
+    "savings_pct": 84.1
+  }
+}

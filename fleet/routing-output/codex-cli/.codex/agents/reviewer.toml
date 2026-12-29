@@ -1,0 +1,4 @@
+# Mid tier: standard feature TDD and PR review
+model = "gpt-6.2-sol"
+sandbox_mode = "read-only"
+approval_policy = "on-request"
