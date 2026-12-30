@@ -176,7 +176,7 @@ docs/                    Architecture, How-To, Benefits/ROI, Security, Distribut
 - **[How-To-Use Operator & Developer Playbook](docs/HOW-TO-USE.md)** — Step-by-step commands for daily engineering, readiness audits, 10-day pilots, fleet sync, COBOL slice factory, and release builds.
 - **[Benefits, Competitive Edge & Quantified ROI](docs/BENEFITS-AND-ROI.md)** — Executive comparison, verified modeled savings, and commercial engagement ladder.
 - **[Enterprise Security Whitepaper](docs/security/ENTERPRISE-SECURITY-WHITEPAPER.md)** & **[Procurement Questionnaire Answers](docs/security/PROCUREMENT-QUESTIONNAIRE-ANSWERS.md)** — CISO & InfoSec review pack.
-- **[Private Marketplace Install Guide](docs/distribution/PRIVATE-MARKETPLACE-INSTALL-GUIDE.md)** & **[Open-Core Upgrade Path](docs/distribution/OPEN-CORE-UPGRADE-PATH.md)** — Air-gapped and private Git distribution.
+- **[Private Marketplace Install Guide](docs/distribution/PRIVATE-MARKETPLACE-INSTALL-GUIDE.md)**, **[Open-Core Upgrade Path](docs/distribution/OPEN-CORE-UPGRADE-PATH.md)**, & **[Public GitHub Listing Guide (`skills.sh` / `skillsmp.com`)](docs/distribution/PUBLIC-GITHUB-LISTING-GUIDE.md)** — Public auto-indexing, self-hosted dual marketplaces, and air-gapped private Git distribution.
 - **[Commercial License Tiers](gtm/COMMERCIAL-LICENSE-TIERS.md)**, **[Readiness Audit SOW](gtm/templates/READINESS-AUDIT-SOW.md)**, **[Sprint & Retainer Proposal](gtm/templates/SPRINT-AND-AGENTOPS-PROPOSAL.md)**, & **[Enterprise PoC Charter](templates/modernization/ENTERPRISE-POC-CHARTER.md)**.
 
 ## License
