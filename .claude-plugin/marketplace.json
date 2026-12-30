@@ -1,0 +1,21 @@
+{
+  "name": "enterprise-agent-suite",
+  "owner": {
+    "name": "Enterprise Agent Suite Engineering",
+    "email": "security@enterprise-agent-suite.dev"
+  },
+  "metadata": {
+    "description": "Cross-harness B2B engineering plugin marketplace for Claude Code (v2.1.277+) and OpenAI Codex CLI (v0.176.0+).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "enterprise-core-eng",
+      "version": "0.1.0",
+      "description": "Governed DevSecOps, TDD, IaC Guardrail, Incident Triage, and Legacy Modernization plugin.",
+      "license": "MIT",
+      "strict": true,
+      "source": "./plugins/core-engineering"
+    }
+  ]
+}

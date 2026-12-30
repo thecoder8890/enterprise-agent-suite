@@ -1,0 +1,16 @@
+{
+  "name": "enterprise-agent-suite",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Cross-harness B2B engineering plugin suite for Claude Code (v2.1.277+) and OpenAI Codex CLI (v0.176.0+).",
+  "skills_root": ".agents/skills",
+  "plugins": [
+    {
+      "name": "enterprise-core-eng",
+      "version": "0.1.0",
+      "path": "./plugins/core-engineering",
+      "skills": ".agents/skills",
+      "hooks_supported": true
+    }
+  ]
+}
