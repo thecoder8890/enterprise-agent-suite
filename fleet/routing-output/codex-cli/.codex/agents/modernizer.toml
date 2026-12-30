@@ -1,4 +1,0 @@
-# Frontier tier: complex multi-service refactoring and legacy architecture
-model = "gpt-6.2-astra"
-sandbox_mode = "workspace-write"
-approval_policy = "on-request"

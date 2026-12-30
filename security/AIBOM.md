@@ -1,8 +1,8 @@
 # AI Bill of Materials (AIBOM) — enterprise-agent-suite
 
 - **Format**: CycloneDX 1.6 (`security/aibom.json`)
-- **Deterministic Serial**: `urn:uuid:0e692c6d-dd5f-5aba-866a-0cdb3cb4721a`
-- **Content Fingerprint (SHA-256)**: `0e692c6ddd5f7aba266a0cdb3cb4721ade5dfb962e5dd7bc6d41861c8c08e697`
+- **Deterministic Serial**: `urn:uuid:b1a2f741-397e-5e34-84ea-8a56c8e37ad7`
+- **Content Fingerprint (SHA-256)**: `b1a2f741397efe3464ea8a56c8e37ad7b26aa438b8904c7dc501b4a869da82bf`
 - **Compliance Alignment**: SOC 2 Type II, ISO 27001, EU AI Act, ISO 42001, NIST AI Agent Standards
 - **Inventory Totals**: 19 skills · 6 subagents · 6 lifecycle hooks · 5 MCP server definitions · 2 runtime dependencies
 
@@ -12,10 +12,10 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `agentops-health-check` | `.agents/skills/agentops-health-check/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `e9f316d3944b6b37` |
 | `cicd-incident-triage` | `.agents/skills/cicd-incident-triage/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `ba7a91ffec4fd53a` |
-| `cobol-java-slice-factory` | `.agents/skills/cobol-java-slice-factory/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `1a16f5805660ca55` |
+| `cobol-java-slice-factory` | `.agents/skills/cobol-java-slice-factory/SKILL.md` | explicit-only | Read, Write, Edit, Grep, Glob, Bash | MIT | `de0dfcbc5df3df36` |
 | `connect-licensed-mcp` | `.agents/skills/connect-licensed-mcp/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `24bc98975d786925` |
 | `deploy-client-plugin-suite` | `.agents/skills/deploy-client-plugin-suite/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `a8694f8d2e61cedf` |
-| `devsecops-preflight-check` | `.agents/skills/devsecops-preflight-check/SKILL.md` | implicit-default | Read, Grep, Glob, Bash | Apache-2.0 | `c2cad3597680c63b` |
+| `devsecops-preflight-check` | `.agents/skills/devsecops-preflight-check/SKILL.md` | implicit-allowed | Read, Grep, Glob, Bash | Apache-2.0 | `c2cad3597680c63b` |
 | `generate-aibom` | `.agents/skills/generate-aibom/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `32c543d19c003b6c` |
 | `generate-pilot-case-study` | `.agents/skills/generate-pilot-case-study/SKILL.md` | explicit-only | Read, Write, Grep, Glob, Bash | MIT | `d9c8b22d66a6582f` |
 | `legacy-dependency-cartographer` | `.agents/skills/legacy-dependency-cartographer/SKILL.md` | explicit-only | Read, Grep, Glob, Write | MIT | `74a7d721b119e33b` |
@@ -66,7 +66,7 @@
 
 | Component | Version / Path | Scope | License |
 | :--- | :--- | :--- | :--- |
-| `node` | `>=18.0.0` | required | MIT |
+| `node` | `>=22.6.0` | required | MIT |
 | `jq` | `system-cli` | required-for-shell-hooks | MIT |
 | `sync-skills.mjs` | `scripts/sync-skills.mjs` (`fd4e3dab3041`) | first-party-script | MIT |
 | `test-hooks.mjs` | `scripts/test-hooks.mjs` (`0106d6792eb3`) | first-party-script | MIT |
@@ -74,7 +74,7 @@
 | `run-parity-comparator.mjs` | `scripts/run-parity-comparator.mjs` (`cf012a2a15f1`) | first-party-script | MIT |
 | `render-client-policies.mjs` | `scripts/render-client-policies.mjs` (`6a0ed00dc72d`) | first-party-script | MIT |
 | `generate-aibom.mjs` | `scripts/generate-aibom.mjs` (`ed1008001458`) | first-party-script | MIT |
-| `build-release.mjs` | `scripts/build-release.mjs` (`fc4ebffd0e59`) | first-party-script | MIT |
+| `build-release.mjs` | `scripts/build-release.mjs` (`bf2dfa5dd579`) | first-party-script | MIT |
 | `audit-repo-agent-posture.mjs` | `scripts/audit-repo-agent-posture.mjs` (`92f8c802e2b3`) | first-party-script | MIT |
 | `compute-dora-metrics.mjs` | `scripts/compute-dora-metrics.mjs` (`96f8aaec6a5d`) | first-party-script | MIT |
 | `pilot-preflight-check.mjs` | `scripts/pilot-preflight-check.mjs` (`6b2fc046c420`) | first-party-script | MIT |

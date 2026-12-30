@@ -1,6 +1,6 @@
 ---
 name: cobol-java-slice-factory
-description: Execute an enterprise 6-gate COBOL-to-Java slice modernization workflow covering non-code dependency audits (JCL batch windows, DB2/VSAM locks, EBCDIC/COMP-3, downstream consumers), quantitative slice ranking, PII-redacted golden-master parity fixtures, senior COBOL domain-expert sign-off, parallel shadow execution, and per-phase compression telemetry.
+description: Orchestrate the 6-gate enterprise COBOL-to-Java PoC slice factory: JCL batch-window and DB2/VSAM non-code dependency audits, quantitative slice ranking via score-modernization-slices.mjs, senior COBOL domain-expert sign-off, shadow cutover governance, and per-phase compression telemetry.
 license: MIT
 compatibility: claude-code>=2.1.277, codex-cli>=0.176.0
 metadata:

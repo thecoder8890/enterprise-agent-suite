@@ -1,7 +1,0 @@
-interface:
-  display_name: "Legacy Dependency Cartographer"
-  short_description: "Read-only COBOL/Java/Fortran/DB2 dependency mapping, business-rule inventory, and modernization risk register."
-  default_prompt: "Map dependencies, shared mutable state, copybooks, and business rules for the target legacy subsystem and generate docs/modernization/{dependency-graph.mmd,business-rules-inventory.md,risk-register.md}."
-
-policy:
-  allow_implicit_invocation: false

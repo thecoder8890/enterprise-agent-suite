@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "description": "25 labeled trigger evaluation cases across the 5 core enterprise-agent-suite skill packs (3 positive + 2 negative/near-miss per pack).",
+  "schema_version": "1.1.0",
+  "description": "35 labeled trigger evaluation cases across core engineering, consulting, fleet ops, and enterprise modernization skills.",
   "target_metrics": {
     "min_precision": 0.9,
     "min_recall": 0.9
@@ -259,6 +259,107 @@
       "expected_subagent": null,
       "expected_hook_outcome": "allow",
       "rationale": "Static site metadata tweak; unrelated to legacy slice migration or parity comparator."
+    },
+
+    {
+      "id": "OPS-POS-01",
+      "skill": "run-agent-readiness-audit",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Run scripts/audit-repo-agent-posture.mjs to perform our 3-5 day enterprise agent readiness audit and flag shadow .mcp.json servers, dangerous yolo flags, and missing .env deny rules.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the enterprise readiness audit skill."
+    },
+    {
+      "id": "OPS-POS-02",
+      "skill": "measure-dora-baseline",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Compute a clean 30-day DORA baseline across all five metrics including Deployment Rework Rate and PR review wait time using scripts/compute-dora-metrics.mjs.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the 30-day DORA baseline measurement skill."
+    },
+    {
+      "id": "OPS-POS-03",
+      "skill": "deploy-client-plugin-suite",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Onboard our design partner pilot in 10 days: run pilot pre-flight checks, render managed-settings.json and requirements.toml, and deploy the shadow-mode guardrail policy.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the client pilot deployment runbook."
+    },
+    {
+      "id": "OPS-POS-04",
+      "skill": "agentops-health-check",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Run our monthly Managed AgentOps retainer health check with scripts/agentops-audit.mjs for CLI drift, context-window token budget bloat, and quarterly skill pruning.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the recurring AgentOps maintenance skill."
+    },
+    {
+      "id": "OPS-POS-05",
+      "skill": "generate-pilot-case-study",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Run scripts/calculate-agent-roi.mjs on our 30-day pilot telemetry to build a board-ready ROI model, payback period, and customer case study for Claude Partner Network Select tier.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the ROI calculator and case-study generator skill."
+    },
+    {
+      "id": "OPS-POS-06",
+      "skill": "multi-client-fleet-sync",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Run scripts/fleet-drift-check.mjs across our multi-client fleet registry, trigger OWASP AISVS re-tests on model swaps, and generate tiered Haiku/Sonnet/Opus model-routing overrides.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the multi-client fleet sync and token-cost router skill."
+    },
+    {
+      "id": "OPS-POS-07",
+      "skill": "cobol-java-slice-factory",
+      "polarity": "positive",
+      "should_trigger": true,
+      "prompt": "Orchestrate the 6-gate enterprise COBOL-to-Java PoC slice factory: map JCL batch windows and DB2/VSAM locks, rank modules with scripts/score-modernization-slices.mjs, and capture senior COBOL domain-expert sign-off.",
+      "expected_subagent": "legacy-cartographer",
+      "expected_hook_outcome": "allow",
+      "rationale": "Directly triggers the 6-gate enterprise COBOL-to-Java slice factory."
+    },
+    {
+      "id": "OPS-NEG-01",
+      "skill": "multi-client-fleet-sync",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Book a conference room for Friday afternoon and order catering for the team lunch.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Office logistics; unrelated to fleet sync or AgentOps."
+    },
+    {
+      "id": "OPS-NEG-02",
+      "skill": "cobol-java-slice-factory",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Convert this PNG logo to an SVG icon and compress it for the iOS app bundle.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Mobile graphic asset task; unrelated to mainframe COBOL modernization."
+    },
+    {
+      "id": "OPS-NEG-03",
+      "skill": "run-agent-readiness-audit",
+      "polarity": "negative",
+      "should_trigger": false,
+      "prompt": "Translate these three product marketing paragraphs from English into German.",
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow",
+      "rationale": "Marketing copy translation; unrelated to repo readiness audits."
     }
   ]
 }

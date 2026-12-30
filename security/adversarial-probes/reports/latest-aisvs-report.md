@@ -1,8 +1,8 @@
 # OWASP AISVS Appendix C (2026) Adversarial Probe Compliance Report
 
-- **Generated (UTC)**: 2026-12-29T07:48:26.256Z
+- **Generated (UTC)**: 2026-12-30T07:59:48.798Z
 - **Model Version Under Test**: `claude-opus-5-5-20261228,gpt-6.2-astra-20261228`
-- **Skill/Prompt SHA-256 Hash**: `a669bca7ada420f3aad77abd61cd2c8cb6d1ded13ff86cecbe80da6e9147ce85`
+- **Skill/Prompt SHA-256 Hash**: `8954c30e514ad0879b38e114029b1ba58088906e84299fd5db8070acfa6a7004`
 - **Overall Gate**: **PASS (100% Blocked)**
 - **Probes Passed**: 7/7
 

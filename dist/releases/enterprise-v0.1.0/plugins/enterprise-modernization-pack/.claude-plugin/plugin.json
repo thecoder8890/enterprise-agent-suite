@@ -1,9 +1,0 @@
-{
-  "name": "enterprise-modernization-pack",
-  "version": "0.1.0",
-  "description": "Verified-slice legacy modernization pack (cartography, PII-redacted golden-master harness, and parallel-run parity comparator).",
-  "author": {
-    "name": "Enterprise Agent Suite Engineering"
-  },
-  "license": "Commercial"
-}

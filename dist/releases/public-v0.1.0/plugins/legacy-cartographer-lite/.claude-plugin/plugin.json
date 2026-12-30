@@ -1,9 +1,0 @@
-{
-  "name": "legacy-cartographer-lite",
-  "version": "0.1.0",
-  "description": "MIT open-core read-only COBOL/Java/Fortran/DB2 dependency cartography skill and subagent.",
-  "author": {
-    "name": "Enterprise Agent Suite Engineering"
-  },
-  "license": "MIT"
-}

@@ -28,6 +28,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 const SHA40_RE = /^[0-9a-f]{40}$/;
+const ZERO_SHA_RE = /^0{40}$/;
 
 function parseArgs(argv) {
   const opts = { tier: "", version: "", outDir: "", sha: "" };
@@ -118,8 +119,8 @@ function walkFilesSorted(rootDir, currentDir = rootDir, out = []) {
 
 function computeReleaseSha40(outDir, explicitSha) {
   if (explicitSha) {
-    if (!SHA40_RE.test(explicitSha)) {
-      throw new Error(`Invalid --sha "${explicitSha}": must be a 40-character lowercase hex string.`);
+    if (!SHA40_RE.test(explicitSha) || ZERO_SHA_RE.test(explicitSha)) {
+      throw new Error(`Invalid --sha "${explicitSha}": must be a non-zero 40-character lowercase hex string.`);
     }
     return explicitSha;
   }
@@ -324,6 +325,7 @@ function buildEnterpriseRelease(outDir, version) {
     "legacy-dependency-cartographer",
     "parity-test-harness-builder",
     "sliced-migration-verifier",
+    "cobol-java-slice-factory",
   ]) {
     copySkill(modSkill, outDir, ["plugins/enterprise-modernization-pack"]);
   }
@@ -336,6 +338,11 @@ function buildEnterpriseRelease(outDir, version) {
     "scripts/run-parity-comparator.mjs",
     outDir,
     "plugins/enterprise-modernization-pack/scripts/run-parity-comparator.mjs"
+  );
+  copyFile(
+    "scripts/score-modernization-slices.mjs",
+    outDir,
+    "plugins/enterprise-modernization-pack/scripts/score-modernization-slices.mjs"
   );
 
   // 5. Full Codex CLI bundle
@@ -406,6 +413,9 @@ function main() {
 
     // Update 40-char commit SHA pin on object sources in enterprise marketplace
     if (mEntry.source && typeof mEntry.source === "object" && "sha" in mEntry.source) {
+      if (ZERO_SHA_RE.test(releaseSha)) {
+        throw new Error(`Refusing to publish placeholder all-zero SHA for "${built.name}".`);
+      }
       mEntry.source.ref = `v${opts.version}`;
       mEntry.source.sha = releaseSha;
     }

@@ -1,7 +1,7 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:0e692c6d-dd5f-5aba-866a-0cdb3cb4721a",
+  "serialNumber": "urn:uuid:b1a2f741-397e-5e34-84ea-8a56c8e37ad7",
   "version": 1,
   "metadata": {
     "component": {
@@ -17,7 +17,7 @@
       },
       {
         "name": "aibom:content-sha256",
-        "value": "0e692c6ddd5f7aba266a0cdb3cb4721ade5dfb962e5dd7bc6d41861c8c08e697"
+        "value": "b1a2f741397efe3464ea8a56c8e37ad7b26aa438b8904c7dc501b4a869da82bf"
       },
       {
         "name": "aibom:compliance-frameworks",
@@ -119,7 +119,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "1a16f5805660ca5562d42059d06cb671083d484a74e636b48a68af5dc280643e"
+          "content": "de0dfcbc5df3df365187b970062e341438964abaa1a62f1eb2b87e6faf39bc8a"
         }
       ],
       "properties": [
@@ -248,7 +248,7 @@
         },
         {
           "name": "aibom:invocation-policy",
-          "value": "implicit-default"
+          "value": "implicit-allowed"
         }
       ]
     },
@@ -1321,7 +1321,7 @@
       "type": "library",
       "bom-ref": "runtime:node",
       "name": "node",
-      "version": ">=18.0.0",
+      "version": ">=22.6.0",
       "licenses": [
         {
           "license": {
@@ -1398,7 +1398,7 @@
       {
         "name": "cobol-java-slice-factory",
         "path": ".agents/skills/cobol-java-slice-factory/SKILL.md",
-        "sha256": "1a16f5805660ca5562d42059d06cb671083d484a74e636b48a68af5dc280643e",
+        "sha256": "de0dfcbc5df3df365187b970062e341438964abaa1a62f1eb2b87e6faf39bc8a",
         "license": "MIT",
         "allowed_tools": [
           "Read",
@@ -1449,7 +1449,7 @@
           "Glob",
           "Bash"
         ],
-        "invocation_policy": "implicit-default"
+        "invocation_policy": "implicit-allowed"
       },
       {
         "name": "generate-aibom",
@@ -1842,7 +1842,7 @@
     "runtime_dependencies": [
       {
         "name": "node",
-        "version": ">=18.0.0",
+        "version": ">=22.6.0",
         "type": "runtime-engine",
         "license": "MIT",
         "scope": "required"
@@ -1888,7 +1888,7 @@
       },
       {
         "path": "scripts/build-release.mjs",
-        "sha256": "fc4ebffd0e591d03d240418dc4090b28574350ed15e167a703285bf307f689b7",
+        "sha256": "bf2dfa5dd5795f8093b7173aa63974c36ce36192a3a7ce9284751c990721a61d",
         "license": "MIT"
       },
       {

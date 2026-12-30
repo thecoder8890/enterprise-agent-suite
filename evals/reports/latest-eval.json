@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-29T07:48:28.741Z",
+  "generated_at": "2026-12-30T07:59:51.358Z",
   "passed": true,
   "targets": {
     "min_precision": 0.9,
@@ -8,16 +8,16 @@
     "max_overlap_jaccard": 0.55
   },
   "metrics": {
-    "total_cases": 25,
-    "correct": 24,
-    "tp": 14,
+    "total_cases": 35,
+    "correct": 35,
+    "tp": 22,
     "fp": 0,
-    "tn": 10,
-    "fn": 1,
+    "tn": 13,
+    "fn": 0,
     "precision": 1,
-    "recall": 0.9333,
-    "f1": 0.9655,
-    "accuracy": 0.96
+    "recall": 1,
+    "f1": 1,
+    "accuracy": 1
   },
   "ambiguous_pairs": [],
   "top_overlaps": [
@@ -30,7 +30,7 @@
     {
       "skillA": "cobol-java-slice-factory",
       "skillB": "sliced-migration-verifier",
-      "jaccard": 0.1579,
+      "jaccard": 0.1127,
       "ambiguous": false
     },
     {
@@ -52,15 +52,15 @@
       "ambiguous": false
     },
     {
-      "skillA": "measure-dora-baseline",
-      "skillB": "run-agent-readiness-audit",
-      "jaccard": 0.0833,
+      "skillA": "cobol-java-slice-factory",
+      "skillB": "legacy-dependency-cartographer",
+      "jaccard": 0.0857,
       "ambiguous": false
     },
     {
-      "skillA": "cobol-java-slice-factory",
-      "skillB": "parity-test-harness-builder",
-      "jaccard": 0.0822,
+      "skillA": "measure-dora-baseline",
+      "skillB": "run-agent-readiness-audit",
+      "jaccard": 0.0833,
       "ambiguous": false
     },
     {
@@ -233,9 +233,9 @@
       "should_trigger": true,
       "predicted_trigger": true,
       "correct": true,
-      "target_score": 0.7771,
+      "target_score": 0.8267,
       "top_skill": "predeploy-iac-guardrail",
-      "top_score": 0.7771,
+      "top_score": 0.8267,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     },
@@ -361,11 +361,11 @@
       "skill": "parity-test-harness-builder",
       "polarity": "positive",
       "should_trigger": true,
-      "predicted_trigger": false,
-      "correct": false,
-      "target_score": 0.7897,
-      "top_skill": "cobol-java-slice-factory",
-      "top_score": 0.7964,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8952,
+      "top_skill": "parity-test-harness-builder",
+      "top_score": 0.8952,
       "expected_subagent": "modernizer",
       "expected_hook_outcome": "allow"
     },
@@ -405,6 +405,136 @@
       "target_score": 0,
       "top_skill": "connect-licensed-mcp",
       "top_score": 0.1408,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-01",
+      "skill": "run-agent-readiness-audit",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.5933,
+      "top_skill": "run-agent-readiness-audit",
+      "top_score": 0.5933,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-02",
+      "skill": "measure-dora-baseline",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8711,
+      "top_skill": "measure-dora-baseline",
+      "top_score": 0.8711,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-03",
+      "skill": "deploy-client-plugin-suite",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.5577,
+      "top_skill": "deploy-client-plugin-suite",
+      "top_score": 0.5577,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-04",
+      "skill": "agentops-health-check",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 1.0193,
+      "top_skill": "agentops-health-check",
+      "top_score": 1.0193,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-05",
+      "skill": "generate-pilot-case-study",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.9415,
+      "top_skill": "generate-pilot-case-study",
+      "top_score": 0.9415,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-06",
+      "skill": "multi-client-fleet-sync",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 0.8851,
+      "top_skill": "multi-client-fleet-sync",
+      "top_score": 0.8851,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-POS-07",
+      "skill": "cobol-java-slice-factory",
+      "polarity": "positive",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "correct": true,
+      "target_score": 1.0759,
+      "top_skill": "cobol-java-slice-factory",
+      "top_score": 1.0759,
+      "expected_subagent": "legacy-cartographer",
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-NEG-01",
+      "skill": "multi-client-fleet-sync",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "measure-dora-baseline",
+      "top_score": 0.1423,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-NEG-02",
+      "skill": "cobol-java-slice-factory",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0.1585,
+      "top_skill": "cobol-java-slice-factory",
+      "top_score": 0.1585,
+      "expected_subagent": null,
+      "expected_hook_outcome": "allow"
+    },
+    {
+      "id": "OPS-NEG-03",
+      "skill": "run-agent-readiness-audit",
+      "polarity": "negative",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "correct": true,
+      "target_score": 0,
+      "top_skill": "measure-dora-baseline",
+      "top_score": 0.2918,
       "expected_subagent": null,
       "expected_hook_outcome": "allow"
     }

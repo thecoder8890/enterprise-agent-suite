@@ -1,0 +1,7 @@
+interface:
+  display_name: "DevSecOps Preflight Check"
+  short_description: "Run pre-commit DevSecOps checks for secrets hygiene, unmodified guardrail configs, git hook compliance, and full validation gate."
+  default_prompt: "Run the DevSecOps preflight check across modified files for secret hygiene, guardrail config integrity, and validation pass."
+
+policy:
+  allow_implicit_invocation: true
