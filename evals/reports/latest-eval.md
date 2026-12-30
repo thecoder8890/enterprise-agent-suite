@@ -1,6 +1,6 @@
 # Trigger & Ambiguity Evaluation Scorecard
 
-- **Generated**: 2026-12-30T07:59:51.358Z
+- **Generated**: 2026-12-30T08:04:59.311Z
 - **Overall Gate**: PASS
 - **Precision**: 100.0% (target >= 90%)
 - **Recall**: 100.0% (target >= 90%)
